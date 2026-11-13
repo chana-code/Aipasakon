@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 285,
+  "rotationIndex": 286,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3041,6 +3041,17 @@
       "postId": "122129685555259159",
       "card": "automation/runs/2026-11-14-knowledge-1800-product-comparison-image-text/card.png",
       "angle": "มุมใหม่ (ต่างจาก 6 ส.ค. = สูตร model+harness+สิ่งที่เอื้อมถึง, Chat/Cowork/Code, CLAUDE.md/AGENTS.md) = หัวข้อ 'รูปภาพจาก GPT: ทำไมมันคนละสายพันธุ์' ในบท: ทำไมรูป AI ยุคก่อนสะกดตัวอักษรผิด (LLM ไม่ได้วาดเอง harness ส่งให้ model diffusion แยกที่รับคำสั่งสั้น) vs การสร้างรูปแบบฝังใน GPT-4o (ไล่ทีละชิ้นแบบเดียวกับข้อความ, native/multimodal) ผล: ตัวอักษรถูกขึ้น ตามคำสั่งแม่นขึ้น แก้ต่อหลายรอบได้ ข้อแลกช้ากว่า; ต่อด้วยวิดีโอ (Seedance) ต้องรักษาความต่อเนื่องข้ามเฟรม; ข้อแนะนำ: ตรวจตัวสะกดเสมอ. ทุกข้อเท็จจริงมาจากบท (แหล่งอ้างอิงในบท: aman.ai gpt4o native image gen, infoq gpt-4o images, seed.bytedance seedance 2.0). pickKnowledge เลือก history (ใช้ 5 ครั้ง) จึงข้าม เลือกหน้าที่ใช้ครั้งเดียวเก่าสุด"
+    },
+    {
+      "date": "2026-11-13",
+      "track": "tools",
+      "subject": "firecrawl-mcp",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-15T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/firecrawl-mcp",
+      "postId": "122129685609259159",
+      "card": "automation/runs/2026-11-15-tools-0800-firecrawl-map-before-crawl/card.png",
+      "angle": "มุมใหม่ (ต่างจาก firecrawl_extract และ firecrawl_monitor_*) = เลือกคำสั่งให้ถูกงานตาม 'How to Choose a Tool' ใน README (ดึง 13 พ.ย. 2026): scrape (รู้ URL) / map (หา URL ไม่ดึงเนื้อ) / crawl (หลายหน้า ต้องจำกัด) / search (เริ่มจากคำถาม) / interact (ต้องคลิก/พิมพ์ก่อน). กลไก: README เตือนผล crawl ใหญ่จนเกิน token limit, common mistakes = limit/maxDiscoveryDepth สูงเกิน และใช้ crawl หา URL แทน map; ลำดับ map ก่อนแล้ว crawl เฉพาะ path (ตัวอย่าง README: example.com/blog/* maxDiscoveryDepth 2). search+scrapeOptions คิดเครดิตเป็น scrape ต่อผล. runtime: hosted keyless ได้แค่ scrape/search/parse (rate-limited) ส่วน map/crawl ต้องมีกุญแจ; อย่าวางกุญแจในแชต/URL. ดาว 7,811 อัปเดต 12 พ.ย. 2026"
     }
   ]
 }
