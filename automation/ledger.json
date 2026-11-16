@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 293,
+  "rotationIndex": 288,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3057,36 +3057,6 @@
       "date": "2026-11-16",
       "track": "news",
       "subject": "apple-health-ai-usage-study-2026",
-      "status": "draft",
-      "sourceUrl": "https://techcrunch.com/2026/11/15/apple-launches-new-app-to-study-how-people-use-ai-for-health/",
-      "blogUrl": "https://aipasakon.com/blog/apple-health-ai-usage-study-2026",
-      "card": "automation/runs/2026-11-16-news-1800-apple-health-ai-study/card.png",
-      "angle": "ข่าว 15 พ.ย. 2026 (<48h ตอนเตรียม 16 พ.ย.): Apple Health AI Usage Study ร่วม OpenEvidence, สูงสุด 200k คน >12 เดือน, ให้คะแนนคำตอบ (ถูกต้อง/ละเอียด/ตรงคำถาม), HealthKit opt-in, anonymized/ไม่เทรน/OE ลบใน 24 ชม., US 21+ iOS 26+ (รุ่นเครื่องสองแหล่งขัดกัน จึงไม่ระบุใน caption). มุม = Apple วัดว่าคนเข้าใจคำตอบไหมก่อนปล่อย; บทเรียน = ขอแหล่งอ้างอิง+เปิดดูจริง+ใช้เตรียมคุยหมอ. ข้าม Jensen Huang/Nvidia scandal (ข่าวฉาว ไม่ช่วยผู้อ่าน, ลาออก 12 พ.ย. เกิน 48h) และ Claude Meetings (10 พ.ย. เกิน 48h)"
-    },
-    {
-      "date": "2026-11-16",
-      "track": "news",
-      "subject": "apple-health-ai-usage-study-2026",
-      "status": "draft",
-      "sourceUrl": "https://techcrunch.com/2026/11/15/apple-launches-new-app-to-study-how-people-use-ai-for-health/",
-      "blogUrl": "https://aipasakon.com/blog/apple-health-ai-usage-study-2026",
-      "card": "automation/runs/2026-11-16-news-1800-apple-health-ai-study/card.png",
-      "angle": "ข่าว 15 พ.ย. 2026 (<48h ตอนเตรียม 16 พ.ย.): Apple Health AI Usage Study ร่วม OpenEvidence, สูงสุด 200k คน >12 เดือน, ให้คะแนนคำตอบ (ถูกต้อง/ละเอียด/ตรงคำถาม), HealthKit opt-in, anonymized/ไม่เทรน/OE ลบใน 24 ชม., US 21+ iOS 26+ (รุ่นเครื่องสองแหล่งขัดกัน จึงไม่ระบุใน caption). มุม = Apple วัดว่าคนเข้าใจคำตอบไหมก่อนปล่อย; บทเรียน = ขอแหล่งอ้างอิง+เปิดดูจริง+ใช้เตรียมคุยหมอ. ข้าม Jensen Huang/Nvidia scandal (ข่าวฉาว ไม่ช่วยผู้อ่าน, ลาออก 12 พ.ย. เกิน 48h) และ Claude Meetings (10 พ.ย. เกิน 48h)"
-    },
-    {
-      "date": "2026-11-16",
-      "track": "news",
-      "subject": "apple-health-ai-usage-study-2026",
-      "status": "draft",
-      "sourceUrl": "https://techcrunch.com/2026/11/15/apple-launches-new-app-to-study-how-people-use-ai-for-health/",
-      "blogUrl": "https://aipasakon.com/blog/apple-health-ai-usage-study-2026",
-      "card": "automation/runs/2026-11-16-news-1800-apple-health-ai-study/card.png",
-      "angle": "ข่าว 15 พ.ย. 2026 (<48h ตอนเตรียม 16 พ.ย.): Apple Health AI Usage Study ร่วม OpenEvidence, สูงสุด 200k คน >12 เดือน, ให้คะแนนคำตอบ (ถูกต้อง/ละเอียด/ตรงคำถาม), HealthKit opt-in, anonymized/ไม่เทรน/OE ลบใน 24 ชม., US 21+ iOS 26+ (รุ่นเครื่องสองแหล่งขัดกัน จึงไม่ระบุใน caption). มุม = Apple วัดว่าคนเข้าใจคำตอบไหมก่อนปล่อย; บทเรียน = ขอแหล่งอ้างอิง+เปิดดูจริง+ใช้เตรียมคุยหมอ. ข้าม Jensen Huang/Nvidia scandal (ข่าวฉาว ไม่ช่วยผู้อ่าน, ลาออก 12 พ.ย. เกิน 48h) และ Claude Meetings (10 พ.ย. เกิน 48h)"
-    },
-    {
-      "date": "2026-11-16",
-      "track": "news",
-      "subject": "apple-health-ai-usage-study-2026",
       "status": "scheduled",
       "scheduledFor": "2026-11-16T11:00:00.000Z",
       "sourceUrl": "https://techcrunch.com/2026/11/15/apple-launches-new-app-to-study-how-people-use-ai-for-health/",
@@ -3094,24 +3064,6 @@
       "postId": "122129925207259159",
       "card": "automation/runs/2026-11-16-news-1800-apple-health-ai-study/card.png",
       "angle": "ข่าว 15 พ.ย. 2026 (<48h ตอนเตรียม 16 พ.ย.): Apple Health AI Usage Study ร่วม OpenEvidence, สูงสุด 200k คน >12 เดือน, ให้คะแนนคำตอบ (ถูกต้อง/ละเอียด/ตรงคำถาม), HealthKit opt-in, anonymized/ไม่เทรน/OE ลบใน 24 ชม., US 21+ iOS 26+ (รุ่นเครื่องสองแหล่งขัดกัน จึงไม่ระบุใน caption). มุม = Apple วัดว่าคนเข้าใจคำตอบไหมก่อนปล่อย; บทเรียน = ขอแหล่งอ้างอิง+เปิดดูจริง+ใช้เตรียมคุยหมอ. ข้าม Jensen Huang/Nvidia scandal (ข่าวฉาว ไม่ช่วยผู้อ่าน, ลาออก 12 พ.ย. เกิน 48h) และ Claude Meetings (10 พ.ย. เกิน 48h)"
-    },
-    {
-      "date": "2026-11-16",
-      "track": "knowledge",
-      "subject": "the-danger-map",
-      "status": "draft",
-      "sourceUrl": "https://aipasakon.com/vibe-coding/the-danger-map",
-      "card": "automation/runs/2026-11-17-knowledge-0800-danger-map-invisible-reach/card.png",
-      "angle": "มุมใหม่ (รอบก่อน 2026-09-03 = ความเข้าใจผิด 'AI เตือนเอง' + เขตแดงห้าจุด): เน้นตัวคูณที่สอง 'จำนวนจุดที่กระทบแบบมองไม่เห็น' + ชิ้นส่วนกลางที่หลายหน้าใช้ร่วม (เขตแดงข้อ 4) + ทำไมอันตรายมองไม่เห็นบนจอ (ตู้ไฟ vs ข้อความหน้าตาเหมือนกัน) + สูตรคูณไม่ใช่บวก + สองคำถามก่อนสั่ง; ทุกข้อยกจาก the-danger-map.mdx บรรทัด 36/52/68/93 และส่วนปักหมุด. เลือกแทน history (picker เลือก แต่ใช้ไปแล้ว 5 รอบ)"
-    },
-    {
-      "date": "2026-11-16",
-      "track": "knowledge",
-      "subject": "the-danger-map",
-      "status": "draft",
-      "sourceUrl": "https://aipasakon.com/vibe-coding/the-danger-map",
-      "card": "automation/runs/2026-11-17-knowledge-0800-danger-map-invisible-reach/card.png",
-      "angle": "มุมใหม่ (รอบก่อน 2026-09-03 = ความเข้าใจผิด 'AI เตือนเอง' + เขตแดงห้าจุด): เน้นตัวคูณที่สอง 'จำนวนจุดที่กระทบแบบมองไม่เห็น' + ชิ้นส่วนกลางที่หลายหน้าใช้ร่วม (เขตแดงข้อ 4) + ทำไมอันตรายมองไม่เห็นบนจอ (ตู้ไฟ vs ข้อความหน้าตาเหมือนกัน) + สูตรคูณไม่ใช่บวก + สองคำถามก่อนสั่ง; ทุกข้อยกจาก the-danger-map.mdx บรรทัด 36/52/68/93 และส่วนปักหมุด. เลือกแทน history (picker เลือก แต่ใช้ไปแล้ว 5 รอบ)"
     },
     {
       "date": "2026-11-16",
