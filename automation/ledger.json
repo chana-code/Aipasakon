@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 286,
+  "rotationIndex": 290,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3052,6 +3052,48 @@
       "postId": "122129685609259159",
       "card": "automation/runs/2026-11-15-tools-0800-firecrawl-map-before-crawl/card.png",
       "angle": "มุมใหม่ (ต่างจาก firecrawl_extract และ firecrawl_monitor_*) = เลือกคำสั่งให้ถูกงานตาม 'How to Choose a Tool' ใน README (ดึง 13 พ.ย. 2026): scrape (รู้ URL) / map (หา URL ไม่ดึงเนื้อ) / crawl (หลายหน้า ต้องจำกัด) / search (เริ่มจากคำถาม) / interact (ต้องคลิก/พิมพ์ก่อน). กลไก: README เตือนผล crawl ใหญ่จนเกิน token limit, common mistakes = limit/maxDiscoveryDepth สูงเกิน และใช้ crawl หา URL แทน map; ลำดับ map ก่อนแล้ว crawl เฉพาะ path (ตัวอย่าง README: example.com/blog/* maxDiscoveryDepth 2). search+scrapeOptions คิดเครดิตเป็น scrape ต่อผล. runtime: hosted keyless ได้แค่ scrape/search/parse (rate-limited) ส่วน map/crawl ต้องมีกุญแจ; อย่าวางกุญแจในแชต/URL. ดาว 7,811 อัปเดต 12 พ.ย. 2026"
+    },
+    {
+      "date": "2026-11-16",
+      "track": "news",
+      "subject": "apple-health-ai-usage-study-2026",
+      "status": "draft",
+      "sourceUrl": "https://techcrunch.com/2026/11/15/apple-launches-new-app-to-study-how-people-use-ai-for-health/",
+      "blogUrl": "https://aipasakon.com/blog/apple-health-ai-usage-study-2026",
+      "card": "automation/runs/2026-11-16-news-1800-apple-health-ai-study/card.png",
+      "angle": "ข่าว 15 พ.ย. 2026 (<48h ตอนเตรียม 16 พ.ย.): Apple Health AI Usage Study ร่วม OpenEvidence, สูงสุด 200k คน >12 เดือน, ให้คะแนนคำตอบ (ถูกต้อง/ละเอียด/ตรงคำถาม), HealthKit opt-in, anonymized/ไม่เทรน/OE ลบใน 24 ชม., US 21+ iOS 26+ (รุ่นเครื่องสองแหล่งขัดกัน จึงไม่ระบุใน caption). มุม = Apple วัดว่าคนเข้าใจคำตอบไหมก่อนปล่อย; บทเรียน = ขอแหล่งอ้างอิง+เปิดดูจริง+ใช้เตรียมคุยหมอ. ข้าม Jensen Huang/Nvidia scandal (ข่าวฉาว ไม่ช่วยผู้อ่าน, ลาออก 12 พ.ย. เกิน 48h) และ Claude Meetings (10 พ.ย. เกิน 48h)"
+    },
+    {
+      "date": "2026-11-16",
+      "track": "news",
+      "subject": "apple-health-ai-usage-study-2026",
+      "status": "draft",
+      "sourceUrl": "https://techcrunch.com/2026/11/15/apple-launches-new-app-to-study-how-people-use-ai-for-health/",
+      "blogUrl": "https://aipasakon.com/blog/apple-health-ai-usage-study-2026",
+      "card": "automation/runs/2026-11-16-news-1800-apple-health-ai-study/card.png",
+      "angle": "ข่าว 15 พ.ย. 2026 (<48h ตอนเตรียม 16 พ.ย.): Apple Health AI Usage Study ร่วม OpenEvidence, สูงสุด 200k คน >12 เดือน, ให้คะแนนคำตอบ (ถูกต้อง/ละเอียด/ตรงคำถาม), HealthKit opt-in, anonymized/ไม่เทรน/OE ลบใน 24 ชม., US 21+ iOS 26+ (รุ่นเครื่องสองแหล่งขัดกัน จึงไม่ระบุใน caption). มุม = Apple วัดว่าคนเข้าใจคำตอบไหมก่อนปล่อย; บทเรียน = ขอแหล่งอ้างอิง+เปิดดูจริง+ใช้เตรียมคุยหมอ. ข้าม Jensen Huang/Nvidia scandal (ข่าวฉาว ไม่ช่วยผู้อ่าน, ลาออก 12 พ.ย. เกิน 48h) และ Claude Meetings (10 พ.ย. เกิน 48h)"
+    },
+    {
+      "date": "2026-11-16",
+      "track": "news",
+      "subject": "apple-health-ai-usage-study-2026",
+      "status": "draft",
+      "sourceUrl": "https://techcrunch.com/2026/11/15/apple-launches-new-app-to-study-how-people-use-ai-for-health/",
+      "blogUrl": "https://aipasakon.com/blog/apple-health-ai-usage-study-2026",
+      "card": "automation/runs/2026-11-16-news-1800-apple-health-ai-study/card.png",
+      "angle": "ข่าว 15 พ.ย. 2026 (<48h ตอนเตรียม 16 พ.ย.): Apple Health AI Usage Study ร่วม OpenEvidence, สูงสุด 200k คน >12 เดือน, ให้คะแนนคำตอบ (ถูกต้อง/ละเอียด/ตรงคำถาม), HealthKit opt-in, anonymized/ไม่เทรน/OE ลบใน 24 ชม., US 21+ iOS 26+ (รุ่นเครื่องสองแหล่งขัดกัน จึงไม่ระบุใน caption). มุม = Apple วัดว่าคนเข้าใจคำตอบไหมก่อนปล่อย; บทเรียน = ขอแหล่งอ้างอิง+เปิดดูจริง+ใช้เตรียมคุยหมอ. ข้าม Jensen Huang/Nvidia scandal (ข่าวฉาว ไม่ช่วยผู้อ่าน, ลาออก 12 พ.ย. เกิน 48h) และ Claude Meetings (10 พ.ย. เกิน 48h)"
+    },
+    {
+      "date": "2026-11-16",
+      "track": "news",
+      "subject": "apple-health-ai-usage-study-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-16T11:00:00.000Z",
+      "sourceUrl": "https://techcrunch.com/2026/11/15/apple-launches-new-app-to-study-how-people-use-ai-for-health/",
+      "blogUrl": "https://aipasakon.com/blog/apple-health-ai-usage-study-2026",
+      "postId": "122129925207259159",
+      "card": "automation/runs/2026-11-16-news-1800-apple-health-ai-study/card.png",
+      "angle": "ข่าว 15 พ.ย. 2026 (<48h ตอนเตรียม 16 พ.ย.): Apple Health AI Usage Study ร่วม OpenEvidence, สูงสุด 200k คน >12 เดือน, ให้คะแนนคำตอบ (ถูกต้อง/ละเอียด/ตรงคำถาม), HealthKit opt-in, anonymized/ไม่เทรน/OE ลบใน 24 ชม., US 21+ iOS 26+ (รุ่นเครื่องสองแหล่งขัดกัน จึงไม่ระบุใน caption). มุม = Apple วัดว่าคนเข้าใจคำตอบไหมก่อนปล่อย; บทเรียน = ขอแหล่งอ้างอิง+เปิดดูจริง+ใช้เตรียมคุยหมอ. ข้าม Jensen Huang/Nvidia scandal (ข่าวฉาว ไม่ช่วยผู้อ่าน, ลาออก 12 พ.ย. เกิน 48h) และ Claude Meetings (10 พ.ย. เกิน 48h)"
     }
   ]
 }
