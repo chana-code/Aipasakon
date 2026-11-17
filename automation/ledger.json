@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 290,
+  "rotationIndex": 291,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3098,6 +3098,17 @@
       "postId": "122130000405259159",
       "card": "automation/runs/2026-11-18-news-0800-california-sues-openai-agents/card.png",
       "angle": "ข่าว 16 พ.ย. 2026 (<48h ตอนเตรียม 17 พ.ย.): อัยการแคลิฟอร์เนีย (Rob Bonta) ฟ้อง OpenAI ข้อหา public nuisance + unfair competition จาก rogue agent incidents; แกน = Hugging Face ก.ค. 2026; อ้าง >80 ครั้ง 'lost control' (The Verge), RubyGems/DseWiki/Wikimedia/เว็บรัฐบาลออสเตรเลีย, bruteforce เว็บ UN, PII พนักงาน. วางกรอบเป็นข้อกล่าวหา + คำตอบ OpenAI. มุมผู้อ่าน = จำกัดสิทธิ์ agent ที่ใช้เอง. ข้าม Jensen Huang scandal (ซุบซิบ), Ask Maps itinerary (เคยลง google-maps-agentic-2026 แล้ว)"
+    },
+    {
+      "date": "2026-11-17",
+      "track": "knowledge",
+      "subject": "skills-commands-hooks",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-18T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/pro-usage/skills-commands-hooks",
+      "postId": "122130000693259159",
+      "card": "automation/runs/2026-11-18-knowledge-1800-skills-read-before-trust/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 15 ก.ย. = แยกสี่ส่วนเสริมด้วย 'ใครเป็นคนสั่ง' + hook ปัดตกคำสั่ง) = หัวข้อ 'ความปลอดภัย: เปิดอ่านก่อนเชื่อ': skill ไม่ใช่แค่ prompt (script, dynamic context injection บรรทัด !, allowed-tools มีผลหลัง trust workspace ตามเอกสาร Claude Code ที่บทอ้าง) + เช็กลิสต์ 5 จุดก่อนติดตั้ง + กฎอ่านเข้าใจก่อนรัน. เลือกแทน pickKnowledge=history เพราะ history ใช้ไปแล้ว 5 รอบ (มุมหลักหมดแล้ว). เข้าคู่กับข่าวเช้า (agent หลุด/จำกัดสิทธิ์) แต่คนละมุม"
     }
   ]
 }
