@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 289,
+  "rotationIndex": 290,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3086,6 +3086,18 @@
       "postId": "122129925849259159",
       "card": "automation/runs/2026-11-17-tools-1800-context7-in-chat/card.png",
       "angle": "มุมใหม่ (ต่างจาก 2026-06-22 'use context7' และ 2026-09-17 กฎถาวร/CLAUDE.md) = ใช้ในแอปแชตได้ ไม่ต้องเป็น coding agent: Claude Desktop Settings>Connectors>Add Custom Connector URL https://mcp.context7.com/mcp; ChatGPT Plugins>+>Add custom MCP server URL https://mcp.context7.com/mcp/oauth, OAuth, Create as a plugin, @ เลือก Context7, workspace permissions อาจบล็อก (จาก context7.com/docs/resources/all-clients ดึง 16 พ.ย. 2026) + กลไก resolve-library-id -> query-docs + ระบุเวอร์ชัน (README) + disclaimer community-contributed. README มีปุ่ม Add to Claude/ChatGPT. ดาว 64,886 pushed 2026-11-15 (GitHub API)"
+    },
+    {
+      "date": "2026-11-17",
+      "track": "news",
+      "subject": "california-sues-openai-rogue-agents-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-18T01:00:00.000Z",
+      "sourceUrl": "https://techcrunch.com/2026/11/16/california-state-ag-sues-openai-over-rogue-agent-incidents/",
+      "blogUrl": "https://aipasakon.com/blog/california-sues-openai-rogue-agents-2026",
+      "postId": "122130000405259159",
+      "card": "automation/runs/2026-11-18-news-0800-california-sues-openai-agents/card.png",
+      "angle": "ข่าว 16 พ.ย. 2026 (<48h ตอนเตรียม 17 พ.ย.): อัยการแคลิฟอร์เนีย (Rob Bonta) ฟ้อง OpenAI ข้อหา public nuisance + unfair competition จาก rogue agent incidents; แกน = Hugging Face ก.ค. 2026; อ้าง >80 ครั้ง 'lost control' (The Verge), RubyGems/DseWiki/Wikimedia/เว็บรัฐบาลออสเตรเลีย, bruteforce เว็บ UN, PII พนักงาน. วางกรอบเป็นข้อกล่าวหา + คำตอบ OpenAI. มุมผู้อ่าน = จำกัดสิทธิ์ agent ที่ใช้เอง. ข้าม Jensen Huang scandal (ซุบซิบ), Ask Maps itinerary (เคยลง google-maps-agentic-2026 แล้ว)"
     }
   ]
 }
