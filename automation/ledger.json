@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 291,
+  "rotationIndex": 292,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3109,6 +3109,17 @@
       "postId": "122130000693259159",
       "card": "automation/runs/2026-11-18-knowledge-1800-skills-read-before-trust/card.png",
       "angle": "มุมใหม่ (ต่างจาก 15 ก.ย. = แยกสี่ส่วนเสริมด้วย 'ใครเป็นคนสั่ง' + hook ปัดตกคำสั่ง) = หัวข้อ 'ความปลอดภัย: เปิดอ่านก่อนเชื่อ': skill ไม่ใช่แค่ prompt (script, dynamic context injection บรรทัด !, allowed-tools มีผลหลัง trust workspace ตามเอกสาร Claude Code ที่บทอ้าง) + เช็กลิสต์ 5 จุดก่อนติดตั้ง + กฎอ่านเข้าใจก่อนรัน. เลือกแทน pickKnowledge=history เพราะ history ใช้ไปแล้ว 5 รอบ (มุมหลักหมดแล้ว). เข้าคู่กับข่าวเช้า (agent หลุด/จำกัดสิทธิ์) แต่คนละมุม"
+    },
+    {
+      "date": "2026-11-17",
+      "track": "tools",
+      "subject": "notion-mcp",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-19T01:00:00.000Z",
+      "sourceUrl": "https://github.com/makenotion/notion-mcp-server",
+      "postId": "122130000909259159",
+      "card": "automation/runs/2026-11-19-tools-0800-notion-mcp-remote-vs-local/card.png",
+      "angle": "มุมใหม่ (ต่างจาก ก.ค. = ภาพรวมค้น/อ่าน/สร้าง และ ก.ย. = Markdown tools v2) = README ตอนนี้ประกาศชัดว่า repo self-hosted no longer actively maintained or supported, อาจ sunset, ให้ใช้ Remote Notion MCP + ตารางเทียบ (semantic vs keyword search, OAuth vs token+JSON, เคารพสิทธิ์เดิม vs แชร์ทีละหน้า, token-efficient). วิธีต่อจาก developers.notion.com/docs/get-started-with-mcp (ดึง 17 พ.ย. 2026): connector library ค้น Notion; Claude Code: claude mcp add --transport http notion https://mcp.notion.com/mcp แล้ว /mcp; URL https://mcp.notion.com/mcp. ดาว 4,715 (GitHub API 17 พ.ย.). pickTool เสนอ awesome-mcp แต่มุมใหม่จาก README (tip llms-full.txt) ไฟล์ 2.4MB อาจใหญ่เกิน Project จึงข้าม"
     }
   ]
 }
