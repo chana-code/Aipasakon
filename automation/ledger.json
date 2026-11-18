@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 293,
+  "rotationIndex": 294,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3132,6 +3132,17 @@
       "postId": "122130078825259159",
       "card": "automation/runs/2026-11-19-news-1800-gemini-chat-retention/card.png",
       "angle": "ข่าว 17 พ.ย. 2026 (<48h ตอนเตรียม 18 พ.ย.): Gemini เก็บแชตชั่วคราว/แชตตอนปิด History ~2 เดือน (เดิม 72 ชม. ตาม Privacy Hub archive 12 พ.ย.), ทยอยทั่วโลก, แยกสวิตช์ history vs training จาก Keep Activity, default ตามสถานะเดิม; เทียบ ChatGPT temp ≤30 วัน, Claude incognito 30 วัน (TechCrunch); human review เก็บ ≤3 ปีแม้ลบ (Privacy Hub ดึง 18 พ.ย.). มุม = ไม่โชว์ในประวัติ ≠ ไม่ถูกเก็บ. ข้าม GPT-6.2 Astra/Sol (openai.com 403 ดึงไม่ได้ ไม่มีแหล่งรองใน feed), Jensen Huang/Nvidia (ซุบซิบ), Gemini Tasks (เคยลง Call for Me แล้ว)"
+    },
+    {
+      "date": "2026-11-18",
+      "track": "knowledge",
+      "subject": "pointing-precisely",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-20T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/pointing-precisely",
+      "postId": "122130079125259159",
+      "card": "automation/runs/2026-11-20-knowledge-0800-pointing-symptom-vs-source/card.png",
+      "angle": "มุมใหม่ (รอบก่อน 2026-09-02 = AI หยิบโปรเจกต์ทีละส่วน + เรียกชื่อย่าน + กับดักย่านหน้าจอแบบรวม) = เจาะกรณีที่สองเรื่องเดียว: งานแก้ที่ดูเสร็จแต่แค่กลบอาการ (dashboard /learn เซฟบทเดียวขึ้นสองบรรทัด, AI ซ่อนบรรทัดบนจอ ข้อมูล Supabase ยังซ้ำ) -> คำสั่งชี้ย่านรูปร่างข้อมูล -> ชี้แคบลงด้วย Users/Bookmarks/Completions + คำถามตรวจหลัง AI บอกว่าเสร็จ (สิ่งที่แก้อยู่ย่านเดียวกับต้นตอไหม). หมอ/ท้องน้อยด้านขวา จากบท + จุดที่เปรียบไม่ได้. ข้อเท็จจริงทั้งหมดจาก pointing-precisely.mdx บรรทัด 67-97. เลือกแทน pickKnowledge=history (ใช้ไปแล้ว 5 รอบ); pointing-precisely ใช้ 1 รอบ เก่าสุดในกลุ่มใช้น้อย"
     }
   ]
 }
