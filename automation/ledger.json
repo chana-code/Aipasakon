@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 292,
+  "rotationIndex": 293,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3120,6 +3120,18 @@
       "postId": "122130000909259159",
       "card": "automation/runs/2026-11-19-tools-0800-notion-mcp-remote-vs-local/card.png",
       "angle": "มุมใหม่ (ต่างจาก ก.ค. = ภาพรวมค้น/อ่าน/สร้าง และ ก.ย. = Markdown tools v2) = README ตอนนี้ประกาศชัดว่า repo self-hosted no longer actively maintained or supported, อาจ sunset, ให้ใช้ Remote Notion MCP + ตารางเทียบ (semantic vs keyword search, OAuth vs token+JSON, เคารพสิทธิ์เดิม vs แชร์ทีละหน้า, token-efficient). วิธีต่อจาก developers.notion.com/docs/get-started-with-mcp (ดึง 17 พ.ย. 2026): connector library ค้น Notion; Claude Code: claude mcp add --transport http notion https://mcp.notion.com/mcp แล้ว /mcp; URL https://mcp.notion.com/mcp. ดาว 4,715 (GitHub API 17 พ.ย.). pickTool เสนอ awesome-mcp แต่มุมใหม่จาก README (tip llms-full.txt) ไฟล์ 2.4MB อาจใหญ่เกิน Project จึงข้าม"
+    },
+    {
+      "date": "2026-11-18",
+      "track": "news",
+      "subject": "gemini-chat-retention-two-months-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-19T11:00:00.000Z",
+      "sourceUrl": "https://techcrunch.com/2026/11/17/google-to-keep-gemini-chats-for-two-months-up-from-72-hours-even-with-history-off/",
+      "blogUrl": "https://aipasakon.com/blog/gemini-chat-retention-two-months-2026",
+      "postId": "122130078825259159",
+      "card": "automation/runs/2026-11-19-news-1800-gemini-chat-retention/card.png",
+      "angle": "ข่าว 17 พ.ย. 2026 (<48h ตอนเตรียม 18 พ.ย.): Gemini เก็บแชตชั่วคราว/แชตตอนปิด History ~2 เดือน (เดิม 72 ชม. ตาม Privacy Hub archive 12 พ.ย.), ทยอยทั่วโลก, แยกสวิตช์ history vs training จาก Keep Activity, default ตามสถานะเดิม; เทียบ ChatGPT temp ≤30 วัน, Claude incognito 30 วัน (TechCrunch); human review เก็บ ≤3 ปีแม้ลบ (Privacy Hub ดึง 18 พ.ย.). มุม = ไม่โชว์ในประวัติ ≠ ไม่ถูกเก็บ. ข้าม GPT-6.2 Astra/Sol (openai.com 403 ดึงไม่ได้ ไม่มีแหล่งรองใน feed), Jensen Huang/Nvidia (ซุบซิบ), Gemini Tasks (เคยลง Call for Me แล้ว)"
     }
   ]
 }
