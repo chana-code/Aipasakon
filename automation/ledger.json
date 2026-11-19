@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 294,
+  "rotationIndex": 295,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3143,6 +3143,17 @@
       "postId": "122130079125259159",
       "card": "automation/runs/2026-11-20-knowledge-0800-pointing-symptom-vs-source/card.png",
       "angle": "มุมใหม่ (รอบก่อน 2026-09-02 = AI หยิบโปรเจกต์ทีละส่วน + เรียกชื่อย่าน + กับดักย่านหน้าจอแบบรวม) = เจาะกรณีที่สองเรื่องเดียว: งานแก้ที่ดูเสร็จแต่แค่กลบอาการ (dashboard /learn เซฟบทเดียวขึ้นสองบรรทัด, AI ซ่อนบรรทัดบนจอ ข้อมูล Supabase ยังซ้ำ) -> คำสั่งชี้ย่านรูปร่างข้อมูล -> ชี้แคบลงด้วย Users/Bookmarks/Completions + คำถามตรวจหลัง AI บอกว่าเสร็จ (สิ่งที่แก้อยู่ย่านเดียวกับต้นตอไหม). หมอ/ท้องน้อยด้านขวา จากบท + จุดที่เปรียบไม่ได้. ข้อเท็จจริงทั้งหมดจาก pointing-precisely.mdx บรรทัด 67-97. เลือกแทน pickKnowledge=history (ใช้ไปแล้ว 5 รอบ); pointing-precisely ใช้ 1 รอบ เก่าสุดในกลุ่มใช้น้อย"
+    },
+    {
+      "date": "2026-11-19",
+      "track": "tools",
+      "subject": "browser-use",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-20T11:00:00.000Z",
+      "sourceUrl": "https://github.com/browser-use/browser-use",
+      "postId": "122130162237259159",
+      "card": "automation/runs/2026-11-20-tools-1800-browser-use-secrets-not-sandbox/card.png",
+      "angle": "มุมใหม่ (ต่างจาก มิ.ย. = goal-level vs Playwright และ ก.ย. = เลือกว่าใครรัน agent/เบราว์เซอร์ไหน) = ความปลอดภัย: sensitive_data แทนค่าด้วย <secret:name> ใน cell output/checkpoints/tool results/task/result แต่ 'Not a sandbox' โค้ดที่โมเดลเขียนอ่านค่าได้ + screenshot/js()/cloud live view เผยค่าได้; allowed_domains 'a guard for an aligned model, not a sandbox' (fetch/images/iframes ของหน้าที่อนุญาตไม่ถูกกรอง, Python networking ของ agent นอก http_get ไม่ถูกกรอง) แนะนำ container/VM; Browser('chrome') = Chrome ที่เปิดอยู่พร้อมล็อกอิน. คำสั่งติดตั้งจาก README Path 2 (uv tool install browser-use==1.0.6, browser-use skill install). กราวด์ README ดึง 2026-11-19 ผ่าน GitHub API (ดาว 121,457, pushed 2026-11-18)"
     }
   ]
 }
