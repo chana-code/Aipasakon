@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 295,
+  "rotationIndex": 296,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3154,6 +3154,18 @@
       "postId": "122130162237259159",
       "card": "automation/runs/2026-11-20-tools-1800-browser-use-secrets-not-sandbox/card.png",
       "angle": "มุมใหม่ (ต่างจาก มิ.ย. = goal-level vs Playwright และ ก.ย. = เลือกว่าใครรัน agent/เบราว์เซอร์ไหน) = ความปลอดภัย: sensitive_data แทนค่าด้วย <secret:name> ใน cell output/checkpoints/tool results/task/result แต่ 'Not a sandbox' โค้ดที่โมเดลเขียนอ่านค่าได้ + screenshot/js()/cloud live view เผยค่าได้; allowed_domains 'a guard for an aligned model, not a sandbox' (fetch/images/iframes ของหน้าที่อนุญาตไม่ถูกกรอง, Python networking ของ agent นอก http_get ไม่ถูกกรอง) แนะนำ container/VM; Browser('chrome') = Chrome ที่เปิดอยู่พร้อมล็อกอิน. คำสั่งติดตั้งจาก README Path 2 (uv tool install browser-use==1.0.6, browser-use skill install). กราวด์ README ดึง 2026-11-19 ผ่าน GitHub API (ดาว 121,457, pushed 2026-11-18)"
+    },
+    {
+      "date": "2026-11-19",
+      "track": "news",
+      "subject": "us-banks-ai-agent-liability-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-21T01:00:00.000Z",
+      "sourceUrl": "https://techcrunch.com/2026/11/18/more-banks-says-customers-using-ai-agents-are-on-their-own-even-if-they-get-hacked/",
+      "blogUrl": "https://aipasakon.com/blog/us-banks-ai-agent-liability-2026",
+      "postId": "122130162279259159",
+      "card": "automation/runs/2026-11-21-news-0800-us-banks-ai-agent-liability/card.png",
+      "angle": "ข่าว 18 พ.ย. 2026 (<48h ตอนเตรียม 19 พ.ย.): Citi แก้ Online User Agreement ลูกค้ารับผิดชอบกิจกรรมผ่าน agent บุคคลที่สามรวมกรณีถูกแฮก/รหัสรั่ว, agent ของ Citi เองไม่มีภาระเพิ่ม; PNC แก้ 18 พ.ย.; Citizens อีเมล; JPMorgan+BofA ต.ค. (BofA email, TC 27 ต.ค.); เทียบ Claude Personal Finance (Plaid, read-only, Pro/Max/Ultra US beta, TC 5 พ.ย.). มุม = agent ถือรหัส = คุณ vs เชื่อมแบบอ่านอย่างเดียว. ไม่อ้างถึงธนาคารไทย. ข้าม Copilot Ignite / Nvidia-Huang / GPT-6.2 (openai.com ดึงไม่ได้)"
     }
   ]
 }
