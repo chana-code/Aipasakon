@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 296,
+  "rotationIndex": 297,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3166,6 +3166,17 @@
       "postId": "122130162279259159",
       "card": "automation/runs/2026-11-21-news-0800-us-banks-ai-agent-liability/card.png",
       "angle": "ข่าว 18 พ.ย. 2026 (<48h ตอนเตรียม 19 พ.ย.): Citi แก้ Online User Agreement ลูกค้ารับผิดชอบกิจกรรมผ่าน agent บุคคลที่สามรวมกรณีถูกแฮก/รหัสรั่ว, agent ของ Citi เองไม่มีภาระเพิ่ม; PNC แก้ 18 พ.ย.; Citizens อีเมล; JPMorgan+BofA ต.ค. (BofA email, TC 27 ต.ค.); เทียบ Claude Personal Finance (Plaid, read-only, Pro/Max/Ultra US beta, TC 5 พ.ย.). มุม = agent ถือรหัส = คุณ vs เชื่อมแบบอ่านอย่างเดียว. ไม่อ้างถึงธนาคารไทย. ข้าม Copilot Ignite / Nvidia-Huang / GPT-6.2 (openai.com ดึงไม่ได้)"
+    },
+    {
+      "date": "2026-11-20",
+      "track": "knowledge",
+      "subject": "localhost",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-21T18:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/localhost",
+      "postId": "122130255009259159",
+      "card": "automation/runs/2026-11-21-knowledge-1800-localhost-break-it-safely/card.png",
+      "angle": "มุมใหม่ (รอบก่อน 2026-09-17 = ก๊อป localhost:3000 ส่งคนอื่นแล้วเปิดไม่ได้ + สามสนาม + preview Netlify) = ความกลัวว่าแก้แล้วคนทั้งโลกเห็นทันที -> แบบฝึกจงใจพังบน local (ขั้น 5-6 ของบท) + กลไกรันบนเครื่อง = โปรแกรมทำงานค้างเสิร์ฟหน้าเว็บ ไม่ใช่ภาพนิ่ง + เหตุผลปลอดภัยสองชั้น (ไม่ออกเน็ต / เว็บจริงคนละชุด ของไหลทางเดียวไม่กระโดดเอง) + ความเข้าใจผิดข้อสอง (ต้อง deploy ก่อนถึงจะเห็นผล) โดยนัย + กับดักผ่านบนเครื่องฉันไม่เท่ากับทุกคน. ข้อเท็จจริงทั้งหมดจาก content/chapters/vibe-coding/localhost.mdx บรรทัด 17-27, 40, 74-80, 84-91, 109. เลือกแทน pickKnowledge=history (ใช้ 5 รอบแล้ว); localhost ใช้ 1 รอบ เก่าสุดในกลุ่มที่ใช้น้อยที่สุด"
     }
   ]
 }
