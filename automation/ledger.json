@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 297,
+  "rotationIndex": 298,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3177,6 +3177,17 @@
       "postId": "122130255009259159",
       "card": "automation/runs/2026-11-21-knowledge-1800-localhost-break-it-safely/card.png",
       "angle": "มุมใหม่ (รอบก่อน 2026-09-17 = ก๊อป localhost:3000 ส่งคนอื่นแล้วเปิดไม่ได้ + สามสนาม + preview Netlify) = ความกลัวว่าแก้แล้วคนทั้งโลกเห็นทันที -> แบบฝึกจงใจพังบน local (ขั้น 5-6 ของบท) + กลไกรันบนเครื่อง = โปรแกรมทำงานค้างเสิร์ฟหน้าเว็บ ไม่ใช่ภาพนิ่ง + เหตุผลปลอดภัยสองชั้น (ไม่ออกเน็ต / เว็บจริงคนละชุด ของไหลทางเดียวไม่กระโดดเอง) + ความเข้าใจผิดข้อสอง (ต้อง deploy ก่อนถึงจะเห็นผล) โดยนัย + กับดักผ่านบนเครื่องฉันไม่เท่ากับทุกคน. ข้อเท็จจริงทั้งหมดจาก content/chapters/vibe-coding/localhost.mdx บรรทัด 17-27, 40, 74-80, 84-91, 109. เลือกแทน pickKnowledge=history (ใช้ 5 รอบแล้ว); localhost ใช้ 1 รอบ เก่าสุดในกลุ่มที่ใช้น้อยที่สุด"
+    },
+    {
+      "date": "2026-11-20",
+      "track": "tools",
+      "subject": "cli-anything",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-22T08:00:00+07:00",
+      "sourceUrl": "https://github.com/HKUDS/CLI-Anything",
+      "postId": "122130255051259159",
+      "card": "automation/runs/2026-11-22-tools-0800-cli-anything-refine-loop/card.png",
+      "angle": "มุมใหม่ (ต่างจาก ก.ค. = สร้าง harness จากซอร์สโค้ด และ ก.ย. = ทะเบียน CLI-Hub) = ลูป refine: รอบแรกยังไม่ครบ (README Limitations 'May require iterative refinement') + /cli-anything:refine <path> [focus] = gap analysis ระหว่างความสามารถเต็มของโปรแกรมกับคำสั่งปัจจุบัน เขียนคำสั่ง+เทสต์+เอกสารเพิ่ม สั่งซ้ำได้ 'incremental and non-destructive' + ตัวอย่าง focus จริงจาก README ('I want more CLIs on image batch processing and filters') + Zero Compromise Dependencies (โปรแกรมจริงต้องมี เทสต์ fail ไม่ skip; LibreOffice->PDF, Blender render) + ข้อจำกัด frontier model / ต้องมีซอร์สโค้ด + Python 3.10+ + runtime = agent ที่รันโค้ดได้. 7 phase ยกจาก README Quick Start. กราวด์ README ดึงจาก raw.githubusercontent 2026-11-20; GitHub API 60,734 ดาว Apache-2.0"
     }
   ]
 }
