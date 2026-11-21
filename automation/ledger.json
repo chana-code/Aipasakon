@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 298,
+  "rotationIndex": 299,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3188,6 +3188,18 @@
       "postId": "122130255051259159",
       "card": "automation/runs/2026-11-22-tools-0800-cli-anything-refine-loop/card.png",
       "angle": "มุมใหม่ (ต่างจาก ก.ค. = สร้าง harness จากซอร์สโค้ด และ ก.ย. = ทะเบียน CLI-Hub) = ลูป refine: รอบแรกยังไม่ครบ (README Limitations 'May require iterative refinement') + /cli-anything:refine <path> [focus] = gap analysis ระหว่างความสามารถเต็มของโปรแกรมกับคำสั่งปัจจุบัน เขียนคำสั่ง+เทสต์+เอกสารเพิ่ม สั่งซ้ำได้ 'incremental and non-destructive' + ตัวอย่าง focus จริงจาก README ('I want more CLIs on image batch processing and filters') + Zero Compromise Dependencies (โปรแกรมจริงต้องมี เทสต์ fail ไม่ skip; LibreOffice->PDF, Blender render) + ข้อจำกัด frontier model / ต้องมีซอร์สโค้ด + Python 3.10+ + runtime = agent ที่รันโค้ดได้. 7 phase ยกจาก README Quick Start. กราวด์ README ดึงจาก raw.githubusercontent 2026-11-20; GitHub API 60,734 ดาว Apache-2.0"
+    },
+    {
+      "date": "2026-11-21",
+      "track": "news",
+      "subject": "signal-blocks-os-ai-agents-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-22T18:00:00+07:00",
+      "sourceUrl": "https://signal.org/blog/protecting-your-privacy/",
+      "blogUrl": "https://aipasakon.com/blog/signal-blocks-os-ai-agents-2026",
+      "postId": "122130337755259159",
+      "card": "automation/runs/2026-11-22-news-1800-signal-blocks-os-ai-agents/card.png",
+      "angle": "ข่าว 20 พ.ย. 2026 (Signal blog 20 Nov, Verge 12:30Z 20 Nov; slot 22 Nov 11:00Z = <48h): Signal กันแคปหน้าจอ iOS 27 + Android auto Screen security เมื่อเจอ AI assistant อ่านจอ; เป้า Gemini Intelligence / Siri Onscreen Awareness; ปิดเองได้แต่เสียคำรับประกัน; ยังไม่ครบ (filesystem, macOS ทำไม่ได้ -> แนะนำ Excluded Apps ใน System Settings > Siri); เคยทำกับ Recall; เรียกร้อง opt-out + docs; Muse/accessibility = skeleton key. มุม = การเข้ารหัสปลอดภัยแค่ถึงหน้าจอ. ข้าม Riemann/Claude (claim ยังไม่ยืนยัน), Google search homepage (Ars ดึงเนื้อหาไม่ได้), Anthropic IPO (การเงิน)"
     }
   ]
 }
