@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 299,
+  "rotationIndex": 300,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3200,6 +3200,17 @@
       "postId": "122130337755259159",
       "card": "automation/runs/2026-11-22-news-1800-signal-blocks-os-ai-agents/card.png",
       "angle": "ข่าว 20 พ.ย. 2026 (Signal blog 20 Nov, Verge 12:30Z 20 Nov; slot 22 Nov 11:00Z = <48h): Signal กันแคปหน้าจอ iOS 27 + Android auto Screen security เมื่อเจอ AI assistant อ่านจอ; เป้า Gemini Intelligence / Siri Onscreen Awareness; ปิดเองได้แต่เสียคำรับประกัน; ยังไม่ครบ (filesystem, macOS ทำไม่ได้ -> แนะนำ Excluded Apps ใน System Settings > Siri); เคยทำกับ Recall; เรียกร้อง opt-out + docs; Muse/accessibility = skeleton key. มุม = การเข้ารหัสปลอดภัยแค่ถึงหน้าจอ. ข้าม Riemann/Claude (claim ยังไม่ยืนยัน), Google search homepage (Ars ดึงเนื้อหาไม่ได้), Anthropic IPO (การเงิน)"
+    },
+    {
+      "date": "2026-11-21",
+      "track": "knowledge",
+      "subject": "know-your-ceiling",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-23T08:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/know-your-ceiling",
+      "postId": "122130339411259159",
+      "card": "automation/runs/2026-11-23-knowledge-0800-know-your-ceiling-30s-check/card.png",
+      "angle": "มุมใหม่ (รอบก่อน 2026-09-25 = เรียน vs เช่า + 4 ของหนัก + 4 สัญญาณ + ตัวอย่าง Supabase/Netlify) = เครื่องมือติดตัว เช็ก 30 วินาที 6 ข้อก่อนให้ AI แตะ (บรรทัด 115-126) พร้อมขยายเหตุผลแต่ละข้อ + ผูกข้อ 5 เขตอันตรายกับ 4 สัญญาณชนเพดาน (บรรทัด 62-67 สรุปสั้น) + เพดานขยับได้ ซอฟต์แวร์ขยับเร็วกว่าครัว (73-77, 87). ตัวอย่างเขตอันตราย ล็อกอิน/ข้อมูลผู้ใช้/เงิน จากบรรทัด 52, 62-63. เลือกเพราะใช้ 1 รอบ เก่าสุดในกลุ่มที่ใช้น้อยที่สุด"
     }
   ]
 }
