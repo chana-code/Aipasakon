@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 301,
+  "rotationIndex": 302,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3222,6 +3222,18 @@
       "postId": "122130444507259159",
       "card": "automation/runs/2026-11-23-tools-1800-crawl4ai-adaptive-stop/card.png",
       "angle": "มุมใหม่ (ต่างจาก มิ.ย. = -o markdown / -q / --deep-crawl และ ก.ย. = schema CSS/XPath ไม่ใช้ LLM + generate_schema) = AdaptiveCrawler รู้ว่าเมื่อไหร่ควรหยุด: digest(start_url, query); วัด Coverage/Consistency/Saturation; confidence 0-1 default threshold 0.7, max_pages 20, top_k_links 3; ปรับ 0.5-0.6 สำรวจ / 0.8+ ครบ; get_relevant_content(top_k) + export_knowledge_base JSONL; statistical (default) = no API calls, works offline, free vs embedding = semantic, cost by provider; Not recommended: full site archiving, structured extraction of known patterns, real-time monitoring; ตัวอย่าง query 'authentication endpoints rate limits' จาก API Documentation Crawler example. Python API ไม่ใช่ crwl -> runtime = agent ที่รันโค้ดได้. กราวด์ docs/md_v2/core/adaptive-crawling.md + README (raw.githubusercontent ดึง 2026-11-22); GitHub API 87,659 ดาว Apache-2.0 pushed 2026-11-20. pickTool เสนอ awesome-mcp (รอบก่อนข้ามเพราะไฟล์ใหญ่); เลือก crawl4ai ใช้ 2 รอบ เก่าสุด 2026-09-25"
+    },
+    {
+      "date": "2026-11-24",
+      "track": "news",
+      "subject": "claude-ship-review-fix-approve-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-24T18:00:00+07:00",
+      "sourceUrl": "https://claude.com/resources/articles/introducing-claude-ship",
+      "blogUrl": "https://aipasakon.com/blog/claude-ship-review-fix-approve-2026",
+      "postId": "122130573729259159",
+      "card": "automation/runs/2026-11-24-news-1800-claude-ship/card.png",
+      "angle": "ข่าว 23 พ.ย. 2026 (Claude blog + TechCrunch 22:05Z + Verge 20:00Z; slot 24 Nov 11:00Z <48h): Claude Ship = Code Review (GA, Quick/Standard/Deep, adversarial verify) + PR Steward (beta, fixes CI/conflicts/feedback, comments what changed+how to undo, designed NOT to approve/merge, @claude stop) + Claude Approvals (beta, policy file in repo in natural language, 'smarter CODEOWNERS', observe mode first); /ship in Claude Code; Team/Enterprise on GitHub; token billing, spend limits, observe mode still bills Code Review if policy uses it; not for ZDR/HIPAA/CMEK; Claude Code team stat merged PRs >2x Jun-Sep, revert share -40%+. มุม = การตัดสินย้ายจากกดอนุมัติทีละชิ้นไปเป็นเขียนกติกาไว้ล่วงหน้า. ข้าม Jensen Huang reinstatement (ซุบซิบ/การเมือง), Grok lawsuits, Amazon-Decart (การเงิน), Supertake (การลงทุน)"
     }
   ]
 }
