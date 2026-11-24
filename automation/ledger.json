@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 303,
+  "rotationIndex": 304,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3245,6 +3245,17 @@
       "postId": "122130573771259159",
       "card": "automation/runs/2026-11-25-knowledge-0800-build-loop-chat-vs-agent/card.png",
       "angle": "มุมใหม่ (รอบก่อน 2026-09-29 = ลูปห้าขั้น คำสั่งยาว vs ลูปเล็ก + ลงมือเขียนรายการ) = แชตพูด agent ทำ: ทำไมคุยในเว็บแล้วแอปไม่เปลี่ยน (ซอฟต์แวร์คือไฟล์บนเครื่อง บรรทัด 39-43; แชตพูดอย่างเดียว vs agent แก้ไฟล์จริง 92-100) + ภาพช่างก่อสร้างและจุดที่ภาพพัง (AI ไม่จำเมื่อวาน บรรทัด 112-114) + สามหน้าที่ ตัดสินใจ/ตัดสิน/จำ (66-73). เลือก build-loop เพราะใช้ 1 รอบ เก่าสุดในกลุ่มใช้น้อยสุด (pickKnowledge เสนอ history ซึ่งใช้ 5 รอบแล้ว). เข้าคู่กับข่าว Claude Ship ก่อนหน้า (คนยังเป็นเจ้าของการตัดสิน) แต่คนละเรื่อง"
+    },
+    {
+      "date": "2026-11-24",
+      "track": "tools",
+      "subject": "impeccable",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-25T18:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/skills/impeccable",
+      "postId": "122130573813259159",
+      "card": "automation/runs/2026-11-25-tools-1800-impeccable-live-mode/card.png",
+      "angle": "มุมใหม่ (ต่างจาก ก.ค. = ลายเซ็นดีไซน์ AI + คำสั่ง และ ก.ย. = npx impeccable detect + hook) = /impeccable live: overlay บน dev server, เลือก element, สลับ variants ในที่, accept แล้วเขียนกลับ source; Vite/Next/SvelteKit/Astro/Nuxt/plain HTML; generate = variants ของ element ที่ระบุชื่อ; narrow targets get better results. ความปลอดภัยจาก README: local checkout only ห้ามใส่เว็บจริง/ลด CSP; Apply ถ้าไม่มี chat agent poll ใน 1 นาที จะรัน codex/claude พร้อม --dangerously-bypass-approvals-and-sandbox / --permission-mode bypassPermissions และ inherit env -> ตั้ง IMPECCABLE_LIVE_COPY_AGENT=chat หรือ off; copy edits รัน impeccable:manual-edit-validate ใน package.json; live/detector web-only (native ไม่ได้). runtime = npx impeccable install + agent ที่รันโค้ดได้. กราวด์ README raw.githubusercontent ดึง 2026-11-24; GitHub API 115,671 ดาว Apache-2.0 pushed 2026-11-23. pickTool เสนอ awesome-mcp (ข้ามซ้ำ: มุมหลักใช้แล้ว 2 รอบ); impeccable ใช้ 2 รอบ เก่าสุด 2026-09-25"
     }
   ]
 }
