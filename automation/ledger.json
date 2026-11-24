@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 302,
+  "rotationIndex": 303,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3234,6 +3234,17 @@
       "postId": "122130573729259159",
       "card": "automation/runs/2026-11-24-news-1800-claude-ship/card.png",
       "angle": "ข่าว 23 พ.ย. 2026 (Claude blog + TechCrunch 22:05Z + Verge 20:00Z; slot 24 Nov 11:00Z <48h): Claude Ship = Code Review (GA, Quick/Standard/Deep, adversarial verify) + PR Steward (beta, fixes CI/conflicts/feedback, comments what changed+how to undo, designed NOT to approve/merge, @claude stop) + Claude Approvals (beta, policy file in repo in natural language, 'smarter CODEOWNERS', observe mode first); /ship in Claude Code; Team/Enterprise on GitHub; token billing, spend limits, observe mode still bills Code Review if policy uses it; not for ZDR/HIPAA/CMEK; Claude Code team stat merged PRs >2x Jun-Sep, revert share -40%+. มุม = การตัดสินย้ายจากกดอนุมัติทีละชิ้นไปเป็นเขียนกติกาไว้ล่วงหน้า. ข้าม Jensen Huang reinstatement (ซุบซิบ/การเมือง), Grok lawsuits, Amazon-Decart (การเงิน), Supertake (การลงทุน)"
+    },
+    {
+      "date": "2026-11-24",
+      "track": "knowledge",
+      "subject": "build-loop",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-25T08:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/build-loop",
+      "postId": "122130573771259159",
+      "card": "automation/runs/2026-11-25-knowledge-0800-build-loop-chat-vs-agent/card.png",
+      "angle": "มุมใหม่ (รอบก่อน 2026-09-29 = ลูปห้าขั้น คำสั่งยาว vs ลูปเล็ก + ลงมือเขียนรายการ) = แชตพูด agent ทำ: ทำไมคุยในเว็บแล้วแอปไม่เปลี่ยน (ซอฟต์แวร์คือไฟล์บนเครื่อง บรรทัด 39-43; แชตพูดอย่างเดียว vs agent แก้ไฟล์จริง 92-100) + ภาพช่างก่อสร้างและจุดที่ภาพพัง (AI ไม่จำเมื่อวาน บรรทัด 112-114) + สามหน้าที่ ตัดสินใจ/ตัดสิน/จำ (66-73). เลือก build-loop เพราะใช้ 1 รอบ เก่าสุดในกลุ่มใช้น้อยสุด (pickKnowledge เสนอ history ซึ่งใช้ 5 รอบแล้ว). เข้าคู่กับข่าว Claude Ship ก่อนหน้า (คนยังเป็นเจ้าของการตัดสิน) แต่คนละเรื่อง"
     }
   ]
 }
