@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 306,
+  "rotationIndex": 307,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3279,6 +3279,17 @@
       "postId": "122130656769259159",
       "card": "automation/runs/2026-11-26-knowledge-1800-project-files-repo-single-source/card.png",
       "angle": "มุมใหม่ (รอบก่อน 2026-10-03 = อ่านนามสกุลไฟล์ .tsx/.css/.json/.md/package.json + ถามกลับเมื่อ package.json ถูกแก้) = ของจริงอยู่ในโฟลเดอร์ ที่เหลือคือสิ่งที่อ่านจากโฟลเดอร์หรือสำเนา: AI แก้ = เปิด/หา/เขียนทับ/เซฟ เหมือน Word (บรรทัด 58-62) + ตามรอยเปลี่ยนสีปุ่มฟ้า->เขียว หน้าจอเป็นผลการอ่านไฟล์ (74-78) + โฟลเดอร์ = แหล่งความจริงเดียว (42) / repo = โฟลเดอร์เดิม+git จดประวัติ .git ซ่อน (46-49) / git ≠ GitHub (66-68) + ทำไมสำคัญ ชี้จุดไม่ได้/เวทมนตร์ (25) + ภาพแฟ้มสูตรอาหารและจุดที่พัง คอมพิวเตอร์อ่านเป๊ะ -> ต้องมี git (95-97). เลือกเพราะใช้ 1 รอบ เก่าสุดในกลุ่มใช้น้อยสุด (pickKnowledge เสนอ history ซึ่งใช้หลายรอบแล้ว)"
+    },
+    {
+      "date": "2026-11-25",
+      "track": "tools",
+      "subject": "prompts-chat",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-27T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/prompts-chat",
+      "postId": "122130657039259159",
+      "card": "automation/runs/2026-11-27-tools-0800-prompts-chat-plugin-mcp/card.png",
+      "angle": "มุมใหม่ (ต่างจาก มิ.ย. = ก๊อปจากคลังไปวางแชต และ ก.ย. = self-host คลังทีม) = ค้นคลังจากในตัว agent: Claude Code plugin (/plugin marketplace add f/prompts.chat + /plugin install prompts.chat@prompts.chat); /prompts.chat:prompts <query> --category/--type/--tag, /prompts.chat:skills <query>; get_prompt รับ variables เติม ${name}; search_skills/get_skill + Skill Manager agent ติดตั้ง skill ลง workspace; auto-activating Prompt Lookup/Skill Lookup; save ต้อง API key (prompts.chat/settings, PROMPTS_API_KEY); MCP remote https://prompts.chat/api/mcp (recommended) หรือ local npx -y prompts.chat mcp. คำเตือนของเราเอง: skill จากชุมชน = คำสั่งที่ agent ทำตามจริง อ่านก่อนติดตั้ง. กราวด์ README + CLAUDE-PLUGIN.md (raw.githubusercontent ดึง 2026-11-25); GitHub API 178,472 ดาว pushed 2026-11-25. pickTool เสนอ awesome-mcp (ข้ามซ้ำตามรอบก่อน); prompts-chat ใช้ 2 รอบ เก่าสุด 2026-09-29"
     }
   ]
 }
