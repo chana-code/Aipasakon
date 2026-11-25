@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 305,
+  "rotationIndex": 306,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3268,6 +3268,17 @@
       "postId": "122130573975259159",
       "card": "automation/runs/2026-11-26-news-0800-google-search-personal-intelligence/card.png",
       "angle": "ข่าว 23 พ.ย. 2026 17:00Z (Google blog Robby Stein + TechCrunch 19:14Z): Personal Intelligence ใน AI Mode เพิ่ม Wallet (ทยอยวันนี้, read-only ย้าย/จัดการ/ลงทุนเงินไม่ได้, รายจ่าย+สิทธิบัตร), Drive + Gemini app (อีกไม่กี่สัปดาห์), ต่อจาก Gmail/Calendar/Photos; opt-in ที่ Search Personalization > Connected Apps; ไอคอน Personalization เร็ว ๆ นี้; AI Overviews/AI Mode ปรับตาม recent search context ปิดใน Search Settings; ประกาศไม่ระบุประเทศ. มุม = อ่านได้อย่างเดียว ไม่ได้แปลว่าไม่เห็น + เช็กลิสต์ก่อนต่อ (Drive งานมีข้อมูลคนอื่น). ความสด: <48h ตอนเตรียม (24 พ.ย. 02:xxZ ~9 ชม.) ตาม precedent; ~56h ตอน slot ยิงจริง — เลือกเติม slot แทนการเว้นว่างเพราะรอบ 23 พ.ย. ไม่ได้รัน ทำให้ slot 24 พ.ย. 08:00 ว่าง. ไม่ให้คำแนะนำการเงิน"
+    },
+    {
+      "date": "2026-11-25",
+      "track": "knowledge",
+      "subject": "project-files-repo",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-26T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/project-files-repo",
+      "postId": "122130656769259159",
+      "card": "automation/runs/2026-11-26-knowledge-1800-project-files-repo-single-source/card.png",
+      "angle": "มุมใหม่ (รอบก่อน 2026-10-03 = อ่านนามสกุลไฟล์ .tsx/.css/.json/.md/package.json + ถามกลับเมื่อ package.json ถูกแก้) = ของจริงอยู่ในโฟลเดอร์ ที่เหลือคือสิ่งที่อ่านจากโฟลเดอร์หรือสำเนา: AI แก้ = เปิด/หา/เขียนทับ/เซฟ เหมือน Word (บรรทัด 58-62) + ตามรอยเปลี่ยนสีปุ่มฟ้า->เขียว หน้าจอเป็นผลการอ่านไฟล์ (74-78) + โฟลเดอร์ = แหล่งความจริงเดียว (42) / repo = โฟลเดอร์เดิม+git จดประวัติ .git ซ่อน (46-49) / git ≠ GitHub (66-68) + ทำไมสำคัญ ชี้จุดไม่ได้/เวทมนตร์ (25) + ภาพแฟ้มสูตรอาหารและจุดที่พัง คอมพิวเตอร์อ่านเป๊ะ -> ต้องมี git (95-97). เลือกเพราะใช้ 1 รอบ เก่าสุดในกลุ่มใช้น้อยสุด (pickKnowledge เสนอ history ซึ่งใช้หลายรอบแล้ว)"
     }
   ]
 }
