@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 307,
+  "rotationIndex": 308,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3290,6 +3290,18 @@
       "postId": "122130657039259159",
       "card": "automation/runs/2026-11-27-tools-0800-prompts-chat-plugin-mcp/card.png",
       "angle": "มุมใหม่ (ต่างจาก มิ.ย. = ก๊อปจากคลังไปวางแชต และ ก.ย. = self-host คลังทีม) = ค้นคลังจากในตัว agent: Claude Code plugin (/plugin marketplace add f/prompts.chat + /plugin install prompts.chat@prompts.chat); /prompts.chat:prompts <query> --category/--type/--tag, /prompts.chat:skills <query>; get_prompt รับ variables เติม ${name}; search_skills/get_skill + Skill Manager agent ติดตั้ง skill ลง workspace; auto-activating Prompt Lookup/Skill Lookup; save ต้อง API key (prompts.chat/settings, PROMPTS_API_KEY); MCP remote https://prompts.chat/api/mcp (recommended) หรือ local npx -y prompts.chat mcp. คำเตือนของเราเอง: skill จากชุมชน = คำสั่งที่ agent ทำตามจริง อ่านก่อนติดตั้ง. กราวด์ README + CLAUDE-PLUGIN.md (raw.githubusercontent ดึง 2026-11-25); GitHub API 178,472 ดาว pushed 2026-11-25. pickTool เสนอ awesome-mcp (ข้ามซ้ำตามรอบก่อน); prompts-chat ใช้ 2 รอบ เก่าสุด 2026-09-29"
+    },
+    {
+      "date": "2026-11-26",
+      "track": "news",
+      "subject": "chatgpt-chat-work-shared-limits-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-27T18:00:00+07:00",
+      "sourceUrl": "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/",
+      "blogUrl": "https://aipasakon.com/blog/chatgpt-chat-work-shared-limits-2026",
+      "postId": "122130734931259159",
+      "card": "automation/runs/2026-11-27-news-1800-chatgpt-shared-limits/card.png",
+      "angle": "ข่าว TechCrunch 25 พ.ย. 2026 20:03Z (Jagmeet Singh) + บริบท TechCrunch 2 พ.ย. (อีเมล OpenAI): Tibo Sottiaux โพสต์ X วันอังคาร เริ่มปล่อย Chat+Work รวมให้ Pro กลุ่มเล็ก; โฆษก: มิเตอร์เดียว, ส่วนใหญ่ไม่กระทบ คนใช้หนักสุดอาจชนเร็วขึ้น, Instant ไม่จำกัด/ไม่นับ/ใช้ต่อได้หลังหมด, จะปรับประสิทธิภาพ; ขยายวงกว้างธันวาคม ตามหน้า support (ไม่มีลิงก์); ไม่มีตัวเลขเพดาน; Anthropic รวม Claude chat+Cowork ก.ย. มุม = ถังเดียว งาน agent กินหลายรอบ -> แยกงานให้ถูกถัง (Instant งานเบา). คำอธิบายว่างาน agent กินหลายรอบเป็นการอธิบายกลไกของเรา ไม่ใช่ตัวเลขจาก OpenAI. ก่อนหน้านี้เคยข้ามข่าวนี้ (แหล่งบาง แค่อีเมล) ตอนนี้มีการปล่อยจริง+คำชี้แจงโฆษก. ความสด ~39h ตอน slot. ข้ามข่าว Nvidia/Jensen (ซุบซิบ), S&P (การเงิน), Anthropic หุ้นต่ำกว่า IPO (การลงทุน)"
     }
   ]
 }
