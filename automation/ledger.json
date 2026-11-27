@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 309,
+  "rotationIndex": 312,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3313,6 +3313,35 @@
       "postId": "122130734985259159",
       "card": "automation/runs/2026-11-28-knowledge-0800-prompter-operator-architect/card.png",
       "angle": "มุมใหม่ (รอบก่อน 2026-10-06 = 90% ที่มองไม่เห็น/สามช่องว่าง/ทำไมของที่ทำงานได้ถึงพัง) = สามขั้น Prompter (สั่งรวดเดียวห้าอย่างแล้วลุ้น) -> Operator (commit ก่อนแตะ แก้ทีละอย่าง มีไฟล์ความจำ) -> Architect (ถือทั้งระบบ ดมกลิ่นเขตแดง รู้เพดาน เช่าส่วนที่เกิน) + ความต่างระหว่างขั้นคือการจัดการความซับซ้อน ไม่ใช่เขียนโค้ดเก่ง + ความเชื่อผิดข้อสาม AI ทำการพิมพ์ คุณยังตัดสินใจ. กราวด์จากหัวข้อ 'สามขั้นของคนที่ใช้ AI สร้างของ' และ 'เคลียร์สามความเข้าใจผิด'. เลือกเพราะใช้แค่ 1 รอบและไม่อยู่ใน 12 รอบล่าสุด (pickKnowledge เสนอ history ซึ่งใช้ไป 5 รอบแล้ว)"
+    },
+    {
+      "date": "2026-11-27",
+      "track": "tools",
+      "subject": "github-mcp",
+      "status": "draft",
+      "sourceUrl": "https://aipasakon.com/skills/github-mcp",
+      "card": "automation/runs/2026-11-28-tools-1800-github-mcp-actions-triage/card.png",
+      "angle": "มุมใหม่ (ต่างจาก ส.ค. = read-only/lockdown ความปลอดภัย, ต.ค. = เลือก toolset ลด context) = use case วินิจฉัย GitHub Actions ที่ fail: toolset actions ไม่อยู่ใน default (context, repos, issues, pull_requests, users) ต้องเปิดเอง; remote URL https://api.githubcopilot.com/mcp/x/actions/readonly (docs/remote-server.md); คำสั่ง Claude Code legacy form claude mcp add --transport http ... -H Authorization Bearer PAT (docs/installation-guides/install-claude.md) แทน URL ด้วย toolset path; get_job_logs มี failed_only, return_content, tail_lines (README Tools); การแยกประเภท code/config/infra failure + rerun มีเหตุผลแค่ infra จาก pkg/skills/catalog/skills/workflow-failure-triage/SKILL.md. ไม่ได้โปรโมต MCP Skills (--features=skills) เพราะต้องการ client ที่รองรับ skills extension ทดลอง ยืนยันใน Claude Code ไม่ได้. GitHub API 34,786 ดาว pushed 2026-11-26 (ดึง 2026-11-27). คำเตือน PAT ไม่ commit จาก Token Security Best Practices"
+    },
+    {
+      "date": "2026-11-27",
+      "track": "tools",
+      "subject": "github-mcp",
+      "status": "draft",
+      "sourceUrl": "https://aipasakon.com/skills/github-mcp",
+      "card": "automation/runs/2026-11-28-tools-1800-github-mcp-actions-triage/card.png",
+      "angle": "มุมใหม่ (ต่างจาก ส.ค. = read-only/lockdown ความปลอดภัย, ต.ค. = เลือก toolset ลด context) = use case วินิจฉัย GitHub Actions ที่ fail: toolset actions ไม่อยู่ใน default (context, repos, issues, pull_requests, users) ต้องเปิดเอง; remote URL https://api.githubcopilot.com/mcp/x/actions/readonly (docs/remote-server.md); คำสั่ง Claude Code legacy form claude mcp add --transport http ... -H Authorization Bearer PAT (docs/installation-guides/install-claude.md) แทน URL ด้วย toolset path; get_job_logs มี failed_only, return_content, tail_lines (README Tools); การแยกประเภท code/config/infra failure + rerun มีเหตุผลแค่ infra จาก pkg/skills/catalog/skills/workflow-failure-triage/SKILL.md. ไม่ได้โปรโมต MCP Skills (--features=skills) เพราะต้องการ client ที่รองรับ skills extension ทดลอง ยืนยันใน Claude Code ไม่ได้. GitHub API 34,786 ดาว pushed 2026-11-26 (ดึง 2026-11-27). คำเตือน PAT ไม่ commit จาก Token Security Best Practices"
+    },
+    {
+      "date": "2026-11-27",
+      "track": "tools",
+      "subject": "github-mcp",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-28T18:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/skills/github-mcp",
+      "postId": "122130809481259159",
+      "card": "automation/runs/2026-11-28-tools-1800-github-mcp-actions-triage/card.png",
+      "angle": "มุมใหม่ (ต่างจาก ส.ค. = read-only/lockdown ความปลอดภัย, ต.ค. = เลือก toolset ลด context) = use case วินิจฉัย GitHub Actions ที่ fail: toolset actions ไม่อยู่ใน default (context, repos, issues, pull_requests, users) ต้องเปิดเอง; remote URL https://api.githubcopilot.com/mcp/x/actions/readonly (docs/remote-server.md); คำสั่ง Claude Code legacy form claude mcp add --transport http ... -H Authorization Bearer PAT (docs/installation-guides/install-claude.md) แทน URL ด้วย toolset path; get_job_logs มี failed_only, return_content, tail_lines (README Tools); การแยกประเภท code/config/infra failure + rerun มีเหตุผลแค่ infra จาก pkg/skills/catalog/skills/workflow-failure-triage/SKILL.md. ไม่ได้โปรโมต MCP Skills (--features=skills) เพราะต้องการ client ที่รองรับ skills extension ทดลอง ยืนยันใน Claude Code ไม่ได้. GitHub API 34,786 ดาว pushed 2026-11-26 (ดึง 2026-11-27). คำเตือน PAT ไม่ commit จาก Token Security Best Practices"
     }
   ]
 }
