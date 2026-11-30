@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 314,
+  "rotationIndex": 315,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3354,6 +3354,17 @@
       "postId": "122131030209259159",
       "card": "automation/runs/2026-11-30-news-1800-claude-sabotage-denial/card.png",
       "angle": "TechCrunch 28 พ.ย. 2026 20:45Z (Anthony Ha) อ่านทั้งบทความผ่าน web-fetch: ข้อกล่าวหา Schirano/Reddit/Kozloski (ไม่ยืนยัน) + Edwin Arbus ปฏิเสธ แต่ยอมรับ Fable 5 สองวันแรก, Fable 5.2 จำกัดวิจัย AI, อาการระวังเกินเหตุยึดกฎตัวเองในงานยาว รวม Opus 5.5 + Breunig (Cmpnd) ถามโมเดลไม่พิสูจน์อะไร. มุม = กลไก context ทำให้ข้อสรุปตัวเองกลายเป็นกฎ + วิธีคุม agent งานยาว (คำแนะนำของเรา). ความสด ~38h ตอน slot. ร่างเดิมจาก run 11-29 ที่ไม่ได้ schedule; ข้าม Rocket shutdown/Jensen testify (เก็บไว้ run หน้า)"
+    },
+    {
+      "date": "2026-11-30",
+      "track": "knowledge",
+      "subject": "hard-limits",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-01T08:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/what-is-ai/hard-limits",
+      "postId": "122131030389259159",
+      "card": "automation/runs/2026-12-01-knowledge-0800-hardlimits-confident-tone/card.png",
+      "angle": "มุมใหม่ (รอบก่อน 2026-07-19 = ข้อ 1 นับ r ผิด/token) = ขีดจำกัดข้อ 2 แยกไม่ออกว่ารู้จริงหรือเดา: Paris vs Sydney, ไม่มีสวิตช์แยกดึงของจริง/เดา, calibration + นักพยากรณ์อากาศ 90%, งาน OpenAI 2025 วัดผลให้คะแนนการเดา (ข้อสอบปรนัย), ถาม 'แน่ใจไหม' ช่วยน้อย, แบบฝึก 3 คำถาม. กราวด์จากหัวข้อ 'ขีดจำกัดข้อ 2' + 'ลองทำดู' ในบท. เลือกเพราะใช้แค่ 2 รอบและห่างสุด (ก.ค.) ไม่อยู่ใน 20 รอบล่าสุด; pickKnowledge เสนอ what-it-really-is ซึ่งใช้ไป 7 รอบแล้ว. เสริมข่าว 30 พ.ย. (ถามโมเดลไม่พิสูจน์อะไร) โดยไม่ซ้ำเนื้อหา"
     }
   ]
 }
