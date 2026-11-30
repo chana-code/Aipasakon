@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 312,
+  "rotationIndex": 314,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3342,6 +3342,18 @@
       "postId": "122130809481259159",
       "card": "automation/runs/2026-11-28-tools-1800-github-mcp-actions-triage/card.png",
       "angle": "มุมใหม่ (ต่างจาก ส.ค. = read-only/lockdown ความปลอดภัย, ต.ค. = เลือก toolset ลด context) = use case วินิจฉัย GitHub Actions ที่ fail: toolset actions ไม่อยู่ใน default (context, repos, issues, pull_requests, users) ต้องเปิดเอง; remote URL https://api.githubcopilot.com/mcp/x/actions/readonly (docs/remote-server.md); คำสั่ง Claude Code legacy form claude mcp add --transport http ... -H Authorization Bearer PAT (docs/installation-guides/install-claude.md) แทน URL ด้วย toolset path; get_job_logs มี failed_only, return_content, tail_lines (README Tools); การแยกประเภท code/config/infra failure + rerun มีเหตุผลแค่ infra จาก pkg/skills/catalog/skills/workflow-failure-triage/SKILL.md. ไม่ได้โปรโมต MCP Skills (--features=skills) เพราะต้องการ client ที่รองรับ skills extension ทดลอง ยืนยันใน Claude Code ไม่ได้. GitHub API 34,786 ดาว pushed 2026-11-26 (ดึง 2026-11-27). คำเตือน PAT ไม่ commit จาก Token Security Best Practices"
+    },
+    {
+      "date": "2026-11-30",
+      "track": "news",
+      "subject": "anthropic-denies-claude-sabotage-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-11-30T18:00:00+07:00",
+      "sourceUrl": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+      "blogUrl": "https://aipasakon.com/blog/anthropic-denies-claude-sabotage-2026",
+      "postId": "122131030209259159",
+      "card": "automation/runs/2026-11-30-news-1800-claude-sabotage-denial/card.png",
+      "angle": "TechCrunch 28 พ.ย. 2026 20:45Z (Anthony Ha) อ่านทั้งบทความผ่าน web-fetch: ข้อกล่าวหา Schirano/Reddit/Kozloski (ไม่ยืนยัน) + Edwin Arbus ปฏิเสธ แต่ยอมรับ Fable 5 สองวันแรก, Fable 5.2 จำกัดวิจัย AI, อาการระวังเกินเหตุยึดกฎตัวเองในงานยาว รวม Opus 5.5 + Breunig (Cmpnd) ถามโมเดลไม่พิสูจน์อะไร. มุม = กลไก context ทำให้ข้อสรุปตัวเองกลายเป็นกฎ + วิธีคุม agent งานยาว (คำแนะนำของเรา). ความสด ~38h ตอน slot. ร่างเดิมจาก run 11-29 ที่ไม่ได้ schedule; ข้าม Rocket shutdown/Jensen testify (เก็บไว้ run หน้า)"
     }
   ]
 }
