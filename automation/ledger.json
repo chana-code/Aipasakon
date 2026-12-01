@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 317,
+  "rotationIndex": 318,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3388,6 +3388,17 @@
       "postId": "122131103625259159",
       "card": "automation/runs/2026-12-02-news-0800-amazon-quick-office-apps/card.png",
       "angle": "The Verge (Weatherbed 30 พ.ย. 13:14Z, curl ตรง) + TechCrunch (Forristal 30 พ.ย. 13:47Z) + aboutamazon.com (Jigar Thakkar) อ่านผ่าน web-fetch; Ars ดึงไม่ได้. มุม = เอกสารที่ agent เป็นผู้ร่วมแก้ (เคอร์เซอร์ของตัวเอง, tracked changes, ข้อมูลสดเป็น suggestion ลิงก์ที่มา, knowledge graph+changelog รายไฟล์) + เกณฑ์ 4 ข้อเลือกเครื่องมือ (คำแนะนำของเรา). preview Docs ธ.ค., Sheets/Slides ม.ค. 2027; ราคา 20 USD/ผู้ใช้/เดือน มาจาก TechCrunch เท่านั้น; ไม่มีข้อมูลไทย. ความสด ~35h ตอน slot. ข้าม Anthropic delays model / OpenAI pace AI (เป็นนโยบาย ใกล้กับข่าว 30 พ.ย.)"
+    },
+    {
+      "date": "2026-12-01",
+      "track": "knowledge",
+      "subject": "reversibility",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-02T18:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/reversibility",
+      "postId": "122131103853259159",
+      "card": "automation/runs/2026-12-02-knowledge-1800-reversibility-undo-vs-savepoint/card.png",
+      "angle": "มุมใหม่ (รอบก่อน 2026-08-28 = commit vs branch + เคส backup/pre-email-rewrite) = undo นับเป็นก้าว ไม่ได้นับเป็นสภาพงาน (กดน้อยยังพัง กดมากเลยจุดดี) vs จุดถอยที่มีชื่อ; commit ไม่ใช่ยืนยันถาวร แต่เพิ่มเซฟพอยต์; กฎข้อ 1 + สั่ง AI commit ก่อนแก้ + อ่านรายงานกลับ (ไม่รายงาน = ยังไม่มีจุดถอย). กราวด์จากบทนำ, หัวข้อ ทำไม commit ถึงเป็นความปลอดภัย, กฎข้อแรก. เลือกเพราะใช้ 1 รอบ ห่าง 3 เดือน; pickKnowledge เสนอ history ซึ่งใช้ 5 รอบแล้ว. ต่อจากข่าวเช้าเดียวกัน (Amazon Quick, AI แก้ไฟล์ต้องตรวจย้อนได้) โดยไม่ซ้ำเนื้อหา"
     }
   ]
 }
