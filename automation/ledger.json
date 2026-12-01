@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 318,
+  "rotationIndex": 319,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3399,6 +3399,17 @@
       "postId": "122131103853259159",
       "card": "automation/runs/2026-12-02-knowledge-1800-reversibility-undo-vs-savepoint/card.png",
       "angle": "มุมใหม่ (รอบก่อน 2026-08-28 = commit vs branch + เคส backup/pre-email-rewrite) = undo นับเป็นก้าว ไม่ได้นับเป็นสภาพงาน (กดน้อยยังพัง กดมากเลยจุดดี) vs จุดถอยที่มีชื่อ; commit ไม่ใช่ยืนยันถาวร แต่เพิ่มเซฟพอยต์; กฎข้อ 1 + สั่ง AI commit ก่อนแก้ + อ่านรายงานกลับ (ไม่รายงาน = ยังไม่มีจุดถอย). กราวด์จากบทนำ, หัวข้อ ทำไม commit ถึงเป็นความปลอดภัย, กฎข้อแรก. เลือกเพราะใช้ 1 รอบ ห่าง 3 เดือน; pickKnowledge เสนอ history ซึ่งใช้ 5 รอบแล้ว. ต่อจากข่าวเช้าเดียวกัน (Amazon Quick, AI แก้ไฟล์ต้องตรวจย้อนได้) โดยไม่ซ้ำเนื้อหา"
+    },
+    {
+      "date": "2026-12-01",
+      "track": "tools",
+      "subject": "fabric",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-03T08:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/skills/fabric",
+      "postId": "122131103985259159",
+      "card": "automation/runs/2026-12-03-tools-0800-fabric-custom-patterns/card.png",
+      "angle": "มุมใหม่ (มิ.ย. = คลัง pattern สำเร็จรูป; ก.ย. = ชั้น strategy cot/tot) = Custom Patterns: pattern = โฟลเดอร์ + system.md, ตั้งค่าผ่าน fabric --setup > Tools > Custom Patterns, ของเราชนะชื่อซ้ำ, ขึ้นใน --listpatterns, ไม่ถูก --updatepatterns ทับ, private; + --dry-run ดู prompt ก่อนส่งโดยไม่เรียกโมเดล. ทั้งหมดจาก README danielmiessler/fabric (หัวข้อ Custom Patterns, Dry Run Mode, Just use the Patterns) ดึง 2026-12-01; GitHub 44,817 ดาว pushed 2026-12-01. ตัวอย่างสรุปอีเมลลูกค้าเป็นตัวอย่างของเรา. runtime: CLI ต้องติดตั้ง+API key, ไม่รันในแชต"
     }
   ]
 }
