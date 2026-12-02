@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 319,
+  "rotationIndex": 320,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3410,6 +3410,18 @@
       "postId": "122131103985259159",
       "card": "automation/runs/2026-12-03-tools-0800-fabric-custom-patterns/card.png",
       "angle": "มุมใหม่ (มิ.ย. = คลัง pattern สำเร็จรูป; ก.ย. = ชั้น strategy cot/tot) = Custom Patterns: pattern = โฟลเดอร์ + system.md, ตั้งค่าผ่าน fabric --setup > Tools > Custom Patterns, ของเราชนะชื่อซ้ำ, ขึ้นใน --listpatterns, ไม่ถูก --updatepatterns ทับ, private; + --dry-run ดู prompt ก่อนส่งโดยไม่เรียกโมเดล. ทั้งหมดจาก README danielmiessler/fabric (หัวข้อ Custom Patterns, Dry Run Mode, Just use the Patterns) ดึง 2026-12-01; GitHub 44,817 ดาว pushed 2026-12-01. ตัวอย่างสรุปอีเมลลูกค้าเป็นตัวอย่างของเรา. runtime: CLI ต้องติดตั้ง+API key, ไม่รันในแชต"
+    },
+    {
+      "date": "2026-12-02",
+      "track": "news",
+      "subject": "character-ai-chat-data-auction-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-03T18:00:00+07:00",
+      "sourceUrl": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/",
+      "blogUrl": "https://aipasakon.com/blog/character-ai-chat-data-auction-2026",
+      "postId": "122131171215259159",
+      "card": "automation/runs/2026-12-03-news-1800-characterai-chat-data-auction/card.png",
+      "angle": "TechCrunch (Silberling 1 ธ.ค. 21:21Z) + NC DOJ แถลงการณ์ 30 พ.ย. + Character.AI blog 12 ต.ค. อ่านผ่าน web-fetch (curl โดน Cloudflare). มุม = แชตกับ AI คือทรัพย์สินบริษัท; privacy policy ผูกกับบริษัทไม่ใช่ข้อมูล; Chapter 11 -> ผู้ซื้อ LLC นิรนามตั้งก่อน 1 วัน 10M USD; 21M บัญชี/2.1M เด็ก (ตัวเลขอัยการ); 42 AGs คัดค้าน; ศาลตั้ง Consumer Privacy Ombudsman + เช็กลิสต์ 4 ข้อ (คำแนะนำของเรา). ยังไม่มีศาลอนุมัติ/วันพิจารณา; ไม่มีข้อมูลผู้ใช้นอกสหรัฐ. ความสด ~38h ตอน slot. ข้าม Amazon Ergo (เพิ่งทำ Amazon), agents cheat tests (ใกล้ข่าว 30 พ.ย.), Google opt-out training"
     }
   ]
 }
