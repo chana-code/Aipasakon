@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 320,
+  "rotationIndex": 321,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3422,6 +3422,17 @@
       "postId": "122131171215259159",
       "card": "automation/runs/2026-12-03-news-1800-characterai-chat-data-auction/card.png",
       "angle": "TechCrunch (Silberling 1 ธ.ค. 21:21Z) + NC DOJ แถลงการณ์ 30 พ.ย. + Character.AI blog 12 ต.ค. อ่านผ่าน web-fetch (curl โดน Cloudflare). มุม = แชตกับ AI คือทรัพย์สินบริษัท; privacy policy ผูกกับบริษัทไม่ใช่ข้อมูล; Chapter 11 -> ผู้ซื้อ LLC นิรนามตั้งก่อน 1 วัน 10M USD; 21M บัญชี/2.1M เด็ก (ตัวเลขอัยการ); 42 AGs คัดค้าน; ศาลตั้ง Consumer Privacy Ombudsman + เช็กลิสต์ 4 ข้อ (คำแนะนำของเรา). ยังไม่มีศาลอนุมัติ/วันพิจารณา; ไม่มีข้อมูลผู้ใช้นอกสหรัฐ. ความสด ~38h ตอน slot. ข้าม Amazon Ergo (เพิ่งทำ Amazon), agents cheat tests (ใกล้ข่าว 30 พ.ย.), Google opt-out training"
+    },
+    {
+      "date": "2026-12-02",
+      "track": "knowledge",
+      "subject": "deploy",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-04T08:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/deploy",
+      "postId": "122131171593259159",
+      "card": "automation/runs/2026-12-04-knowledge-0800-deploy-read-the-status/card.png",
+      "angle": "มุมใหม่ (รอบก่อน 2026-08-27 = 5 ขั้นของสายพาน + บันไดไล่หาขั้นที่ค้าง + ทำไม deploy พังปลอดภัย) = อ่านสถานะ deploy สามแบบ building/published/failed เป็นเครื่องมือตัดสินว่าปัญหาอยู่ที่โค้ดหรืออยู่ที่ของยังไปไม่ถึง + ความเข้าใจผิด commit = ขึ้นเว็บ และแก้แล้วเว็บเปลี่ยนทันที + ลำดับ 4 ข้อ (push แล้วยัง -> ดูสถานะ -> failed ก็อป error ให้ AI -> แก้โค้ดซ้ำเมื่อ published แล้วยังผิด). กราวด์จากหัวข้อ 'วิธีอ่านสถานะ deploy', 'ในทางปฏิบัติ' (auto-deploy Netlify/Vercel), 'ความเข้าใจผิดที่พบบ่อย'. ข้อ 'ก็อป error ให้ AI' เป็นคำแนะนำของเรา. เลือกเพราะใช้ 1 รอบ ห่าง 3 เดือน; pickKnowledge เสนอ history ซึ่งใช้ 5 รอบแล้ว; judgment-safety (เข้ากับข่าว Character.AI) ใช้มุมโซนแดงไปแล้ว 2 พ.ย. จึงไม่ซ้ำ"
     }
   ]
 }
