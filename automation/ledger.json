@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 321,
+  "rotationIndex": 324,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3433,6 +3433,35 @@
       "postId": "122131171593259159",
       "card": "automation/runs/2026-12-04-knowledge-0800-deploy-read-the-status/card.png",
       "angle": "มุมใหม่ (รอบก่อน 2026-08-27 = 5 ขั้นของสายพาน + บันไดไล่หาขั้นที่ค้าง + ทำไม deploy พังปลอดภัย) = อ่านสถานะ deploy สามแบบ building/published/failed เป็นเครื่องมือตัดสินว่าปัญหาอยู่ที่โค้ดหรืออยู่ที่ของยังไปไม่ถึง + ความเข้าใจผิด commit = ขึ้นเว็บ และแก้แล้วเว็บเปลี่ยนทันที + ลำดับ 4 ข้อ (push แล้วยัง -> ดูสถานะ -> failed ก็อป error ให้ AI -> แก้โค้ดซ้ำเมื่อ published แล้วยังผิด). กราวด์จากหัวข้อ 'วิธีอ่านสถานะ deploy', 'ในทางปฏิบัติ' (auto-deploy Netlify/Vercel), 'ความเข้าใจผิดที่พบบ่อย'. ข้อ 'ก็อป error ให้ AI' เป็นคำแนะนำของเรา. เลือกเพราะใช้ 1 รอบ ห่าง 3 เดือน; pickKnowledge เสนอ history ซึ่งใช้ 5 รอบแล้ว; judgment-safety (เข้ากับข่าว Character.AI) ใช้มุมโซนแดงไปแล้ว 2 พ.ย. จึงไม่ซ้ำ"
+    },
+    {
+      "date": "2026-12-03",
+      "track": "tools",
+      "subject": "mcp-chrome",
+      "status": "draft",
+      "sourceUrl": "https://aipasakon.com/skills/mcp-chrome",
+      "card": "automation/runs/2026-12-04-tools-1800-mcp-chrome-console-network/card.png",
+      "angle": "มุมใหม่ (ก.ค. = ใช้ Chrome ที่ล็อกอินไว้ + ค้นแท็บเชิงความหมาย; ก.ย. = fully local + history/bookmarks) = ดีบักเว็บของตัวเอง: chrome_console + chrome_network_capture_start/stop (includeStatic default false) + chrome_network_debugger_start/stop (รวม response body) ให้ AI เห็น error กับคำขอที่ล้มเหลวจากหน้าจริง; ตัวอย่าง README 'search API ... response structure'. ทั้งหมดจาก README + docs/TOOLS.md ของ hangwin/mcp-chrome ดึง 2026-12-03; GitHub API 12,571 ดาว, release ล่าสุด v1.0.0 2025-12-29, pushed_at 2026-01-06 (บอกตรง ๆ ว่าไม่อัปเดต). ตัวอย่าง localhost:3000 เป็นของเรา. คำเตือน debugger ส่ง response body ให้โมเดล = ของเรา. runtime: MCP ผ่าน agent, Node>=20, โหลด extension เอง. เลือกเพราะใช้ 2 รอบ ล่าสุด 19 ก.ย. (ห่างสุดในกลุ่ม 2 รอบ). เข้ากับบท knowledge deploy 4 ธ.ค. เช้า (อ่านสถานะ/ก็อป error ให้ AI)"
+    },
+    {
+      "date": "2026-12-03",
+      "track": "tools",
+      "subject": "mcp-chrome",
+      "status": "draft",
+      "sourceUrl": "https://aipasakon.com/skills/mcp-chrome",
+      "card": "automation/runs/2026-12-04-tools-1800-mcp-chrome-console-network/card.png",
+      "angle": "มุมใหม่ (ก.ค. = ใช้ Chrome ที่ล็อกอินไว้ + ค้นแท็บเชิงความหมาย; ก.ย. = fully local + history/bookmarks) = ดีบักเว็บของตัวเอง: chrome_console + chrome_network_capture_start/stop (includeStatic default false) + chrome_network_debugger_start/stop (รวม response body) ให้ AI เห็น error กับคำขอที่ล้มเหลวจากหน้าจริง; ตัวอย่าง README 'search API ... response structure'. ทั้งหมดจาก README + docs/TOOLS.md ของ hangwin/mcp-chrome ดึง 2026-12-03; GitHub API 12,571 ดาว, release ล่าสุด v1.0.0 2025-12-29, pushed_at 2026-01-06 (บอกตรง ๆ ว่าไม่อัปเดต). ตัวอย่าง localhost:3000 เป็นของเรา. คำเตือน debugger ส่ง response body ให้โมเดล = ของเรา. runtime: MCP ผ่าน agent, Node>=20, โหลด extension เอง. เลือกเพราะใช้ 2 รอบ ล่าสุด 19 ก.ย. (ห่างสุดในกลุ่ม 2 รอบ). เข้ากับบท knowledge deploy 4 ธ.ค. เช้า (อ่านสถานะ/ก็อป error ให้ AI)"
+    },
+    {
+      "date": "2026-12-03",
+      "track": "tools",
+      "subject": "mcp-chrome",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-04T18:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/skills/mcp-chrome",
+      "postId": "122131240659259159",
+      "card": "automation/runs/2026-12-04-tools-1800-mcp-chrome-console-network/card.png",
+      "angle": "มุมใหม่ (ก.ค. = ใช้ Chrome ที่ล็อกอินไว้ + ค้นแท็บเชิงความหมาย; ก.ย. = fully local + history/bookmarks) = ดีบักเว็บของตัวเอง: chrome_console + chrome_network_capture_start/stop (includeStatic default false) + chrome_network_debugger_start/stop (รวม response body) ให้ AI เห็น error กับคำขอที่ล้มเหลวจากหน้าจริง; ตัวอย่าง README 'search API ... response structure'. ทั้งหมดจาก README + docs/TOOLS.md ของ hangwin/mcp-chrome ดึง 2026-12-03; GitHub API 12,571 ดาว, release ล่าสุด v1.0.0 2025-12-29, pushed_at 2026-01-06 (บอกตรง ๆ ว่าไม่อัปเดต). ตัวอย่าง localhost:3000 เป็นของเรา. คำเตือน debugger ส่ง response body ให้โมเดล = ของเรา. runtime: MCP ผ่าน agent, Node>=20, โหลด extension เอง. เลือกเพราะใช้ 2 รอบ ล่าสุด 19 ก.ย. (ห่างสุดในกลุ่ม 2 รอบ). เข้ากับบท knowledge deploy 4 ธ.ค. เช้า (อ่านสถานะ/ก็อป error ให้ AI)"
     }
   ]
 }
