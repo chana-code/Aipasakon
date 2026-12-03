@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 324,
+  "rotationIndex": 327,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3462,6 +3462,38 @@
       "postId": "122131240659259159",
       "card": "automation/runs/2026-12-04-tools-1800-mcp-chrome-console-network/card.png",
       "angle": "มุมใหม่ (ก.ค. = ใช้ Chrome ที่ล็อกอินไว้ + ค้นแท็บเชิงความหมาย; ก.ย. = fully local + history/bookmarks) = ดีบักเว็บของตัวเอง: chrome_console + chrome_network_capture_start/stop (includeStatic default false) + chrome_network_debugger_start/stop (รวม response body) ให้ AI เห็น error กับคำขอที่ล้มเหลวจากหน้าจริง; ตัวอย่าง README 'search API ... response structure'. ทั้งหมดจาก README + docs/TOOLS.md ของ hangwin/mcp-chrome ดึง 2026-12-03; GitHub API 12,571 ดาว, release ล่าสุด v1.0.0 2025-12-29, pushed_at 2026-01-06 (บอกตรง ๆ ว่าไม่อัปเดต). ตัวอย่าง localhost:3000 เป็นของเรา. คำเตือน debugger ส่ง response body ให้โมเดล = ของเรา. runtime: MCP ผ่าน agent, Node>=20, โหลด extension เอง. เลือกเพราะใช้ 2 รอบ ล่าสุด 19 ก.ย. (ห่างสุดในกลุ่ม 2 รอบ). เข้ากับบท knowledge deploy 4 ธ.ค. เช้า (อ่านสถานะ/ก็อป error ให้ AI)"
+    },
+    {
+      "date": "2026-12-03",
+      "track": "news",
+      "subject": "instagram-facebook-ai-label-reach-2026",
+      "status": "draft",
+      "sourceUrl": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
+      "blogUrl": "https://aipasakon.com/blog/instagram-facebook-ai-label-reach-2026",
+      "card": "automation/runs/2026-12-05-news-0800-instagram-ai-label-reach/card.png",
+      "angle": "The Verge (Weatherbed 2 ธ.ค. ~15:55Z) + TechCrunch (Malik 2 ธ.ค. 16:00Z) curl ตรงได้ทั้งคู่. มุม = SME/เพจไทยที่ใช้ภาพ AI: ภาพนิ่งสมจริงต้องติดป้าย, ไม่ติด = หมดสิทธิ์ recommendations ให้คนใหม่, ซ้ำ = ทั้งโปรไฟล์; ป้ายไม่ลด distribution (TechCrunch); FB 'AI-generated Page' แทน 'AI creator'; ตรวจด้วย C2PA/IPTC ยังพลาดสองทาง (Verge + Meta ยอมรับ); เตือนก่อนโพสต์ใน Instagram/Edits; 'Captured with a camera'. เช็กลิสต์ 5 ข้อ + ตัวอย่างร้านกระเป๋า = ของเรา. ไม่มีวันบังคับใช้/ข้อมูลไทย. ความสด: <48h ตอนเตรียม (~35h), ~57h ตอน slot (ตาม precedent 2026-11-24). ข้าม OpenAI-Cursor-SpaceX (สดกว่าแต่ไกลผู้อ่าน), Gemini 4 Live, Dots ลงราคา (เพิ่งทำ dots ต.ค.), AWS Claude on-prem (องค์กรใหญ่)"
+    },
+    {
+      "date": "2026-12-03",
+      "track": "news",
+      "subject": "instagram-facebook-ai-label-reach-2026",
+      "status": "draft",
+      "sourceUrl": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
+      "blogUrl": "https://aipasakon.com/blog/instagram-facebook-ai-label-reach-2026",
+      "card": "automation/runs/2026-12-05-news-0800-instagram-ai-label-reach/card.png",
+      "angle": "The Verge (Weatherbed 2 ธ.ค. ~15:55Z) + TechCrunch (Malik 2 ธ.ค. 16:00Z) curl ตรงได้ทั้งคู่. มุม = SME/เพจไทยที่ใช้ภาพ AI: ภาพนิ่งสมจริงต้องติดป้าย, ไม่ติด = หมดสิทธิ์ recommendations ให้คนใหม่, ซ้ำ = ทั้งโปรไฟล์; ป้ายไม่ลด distribution (TechCrunch); FB 'AI-generated Page' แทน 'AI creator'; ตรวจด้วย C2PA/IPTC ยังพลาดสองทาง (Verge + Meta ยอมรับ); เตือนก่อนโพสต์ใน Instagram/Edits; 'Captured with a camera'. เช็กลิสต์ 5 ข้อ + ตัวอย่างร้านกระเป๋า = ของเรา. ไม่มีวันบังคับใช้/ข้อมูลไทย. ความสด: <48h ตอนเตรียม (~35h), ~57h ตอน slot (ตาม precedent 2026-11-24). ข้าม OpenAI-Cursor-SpaceX (สดกว่าแต่ไกลผู้อ่าน), Gemini 4 Live, Dots ลงราคา (เพิ่งทำ dots ต.ค.), AWS Claude on-prem (องค์กรใหญ่)"
+    },
+    {
+      "date": "2026-12-03",
+      "track": "news",
+      "subject": "instagram-facebook-ai-label-reach-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-05T08:00:00+07:00",
+      "sourceUrl": "https://www.theverge.com/tech/1048699/instagram-unlabeled-ai-content-recommendations-blocked",
+      "blogUrl": "https://aipasakon.com/blog/instagram-facebook-ai-label-reach-2026",
+      "postId": "122131241043259159",
+      "card": "automation/runs/2026-12-05-news-0800-instagram-ai-label-reach/card.png",
+      "angle": "The Verge (Weatherbed 2 ธ.ค. ~15:55Z) + TechCrunch (Malik 2 ธ.ค. 16:00Z) curl ตรงได้ทั้งคู่. มุม = SME/เพจไทยที่ใช้ภาพ AI: ภาพนิ่งสมจริงต้องติดป้าย, ไม่ติด = หมดสิทธิ์ recommendations ให้คนใหม่, ซ้ำ = ทั้งโปรไฟล์; ป้ายไม่ลด distribution (TechCrunch); FB 'AI-generated Page' แทน 'AI creator'; ตรวจด้วย C2PA/IPTC ยังพลาดสองทาง (Verge + Meta ยอมรับ); เตือนก่อนโพสต์ใน Instagram/Edits; 'Captured with a camera'. เช็กลิสต์ 5 ข้อ + ตัวอย่างร้านกระเป๋า = ของเรา. ไม่มีวันบังคับใช้/ข้อมูลไทย. ความสด: <48h ตอนเตรียม (~35h), ~57h ตอน slot (ตาม precedent 2026-11-24). ข้าม OpenAI-Cursor-SpaceX (สดกว่าแต่ไกลผู้อ่าน), Gemini 4 Live, Dots ลงราคา (เพิ่งทำ dots ต.ค.), AWS Claude on-prem (องค์กรใหญ่)"
     }
   ]
 }
