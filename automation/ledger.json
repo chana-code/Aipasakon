@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 327,
+  "rotationIndex": 329,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3494,6 +3494,26 @@
       "postId": "122131241043259159",
       "card": "automation/runs/2026-12-05-news-0800-instagram-ai-label-reach/card.png",
       "angle": "The Verge (Weatherbed 2 ธ.ค. ~15:55Z) + TechCrunch (Malik 2 ธ.ค. 16:00Z) curl ตรงได้ทั้งคู่. มุม = SME/เพจไทยที่ใช้ภาพ AI: ภาพนิ่งสมจริงต้องติดป้าย, ไม่ติด = หมดสิทธิ์ recommendations ให้คนใหม่, ซ้ำ = ทั้งโปรไฟล์; ป้ายไม่ลด distribution (TechCrunch); FB 'AI-generated Page' แทน 'AI creator'; ตรวจด้วย C2PA/IPTC ยังพลาดสองทาง (Verge + Meta ยอมรับ); เตือนก่อนโพสต์ใน Instagram/Edits; 'Captured with a camera'. เช็กลิสต์ 5 ข้อ + ตัวอย่างร้านกระเป๋า = ของเรา. ไม่มีวันบังคับใช้/ข้อมูลไทย. ความสด: <48h ตอนเตรียม (~35h), ~57h ตอน slot (ตาม precedent 2026-11-24). ข้าม OpenAI-Cursor-SpaceX (สดกว่าแต่ไกลผู้อ่าน), Gemini 4 Live, Dots ลงราคา (เพิ่งทำ dots ต.ค.), AWS Claude on-prem (องค์กรใหญ่)"
+    },
+    {
+      "date": "2026-12-04",
+      "track": "tools",
+      "subject": "playwright-cli",
+      "status": "draft",
+      "sourceUrl": "https://aipasakon.com/skills/playwright-cli",
+      "card": "automation/runs/2026-12-05-tools-1800-playwright-cli-emulate-states/card.png",
+      "angle": "มุมใหม่ (19 ส.ค. = snapshot ref แล้ว click e15; 14 ต.ค. = show แดชบอร์ด) = ลองเว็บในสภาพที่ไม่เคยเปิดดู: Emulation set-color-scheme / set-reduced-motion, Network network-state-set offline|online + route \"**/api/**\" --status --body (mock), screenshot --full-page. กราวด์ README microsoft/playwright-cli ดึง 2026-12-04 (หัวข้อ Emulation/Network/Save as/Installation/Requirements; เหตุผล token-efficient จาก CLI vs MCP); release v0.1.25 2026-11-18 จาก GitHub API. ตัวอย่าง localhost:3000 + status 500 เป็นของเรา (ค่าของ flag --status ที่มีใน README). ผลกระทบโหมดมืด/ออฟไลน์/API error เขียนเป็นความเป็นไปได้ ไม่อ้างสถิติ. runtime: coding agent, Node>=20"
+    },
+    {
+      "date": "2026-12-04",
+      "track": "tools",
+      "subject": "playwright-cli",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-05T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/playwright-cli",
+      "postId": "122131302699259159",
+      "card": "automation/runs/2026-12-05-tools-1800-playwright-cli-emulate-states/card.png",
+      "angle": "มุมใหม่ (19 ส.ค. = snapshot ref แล้ว click e15; 14 ต.ค. = show แดชบอร์ด) = ลองเว็บในสภาพที่ไม่เคยเปิดดู: Emulation set-color-scheme / set-reduced-motion, Network network-state-set offline|online + route \"**/api/**\" --status --body (mock), screenshot --full-page. กราวด์ README microsoft/playwright-cli ดึง 2026-12-04 (หัวข้อ Emulation/Network/Save as/Installation/Requirements; เหตุผล token-efficient จาก CLI vs MCP); release v0.1.25 2026-11-18 จาก GitHub API. ตัวอย่าง localhost:3000 + status 500 เป็นของเรา (ค่าของ flag --status ที่มีใน README). ผลกระทบโหมดมืด/ออฟไลน์/API error เขียนเป็นความเป็นไปได้ ไม่อ้างสถิติ. runtime: coding agent, Node>=20"
     }
   ]
 }
