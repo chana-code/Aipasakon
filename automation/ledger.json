@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 329,
+  "rotationIndex": 331,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3514,6 +3514,26 @@
       "postId": "122131302699259159",
       "card": "automation/runs/2026-12-05-tools-1800-playwright-cli-emulate-states/card.png",
       "angle": "มุมใหม่ (19 ส.ค. = snapshot ref แล้ว click e15; 14 ต.ค. = show แดชบอร์ด) = ลองเว็บในสภาพที่ไม่เคยเปิดดู: Emulation set-color-scheme / set-reduced-motion, Network network-state-set offline|online + route \"**/api/**\" --status --body (mock), screenshot --full-page. กราวด์ README microsoft/playwright-cli ดึง 2026-12-04 (หัวข้อ Emulation/Network/Save as/Installation/Requirements; เหตุผล token-efficient จาก CLI vs MCP); release v0.1.25 2026-11-18 จาก GitHub API. ตัวอย่าง localhost:3000 + status 500 เป็นของเรา (ค่าของ flag --status ที่มีใน README). ผลกระทบโหมดมืด/ออฟไลน์/API error เขียนเป็นความเป็นไปได้ ไม่อ้างสถิติ. runtime: coding agent, Node>=20"
+    },
+    {
+      "date": "2026-12-04",
+      "track": "knowledge",
+      "subject": "the-small-change",
+      "status": "draft",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/the-small-change",
+      "card": "automation/runs/2026-12-06-knowledge-0800-small-change-avatar-story/card.png",
+      "angle": "มุมใหม่ (26 ส.ค. = การทดสอบประโยคเดียว + coupling/blast radius) = เรื่องจริงในบท 'รูปอวาตาร์ขึ้นเป็นกล่องขาว': สามปัญหา สามรอบ (mix-blend-mode: multiply ใน Safari -> ขอบรูปเลอะ/poster bleed -> ทำให้คม) และเหตุผลว่าถ้ารวมรอบเดียวจะแยกต้นเหตุไม่ได้; ปิดด้วยเทคนิคประโยคเดียว + prompt วางแผนก่อน (ยกจากขั้น 4 ของพิธีกรรม) + ความเข้าใจผิดเรื่องสั่งทีเดียวหลายอย่าง. ทุกข้อจากบท vibe-coding/the-small-change. เรื่อง Safari เขียนอ่อนลงเป็น 'ไม่ทำงานอย่างที่ตั้งใจ' แทน 'ไม่รองรับ' เพราะ Safari รองรับ mix-blend-mode ทั่วไป แต่ไม่ทำงานในกรณีนั้น (ไม่ overclaim). เลือกบทนี้เพราะใช้ล่าสุด 26 ส.ค. นานสุดในกลุ่มใช้ 2 ครั้ง; ต่อจากโพสต์ tools 5 ธ.ค. เย็น (playwright-cli ลองเว็บหลายสภาพ)"
+    },
+    {
+      "date": "2026-12-04",
+      "track": "knowledge",
+      "subject": "the-small-change",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-06T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/the-small-change",
+      "postId": "122131302933259159",
+      "card": "automation/runs/2026-12-06-knowledge-0800-small-change-avatar-story/card.png",
+      "angle": "มุมใหม่ (26 ส.ค. = การทดสอบประโยคเดียว + coupling/blast radius) = เรื่องจริงในบท 'รูปอวาตาร์ขึ้นเป็นกล่องขาว': สามปัญหา สามรอบ (mix-blend-mode: multiply ใน Safari -> ขอบรูปเลอะ/poster bleed -> ทำให้คม) และเหตุผลว่าถ้ารวมรอบเดียวจะแยกต้นเหตุไม่ได้; ปิดด้วยเทคนิคประโยคเดียว + prompt วางแผนก่อน (ยกจากขั้น 4 ของพิธีกรรม) + ความเข้าใจผิดเรื่องสั่งทีเดียวหลายอย่าง. ทุกข้อจากบท vibe-coding/the-small-change. เรื่อง Safari เขียนอ่อนลงเป็น 'ไม่ทำงานอย่างที่ตั้งใจ' แทน 'ไม่รองรับ' เพราะ Safari รองรับ mix-blend-mode ทั่วไป แต่ไม่ทำงานในกรณีนั้น (ไม่ overclaim). เลือกบทนี้เพราะใช้ล่าสุด 26 ส.ค. นานสุดในกลุ่มใช้ 2 ครั้ง; ต่อจากโพสต์ tools 5 ธ.ค. เย็น (playwright-cli ลองเว็บหลายสภาพ)"
     }
   ]
 }
