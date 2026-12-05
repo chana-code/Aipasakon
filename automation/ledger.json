@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 333,
+  "rotationIndex": 335,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3556,6 +3556,26 @@
       "postId": "122131385301259159",
       "card": "automation/runs/2026-12-06-news-1800-ai-shopping-agent-black-friday/card.png",
       "angle": "The Verge (Mia Sato, 3 ธ.ค. 17:42Z) curl ตรงได้. มุม = ทดสอบจริงว่า agent ซื้อของพังตรงไหน (16 นาทีหน้า checkout, รหัสยืนยัน/CVV, Walmart ไม่รับ Apple + geolocate นอกสหรัฐ) vs ส่วนที่ได้ผล (เฝ้าราคา, จำ preference) + ตัวเลข Link/Stripe $20M vs Adobe $48.6B. ต่างจาก Uber 4 เที่ยว (5 พ.ย.) ที่เป็นตัวเลขอย่างเดียว. ความสด ~37h ตอนเตรียม ~65h ตอน slot (precedent 2026-12-05). ข้าม DoorDash hack (ข้อมูลบางเกินทำบล็อก), OpenAI รายได้ $50B (ไกลผู้อ่าน), Nvidia/Huang (การเมือง). คำแนะนำผู้ซื้อ/ผู้ขาย + ส่วนวิเคราะห์ทำไม checkout ยาก = ของเรา ระบุไว้ในบล็อก"
+    },
+    {
+      "date": "2026-12-05",
+      "track": "knowledge",
+      "subject": "history",
+      "status": "draft",
+      "sourceUrl": "https://aipasakon.com/what-is-ai/history",
+      "card": "/Users/admin/AI Page/website/automation/runs/2026-12-07-knowledge-0800-history-rules-break/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 16 ก.ค./18 ส.ค./1 ก.ย. = 1986+algorithm/data/compute และ 29 ต.ค. = ELIZA effect) = ความเปราะของกฎ: สามประโยค (กล้องส่องทางไกล/ถ้วยรางวัล/ส่งเกลือ) + Lighthill 1973 + หมากรุก 20 ทาง + SHRDLU + expert system เปราะ -> หน้าหนาวสองรอบ -> พลิกเป็นเรียนจากข้อมูล; ประยุกต์ = แชตบอตคำสำคัญคือระบบกฎ vs งานที่ต้องตรงเป๊ะให้ข้อมูล/กฎที่กำหนดเอง (ตัวอย่างแชตบอต/ตารางราคา = ของเรา)"
+    },
+    {
+      "date": "2026-12-05",
+      "track": "knowledge",
+      "subject": "history",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-07T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/what-is-ai/history",
+      "postId": "122131385505259159",
+      "card": "automation/runs/2026-12-07-knowledge-0800-history-rules-break/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 16 ก.ค./18 ส.ค./1 ก.ย. = 1986+algorithm/data/compute และ 29 ต.ค. = ELIZA effect) = ความเปราะของกฎ: สามประโยค (กล้องส่องทางไกล/ถ้วยรางวัล/ส่งเกลือ) + Lighthill 1973 + หมากรุก 20 ทาง + SHRDLU + expert system เปราะ -> หน้าหนาวสองรอบ -> พลิกเป็นเรียนจากข้อมูล; ประยุกต์ = แชตบอตคำสำคัญคือระบบกฎ vs งานที่ต้องตรงเป๊ะให้ข้อมูล/กฎที่กำหนดเอง (ตัวอย่างแชตบอต/ตารางราคา = ของเรา)"
     }
   ]
 }
