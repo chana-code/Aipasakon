@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 331,
+  "rotationIndex": 333,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3534,6 +3534,28 @@
       "postId": "122131302933259159",
       "card": "automation/runs/2026-12-06-knowledge-0800-small-change-avatar-story/card.png",
       "angle": "มุมใหม่ (26 ส.ค. = การทดสอบประโยคเดียว + coupling/blast radius) = เรื่องจริงในบท 'รูปอวาตาร์ขึ้นเป็นกล่องขาว': สามปัญหา สามรอบ (mix-blend-mode: multiply ใน Safari -> ขอบรูปเลอะ/poster bleed -> ทำให้คม) และเหตุผลว่าถ้ารวมรอบเดียวจะแยกต้นเหตุไม่ได้; ปิดด้วยเทคนิคประโยคเดียว + prompt วางแผนก่อน (ยกจากขั้น 4 ของพิธีกรรม) + ความเข้าใจผิดเรื่องสั่งทีเดียวหลายอย่าง. ทุกข้อจากบท vibe-coding/the-small-change. เรื่อง Safari เขียนอ่อนลงเป็น 'ไม่ทำงานอย่างที่ตั้งใจ' แทน 'ไม่รองรับ' เพราะ Safari รองรับ mix-blend-mode ทั่วไป แต่ไม่ทำงานในกรณีนั้น (ไม่ overclaim). เลือกบทนี้เพราะใช้ล่าสุด 26 ส.ค. นานสุดในกลุ่มใช้ 2 ครั้ง; ต่อจากโพสต์ tools 5 ธ.ค. เย็น (playwright-cli ลองเว็บหลายสภาพ)"
+    },
+    {
+      "date": "2026-12-05",
+      "track": "news",
+      "subject": "ai-shopping-agents-black-friday-2026",
+      "status": "draft",
+      "sourceUrl": "https://www.theverge.com/report/1049633/black-friday-cyber-monday-agentic-ai-shopping-test",
+      "blogUrl": "https://aipasakon.com/blog/ai-shopping-agents-black-friday-2026",
+      "card": "automation/runs/2026-12-06-news-1800-ai-shopping-agent-black-friday/card.png",
+      "angle": "The Verge (Mia Sato, 3 ธ.ค. 17:42Z) curl ตรงได้. มุม = ทดสอบจริงว่า agent ซื้อของพังตรงไหน (16 นาทีหน้า checkout, รหัสยืนยัน/CVV, Walmart ไม่รับ Apple + geolocate นอกสหรัฐ) vs ส่วนที่ได้ผล (เฝ้าราคา, จำ preference) + ตัวเลข Link/Stripe $20M vs Adobe $48.6B. ต่างจาก Uber 4 เที่ยว (5 พ.ย.) ที่เป็นตัวเลขอย่างเดียว. ความสด ~37h ตอนเตรียม ~65h ตอน slot (precedent 2026-12-05). ข้าม DoorDash hack (ข้อมูลบางเกินทำบล็อก), OpenAI รายได้ $50B (ไกลผู้อ่าน), Nvidia/Huang (การเมือง). คำแนะนำผู้ซื้อ/ผู้ขาย + ส่วนวิเคราะห์ทำไม checkout ยาก = ของเรา ระบุไว้ในบล็อก"
+    },
+    {
+      "date": "2026-12-05",
+      "track": "news",
+      "subject": "ai-shopping-agents-black-friday-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-06T11:00:00.000Z",
+      "sourceUrl": "https://www.theverge.com/report/1049633/black-friday-cyber-monday-agentic-ai-shopping-test",
+      "blogUrl": "https://aipasakon.com/blog/ai-shopping-agents-black-friday-2026",
+      "postId": "122131385301259159",
+      "card": "automation/runs/2026-12-06-news-1800-ai-shopping-agent-black-friday/card.png",
+      "angle": "The Verge (Mia Sato, 3 ธ.ค. 17:42Z) curl ตรงได้. มุม = ทดสอบจริงว่า agent ซื้อของพังตรงไหน (16 นาทีหน้า checkout, รหัสยืนยัน/CVV, Walmart ไม่รับ Apple + geolocate นอกสหรัฐ) vs ส่วนที่ได้ผล (เฝ้าราคา, จำ preference) + ตัวเลข Link/Stripe $20M vs Adobe $48.6B. ต่างจาก Uber 4 เที่ยว (5 พ.ย.) ที่เป็นตัวเลขอย่างเดียว. ความสด ~37h ตอนเตรียม ~65h ตอน slot (precedent 2026-12-05). ข้าม DoorDash hack (ข้อมูลบางเกินทำบล็อก), OpenAI รายได้ $50B (ไกลผู้อ่าน), Nvidia/Huang (การเมือง). คำแนะนำผู้ซื้อ/ผู้ขาย + ส่วนวิเคราะห์ทำไม checkout ยาก = ของเรา ระบุไว้ในบล็อก"
     }
   ]
 }
