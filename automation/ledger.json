@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 335,
+  "rotationIndex": 336,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3576,6 +3576,17 @@
       "postId": "122131385505259159",
       "card": "automation/runs/2026-12-07-knowledge-0800-history-rules-break/card.png",
       "angle": "มุมใหม่ (ต่างจาก 16 ก.ค./18 ส.ค./1 ก.ย. = 1986+algorithm/data/compute และ 29 ต.ค. = ELIZA effect) = ความเปราะของกฎ: สามประโยค (กล้องส่องทางไกล/ถ้วยรางวัล/ส่งเกลือ) + Lighthill 1973 + หมากรุก 20 ทาง + SHRDLU + expert system เปราะ -> หน้าหนาวสองรอบ -> พลิกเป็นเรียนจากข้อมูล; ประยุกต์ = แชตบอตคำสำคัญคือระบบกฎ vs งานที่ต้องตรงเป๊ะให้ข้อมูล/กฎที่กำหนดเอง (ตัวอย่างแชตบอต/ตารางราคา = ของเรา)"
+    },
+    {
+      "date": "2026-12-06",
+      "track": "tools",
+      "subject": "gstack",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-07T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/gstack",
+      "postId": "122131444239259159",
+      "card": "automation/runs/2026-12-07-tools-1800-gstack-delete-what-loses/card.png",
+      "angle": "มุมใหม่ (6 ส.ค. = ทีม AI มีด่านตรวจ /review /qa; 28 ก.ย. = เบรกความปลอดภัย /careful /freeze /guard) = 'We delete what loses': gstack ทดสอบคำสั่งเทียบโมเดลเดียวกันที่ไม่ใช้ gstack แล้วลบตัวที่แพ้; /investigate ลบ 2026-11-07 (18 บั๊ก x20, 50.0% vs 47.2%, ต้นทุนต่อการแก้สำเร็จ ~43% สูงขึ้น $1.24 vs $0.86); /cso ลบ 2026-11-25 v1.104.0.0 (Opus 5.5 8/51 vs plain 12/51); /gstack-ship panel 71/90 78.9% vs 38/90 42.2% บน Opus 5.5 ~2.4x ต้นทุน ($1.60 vs $0.66) caveat บั๊กมาจาก PR ของ gstack + วัดก่อน Core-10 default 2 ธ.ค. (v1.106.4.0). Start with four skills: /review /gstack-ship /qa /office-hours. runtime: Claude Code + Git + Bun (README: v1.4.2+), Codex CLI ผ่าน $review; setup เพิ่ม hooks ใน ~/.claude/settings.json ปิดได้ด้วย --no-*. ทั้งหมดจาก README + docs/cut-skills.md ของ garrytan/gstack ดึง 2026-12-06; GitHub API 142,629 ดาว MIT pushed 2026-12-06. prompt /review + บทเรียน 'เทียบ prompt ยาวกับสั่งตรง' = ของเรา. NOTE: catalog content/skills.json ยังลิสต์ /cso /investigate (ถูกลบแล้ว) และ 'ประมาณ 23 ตำแหน่ง' ควรอัปเดต"
     }
   ]
 }
