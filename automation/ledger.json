@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 336,
+  "rotationIndex": 337,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3587,6 +3587,18 @@
       "postId": "122131444239259159",
       "card": "automation/runs/2026-12-07-tools-1800-gstack-delete-what-loses/card.png",
       "angle": "มุมใหม่ (6 ส.ค. = ทีม AI มีด่านตรวจ /review /qa; 28 ก.ย. = เบรกความปลอดภัย /careful /freeze /guard) = 'We delete what loses': gstack ทดสอบคำสั่งเทียบโมเดลเดียวกันที่ไม่ใช้ gstack แล้วลบตัวที่แพ้; /investigate ลบ 2026-11-07 (18 บั๊ก x20, 50.0% vs 47.2%, ต้นทุนต่อการแก้สำเร็จ ~43% สูงขึ้น $1.24 vs $0.86); /cso ลบ 2026-11-25 v1.104.0.0 (Opus 5.5 8/51 vs plain 12/51); /gstack-ship panel 71/90 78.9% vs 38/90 42.2% บน Opus 5.5 ~2.4x ต้นทุน ($1.60 vs $0.66) caveat บั๊กมาจาก PR ของ gstack + วัดก่อน Core-10 default 2 ธ.ค. (v1.106.4.0). Start with four skills: /review /gstack-ship /qa /office-hours. runtime: Claude Code + Git + Bun (README: v1.4.2+), Codex CLI ผ่าน $review; setup เพิ่ม hooks ใน ~/.claude/settings.json ปิดได้ด้วย --no-*. ทั้งหมดจาก README + docs/cut-skills.md ของ garrytan/gstack ดึง 2026-12-06; GitHub API 142,629 ดาว MIT pushed 2026-12-06. prompt /review + บทเรียน 'เทียบ prompt ยาวกับสั่งตรง' = ของเรา. NOTE: catalog content/skills.json ยังลิสต์ /cso /investigate (ถูกลบแล้ว) และ 'ประมาณ 23 ตำแหน่ง' ควรอัปเดต"
+    },
+    {
+      "date": "2026-12-06",
+      "track": "news",
+      "subject": "openai-anthropic-cryptography-weaknesses-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-08T01:00:00.000Z",
+      "sourceUrl": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "blogUrl": "https://aipasakon.com/blog/openai-anthropic-cryptography-weaknesses-2026",
+      "postId": "122131444299259159",
+      "card": "automation/runs/2026-12-08-news-0800-openai-anthropic-cryptography/card.png",
+      "angle": "แถลงการณ์ร่วม OpenAI+Anthropic (openai.com 5 ธ.ค. 09:00Z) + TechCrunch (Anthony Ha 5 ธ.ค. 20:22Z) + The Verge (O'Brien 5 ธ.ค. 19:49Z; Grauer 3 ธ.ค. บริบท lattice 30 พ.ย./ข่าวลือ RSA-2048 ไม่จริง/NSA 2 ธ.ค./เก็บข้อมูลรอถอดทีหลัง) curl ตรงได้ทั้งหมด. มุม = ผู้ใช้ทั่วไป+คนดูแลระบบ: อธิบาย public key แบบกล่องจดหมาย, 5 ข้อของแถลงการณ์, ลำดับเหตุการณ์, post-quantum, ทำไมยังไม่ใช่ภัยทันที, ข้อโต้แย้ง (Tufekci, Callas); คริปโตเขียนเชิงเทคนิค ไม่แนะนำการลงทุน. คำแนะนำ (อัปเดตเครื่อง/ถามผู้ให้บริการ) = ของเรา ระบุในบล็อก. ความสด ~21h ตอนเตรียม ~64h ตอน slot (precedent 2026-12-05/06). ข้าม YouTube ตัดรายได้เพลง AI ล้วน (สำรองไว้), OpenAI รายได้ $50B, Nvidia/Huang (การเมือง), DoorDash"
     }
   ]
 }
