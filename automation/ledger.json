@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 337,
+  "rotationIndex": 338,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3599,6 +3599,18 @@
       "postId": "122131444299259159",
       "card": "automation/runs/2026-12-08-news-0800-openai-anthropic-cryptography/card.png",
       "angle": "แถลงการณ์ร่วม OpenAI+Anthropic (openai.com 5 ธ.ค. 09:00Z) + TechCrunch (Anthony Ha 5 ธ.ค. 20:22Z) + The Verge (O'Brien 5 ธ.ค. 19:49Z; Grauer 3 ธ.ค. บริบท lattice 30 พ.ย./ข่าวลือ RSA-2048 ไม่จริง/NSA 2 ธ.ค./เก็บข้อมูลรอถอดทีหลัง) curl ตรงได้ทั้งหมด. มุม = ผู้ใช้ทั่วไป+คนดูแลระบบ: อธิบาย public key แบบกล่องจดหมาย, 5 ข้อของแถลงการณ์, ลำดับเหตุการณ์, post-quantum, ทำไมยังไม่ใช่ภัยทันที, ข้อโต้แย้ง (Tufekci, Callas); คริปโตเขียนเชิงเทคนิค ไม่แนะนำการลงทุน. คำแนะนำ (อัปเดตเครื่อง/ถามผู้ให้บริการ) = ของเรา ระบุในบล็อก. ความสด ~21h ตอนเตรียม ~64h ตอน slot (precedent 2026-12-05/06). ข้าม YouTube ตัดรายได้เพลง AI ล้วน (สำรองไว้), OpenAI รายได้ $50B, Nvidia/Huang (การเมือง), DoorDash"
+    },
+    {
+      "date": "2026-12-09",
+      "track": "news",
+      "subject": "canva-cora-ai-agent-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-09T11:00:00.000Z",
+      "sourceUrl": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
+      "blogUrl": "https://aipasakon.com/blog/canva-cora-ai-agent-2026",
+      "postId": "122131639803259159",
+      "card": "automation/runs/2026-12-09-news-1800-canva-cora/card.png",
+      "angle": "Canva Cora (TechCrunch Ivan 8 ธ.ค. 18:00Z + The Verge Emma Roth 8 ธ.ค. 17:26Z, curl ตรงได้ทั้งคู่). มุม = SME ไทยที่ใช้ Canva: agent ตัวเดียวทั้งแพลตฟอร์มแทน sub-agents, ต้นทุนถูกลง >90% ด้วยโมเดลของตัวเอง (Craft/Brush + design model ปีก่อน), ผลงานแก้ต่อได้เป็นชิ้น, บริบทเลิกจ้าง 22%. ความซื่อตรง: เปิดเฉพาะ US/CA/UK/AU/NZ (The Verge) ยังไม่มีไทย. คำแนะนำ Brand Kit = ของเรา ระบุในบล็อก. ข้าม: Anthropic ห้าม Claude วิจัยช่องโหว่การเข้ารหัส (ต่อเนื่องจากโพสต์ 8 ธ.ค. ซ้ำเกิน), Microsoft Brad Smith, NYT ฟ้อง Grok. Nano Banana 3 สำรองไว้ slot 11 ธ.ค."
     }
   ]
 }
