@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 338,
+  "rotationIndex": 339,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3611,6 +3611,17 @@
       "postId": "122131639803259159",
       "card": "automation/runs/2026-12-09-news-1800-canva-cora/card.png",
       "angle": "Canva Cora (TechCrunch Ivan 8 ธ.ค. 18:00Z + The Verge Emma Roth 8 ธ.ค. 17:26Z, curl ตรงได้ทั้งคู่). มุม = SME ไทยที่ใช้ Canva: agent ตัวเดียวทั้งแพลตฟอร์มแทน sub-agents, ต้นทุนถูกลง >90% ด้วยโมเดลของตัวเอง (Craft/Brush + design model ปีก่อน), ผลงานแก้ต่อได้เป็นชิ้น, บริบทเลิกจ้าง 22%. ความซื่อตรง: เปิดเฉพาะ US/CA/UK/AU/NZ (The Verge) ยังไม่มีไทย. คำแนะนำ Brand Kit = ของเรา ระบุในบล็อก. ข้าม: Anthropic ห้าม Claude วิจัยช่องโหว่การเข้ารหัส (ต่อเนื่องจากโพสต์ 8 ธ.ค. ซ้ำเกิน), Microsoft Brad Smith, NYT ฟ้อง Grok. Nano Banana 3 สำรองไว้ slot 11 ธ.ค."
+    },
+    {
+      "date": "2026-12-09",
+      "track": "knowledge",
+      "subject": "how-it-trains",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-10T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/what-is-ai/how-it-trains",
+      "postId": "122131640127259159",
+      "card": "automation/runs/2026-12-10-knowledge-0800-constitutional-ai/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 12 มิ.ย. ไทยvsอังกฤษ, 21 ก.ค. base model/post-training, 19 ส.ค. ความรู้งอกจากเดาคำ, 5 ก.ย. sycophancy/RLHF, 4 พ.ย. ความถี่ข้อมูล/cutoff) = Constitutional AI: เขียนกฎก่อนแล้ว AI ตัดสินแทนคน (RLAIF), self-critique ตัวอย่างแฮกเว็บ, ค่านิยมเป็นลายลักษณ์อักษรตรวจสอบได้, alignment เปลี่ยนนิสัยไม่เพิ่มความรู้, alignment tax ปฏิเสธคำถามไม่อันตราย. กราวด์ส่วน 'ชั้นเฉพาะของ Claude' ในบท + arXiv 2212.08073. เคล็ดลับบอกบริบท/เจตนา = ของเรา อิงตัวอย่างในบท"
     }
   ]
 }
