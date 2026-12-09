@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 340,
+  "rotationIndex": 341,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3633,6 +3633,18 @@
       "postId": "122131640325259159",
       "card": "automation/runs/2026-12-10-tools-1800-awesome-mcp-line-oa/card.png",
       "angle": "มุมใหม่ (ก.ค. = สารบัญ+ป้ายกำกับ; 5 ต.ค. = local vs remote) = ค้นชื่อแอปที่ใช้อยู่ -> LINE: line/line-bot-mcp-server (🎖 หมวด Communication บรรทัด 1188 README punkpeye ดึง 2026-12-09; 5,075 รายการ '- [' ; ~65 หมวด ### ; ดาว 98,961). README line/line-bot-mcp-server ดึง 2026-12-09: 13 tools (push/broadcast text+flex, get_profile, get_message_quota, rich menu x5, get_follower_ids, get_group_summary), Node>=22 หรือ Docker, CHANNEL_ACCESS_TOKEN/DESTINATION_USER_ID, client Claude Desktop/Cline, NOTE preview version; ดาว 812 pushed 2026-11-29. ปฏิเสธมุม llms-full.txt ใน Tips (ไฟล์ 2.6MB แล้ว ตัวไฟล์บอกให้ใช้ llms.txt = README ล้าสมัย). prompt ตัวอย่างเป็นของเรา"
+    },
+    {
+      "date": "2026-12-09",
+      "track": "news",
+      "subject": "google-nano-banana-3-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-11T01:00:00.000Z",
+      "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+      "blogUrl": "https://aipasakon.com/blog/google-nano-banana-3-2026",
+      "postId": "122131640601259159",
+      "card": "automation/runs/2026-12-11-news-0800-nano-banana-3/card.png",
+      "angle": "Google Nano Banana 3 (Google Blog Gemini app + Search 8 ธ.ค. 17:00Z, TechCrunch 8 ธ.ค. 17:00Z, The Verge; Ars ว่าง). มุม = แก้รูปทีละชิ้น + พื้นหลังโปร่งใส/เลเยอร์/SVG + custom style @mybrand สำหรับร้านค้า; ใช้ได้ในไทยผ่านแอป Gemini 18+. ความซื่อตรง: Search จำกัดประเทศที่ AI Mode รองรับ, ไม่ได้ระบุภาษาไทยเรื่อง text rendering. ตัวอย่าง prompt/ขั้นตอนร้านค้า = ของเรา. ความสด ~17h ตอนเตรียม ~56h ตอน slot. ข้าม: Anthropic ห้าม Claude วิจัยการเข้ารหัส (ซ้ำกับ 8 ธ.ค.), Microsoft Brad Smith, NYT ฟ้อง Grok"
     }
   ]
 }
