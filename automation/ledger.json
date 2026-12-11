@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 344,
+  "rotationIndex": 345,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3679,6 +3679,17 @@
       "postId": "122131782801259159",
       "card": "automation/runs/2026-12-12-news-1800-openai-water-electricity/card.png",
       "angle": "OpenAI 'How much water and electricity does AI use?' (RSS pubDate 9 ธ.ค. 09:00Z, curl ตรงได้) + ลิงก์รายงาน PDF. มุม = ตอบคำถามที่คนถามบ่อย + สอนอ่านตัวเลข (มัธยฐาน/เฉลี่ย/P90, ทางตรง vs ทางอ้อม, เฉลี่ย>P90 เพราะงานหนักส่วนน้อย, น้ำแกว่งเพราะระบบระบายความร้อน) + ข้อจำกัดที่ OpenAI เขียนเอง (sample ~1/4, เดือนเดียว, US-only, ไม่รวม training/API/ก่อสร้าง/ชิป, ไม่วัดผลต่อชุมชน) + ระบุชัดว่าบริษัทวัดตัวเอง. คำแนะนำ/อุปมาร้านอาหาร = ของเรา ระบุในบล็อก. ความสด ~41h ตอนเตรียม ~74h ตอน slot (precedent). ข้าม: Gemini agent/Minis (Google ติดกันกับ Nano Banana 3), Gemini Notebook 93% (Ars ดึงไม่ได้), Nvidia/Huang (การเมือง/หุ้น), Google engineer ลาออก"
+    },
+    {
+      "date": "2026-12-11",
+      "track": "knowledge",
+      "subject": "talking-to-ai",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-13T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/pro-usage/talking-to-ai",
+      "postId": "122131783113259159",
+      "card": "automation/runs/2026-12-13-knowledge-0800-iterate-feedback/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 19 ก.ค. = G-C-F-E brief; 1-3 ต.ค. = บอกทางแทนคำห้าม + ยื่นตัวอย่าง) = หัวข้อ 'วิธี iterate: อย่าบอกแค่ว่า ไม่ชอบ': feedback 3 ส่วน (ใช้ได้/ไม่ตรง/แก้ไปทางไหน) + ตัวอย่างโทนประกาศภายใน ลด 30% + ให้ AI ประเมินกับเกณฑ์ 4 ข้อก่อนแก้ (ทั้งหมดจากบท). กลไก 'AI เห็นแค่ข้อความในแชต เอาใหม่ไม่มีข้อมูลทิศทาง' อิงบท press-enter/the-model; ประโยคท้าย 'เห็นว่าติดใจข้อไหน' = ของเรา"
     }
   ]
 }
