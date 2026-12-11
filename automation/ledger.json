@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 341,
+  "rotationIndex": 342,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3645,6 +3645,17 @@
       "postId": "122131640601259159",
       "card": "automation/runs/2026-12-11-news-0800-nano-banana-3/card.png",
       "angle": "Google Nano Banana 3 (Google Blog Gemini app + Search 8 ธ.ค. 17:00Z, TechCrunch 8 ธ.ค. 17:00Z, The Verge; Ars ว่าง). มุม = แก้รูปทีละชิ้น + พื้นหลังโปร่งใส/เลเยอร์/SVG + custom style @mybrand สำหรับร้านค้า; ใช้ได้ในไทยผ่านแอป Gemini 18+. ความซื่อตรง: Search จำกัดประเทศที่ AI Mode รองรับ, ไม่ได้ระบุภาษาไทยเรื่อง text rendering. ตัวอย่าง prompt/ขั้นตอนร้านค้า = ของเรา. ความสด ~17h ตอนเตรียม ~56h ตอน slot. ข้าม: Anthropic ห้าม Claude วิจัยการเข้ารหัส (ซ้ำกับ 8 ธ.ค.), Microsoft Brad Smith, NYT ฟ้อง Grok"
+    },
+    {
+      "date": "2026-12-11",
+      "track": "knowledge",
+      "subject": "memory-context",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-11T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/pro-usage/memory-context",
+      "postId": "122131782135259159",
+      "card": "automation/runs/2026-12-11-knowledge-1800-handoff/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 14 ก.ค. และ 21 ก.ย. = context เป็นโต๊ะไม่ใช่ความจำ/Lost in the Middle) = รีเซ็ตแบบมี handoff: fresh-start rule 'context ที่ว่างที่สุดเท่าที่ยังเกี่ยวข้อง', prompt handoff 5 ส่วนจาก 'ลองทำดู: รีเซ็ตแบบมี handoff' ในบท, สรุป=บีบอัดต้องอ่านทวน (หัวข้อ compact), handoff เป็นไฟล์ + CLAUDE.md คือ markdown ธรรมดาที่ถูกโหลดเข้า context (หัวข้อ 'ไฟล์ก็เป็น memory ได้'). กลไกส่งประวัติทั้งแชททุกรอบ อิงบท press-enter. ทั้งหมดกราวด์ในบท"
     }
   ]
 }
