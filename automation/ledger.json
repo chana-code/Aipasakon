@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 343,
+  "rotationIndex": 344,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3667,6 +3667,18 @@
       "postId": "122131782309259159",
       "card": "automation/runs/2026-12-12-tools-0800-printing-press-noi/card.png",
       "angle": "มุมใหม่ (ต่างจาก 31 ส.ค. = แอบดูเว็บแล้วพิมพ์ CLI ESPN/flight-goat/linear; 19 ต.ค. = Verified not vibes สี่ด่าน) = The non-obvious insight: Phase 0 ต้องเขียน NOI ประโยคเดียวก่อน (ตาราง Stripe/HubSpot/Notion จาก README) + local SQLite ทำให้มี compound commands stale/bottleneck ที่ stateless wrapper ทำไม่ได้ + CLI+MCP จาก spec เดียว. Runtime: Go 1.26.11+, Node/npm, Claude Code (tested), Codex อาจตามหลัง; Limitations 'Technical capability is not legal permission'. README mvanhorn/cli-printing-press ดึง 2026-12-11; GitHub API 5,098 ดาว MIT pushed 2026-12-10. ย่อหน้าสุดท้าย (ใช้วิธีคิดกับแอปตัวเอง) = ของเรา"
+    },
+    {
+      "date": "2026-12-11",
+      "track": "news",
+      "subject": "openai-ai-water-electricity-per-query-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-12T11:00:00.000Z",
+      "sourceUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "blogUrl": "https://aipasakon.com/blog/openai-ai-water-electricity-per-query-2026",
+      "postId": "122131782801259159",
+      "card": "automation/runs/2026-12-12-news-1800-openai-water-electricity/card.png",
+      "angle": "OpenAI 'How much water and electricity does AI use?' (RSS pubDate 9 ธ.ค. 09:00Z, curl ตรงได้) + ลิงก์รายงาน PDF. มุม = ตอบคำถามที่คนถามบ่อย + สอนอ่านตัวเลข (มัธยฐาน/เฉลี่ย/P90, ทางตรง vs ทางอ้อม, เฉลี่ย>P90 เพราะงานหนักส่วนน้อย, น้ำแกว่งเพราะระบบระบายความร้อน) + ข้อจำกัดที่ OpenAI เขียนเอง (sample ~1/4, เดือนเดียว, US-only, ไม่รวม training/API/ก่อสร้าง/ชิป, ไม่วัดผลต่อชุมชน) + ระบุชัดว่าบริษัทวัดตัวเอง. คำแนะนำ/อุปมาร้านอาหาร = ของเรา ระบุในบล็อก. ความสด ~41h ตอนเตรียม ~74h ตอน slot (precedent). ข้าม: Gemini agent/Minis (Google ติดกันกับ Nano Banana 3), Gemini Notebook 93% (Ars ดึงไม่ได้), Nvidia/Huang (การเมือง/หุ้น), Google engineer ลาออก"
     }
   ]
 }
