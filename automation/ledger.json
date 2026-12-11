@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 342,
+  "rotationIndex": 343,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3656,6 +3656,17 @@
       "postId": "122131782135259159",
       "card": "automation/runs/2026-12-11-knowledge-1800-handoff/card.png",
       "angle": "มุมใหม่ (ต่างจาก 14 ก.ค. และ 21 ก.ย. = context เป็นโต๊ะไม่ใช่ความจำ/Lost in the Middle) = รีเซ็ตแบบมี handoff: fresh-start rule 'context ที่ว่างที่สุดเท่าที่ยังเกี่ยวข้อง', prompt handoff 5 ส่วนจาก 'ลองทำดู: รีเซ็ตแบบมี handoff' ในบท, สรุป=บีบอัดต้องอ่านทวน (หัวข้อ compact), handoff เป็นไฟล์ + CLAUDE.md คือ markdown ธรรมดาที่ถูกโหลดเข้า context (หัวข้อ 'ไฟล์ก็เป็น memory ได้'). กลไกส่งประวัติทั้งแชททุกรอบ อิงบท press-enter. ทั้งหมดกราวด์ในบท"
+    },
+    {
+      "date": "2026-12-11",
+      "track": "tools",
+      "subject": "printing-press",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-12T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/printing-press",
+      "postId": "122131782309259159",
+      "card": "automation/runs/2026-12-12-tools-0800-printing-press-noi/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 31 ส.ค. = แอบดูเว็บแล้วพิมพ์ CLI ESPN/flight-goat/linear; 19 ต.ค. = Verified not vibes สี่ด่าน) = The non-obvious insight: Phase 0 ต้องเขียน NOI ประโยคเดียวก่อน (ตาราง Stripe/HubSpot/Notion จาก README) + local SQLite ทำให้มี compound commands stale/bottleneck ที่ stateless wrapper ทำไม่ได้ + CLI+MCP จาก spec เดียว. Runtime: Go 1.26.11+, Node/npm, Claude Code (tested), Codex อาจตามหลัง; Limitations 'Technical capability is not legal permission'. README mvanhorn/cli-printing-press ดึง 2026-12-11; GitHub API 5,098 ดาว MIT pushed 2026-12-10. ย่อหน้าสุดท้าย (ใช้วิธีคิดกับแอปตัวเอง) = ของเรา"
     }
   ]
 }
