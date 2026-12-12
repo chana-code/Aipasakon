@@ -5,7 +5,7 @@ order: 7
 title: วิจารณญาณ ความเชื่อถือ และความปลอดภัยเวลาใช้ AI
 status: reviewed
 prerequisites: []
-last_reviewed: '2026-07-09'
+last_reviewed: '2026-12-12'
 tldr: >-
   วิธีตัดสินว่าเมื่อไหร่ควรเชื่อ AI เมื่อไหร่ต้องตรวจ อะไรห้าม paste ลงไป
   และจะใช้ permission modes, data usage, ZDR และ PDPA
@@ -195,13 +195,13 @@ Text on image: "ก่อนส่งข้อมูลคนอื่นเข�
 
 คำตอบที่ถูกต้องคือ: แล้วแต่ product, plan, settings, contract และ vendor
 
-ตัวอย่างตามเอกสารที่ตรวจเมื่อ 6 มิถุนายน 2026
+ตัวอย่างตามเอกสารที่ตรวจเมื่อ 12 ธันวาคม 2026
 
-สำหรับ Claude Code, Anthropic ระบุว่า commercial users เช่น Team, Enterprise, API, third-party platforms และ Claude Gov จะไม่ถูกใช้ train generative models จาก code หรือ prompts ที่ส่งเข้า Claude Code ภายใต้ commercial terms เว้นแต่ลูกค้าเลือกให้ข้อมูลเพื่อ model improvement ส่วน consumer users อย่าง Free, Pro, Max มี retention และ data-use settings ที่ต้องดูแยก
+สำหรับ Claude Code, Anthropic ระบุว่า commercial users เช่น Team, Enterprise, API, third-party platforms และ Claude Gov จะไม่ถูกใช้ train generative models จาก code หรือ prompts ที่ส่งเข้า Claude Code ภายใต้ commercial terms เว้นแต่ลูกค้าเลือกให้ข้อมูลเพื่อ model improvement ส่วน consumer users อย่าง Free, Pro, Max, Ultra มี retention และ data-use settings ที่ต้องดูแยก
 
 สำหรับ Claude Code data retention, เอกสารระบุ consumer users ที่เปิดให้ใช้ข้อมูลเพื่อ model improvement มี retention 5 ปี ส่วน standard retention อยู่ที่ 30 วัน และ ZDR มีสำหรับ Claude Code on Claude for Enterprise แบบเปิดเป็นราย organization
 
-สำหรับ Anthropic API, ZDR ครอบคลุมบาง API เช่น Messages และ Token Counting APIs และครอบคลุม Claude Code เมื่อใช้ commercial organization API keys หรือ Claude Enterprise ที่เปิด ZDR แต่ไม่ครอบคลุม consumer products อย่าง Claude Free, Pro, Max และไม่ครอบคลุมบาง product interface นอกจากนี้ model บางรุ่นใหม่ล่าสุดก็ยังไม่เปิดให้ใช้ภายใต้ ZDR ต้องเช็กหน้า data retention ของรุ่นที่จะใช้ด้วย
+สำหรับ Anthropic API, ZDR แบบที่มีมาแต่เดิม (ตอนนี้เอกสารเรียกว่า Legacy ZDR) ครอบคลุมบาง API เช่น Messages และ Token Counting APIs และครอบคลุม Claude Code เมื่อใช้ commercial organization API keys ส่วน Claude Code บน Claude Enterprise มี ZDR อีกโปรแกรมแยกต่างหาก แต่ทั้งสองแบบไม่ครอบคลุม consumer products อย่าง Claude Free, Pro, Max, Ultra และไม่ครอบคลุมบาง product interface นอกจากนี้ model ระดับบนสุดอย่าง Fable และ Mythos กำหนดให้เก็บข้อมูล 30 วัน จึงใช้ภายใต้ Legacy ZDR ไม่ได้ เว้นแต่ Anthropic อนุญาตเป็นกรณีพิเศษ ทางออกใหม่คือโปรแกรม Enterprise Frontier Safeguards (EFS ZDR) ซึ่ง ณ ธันวาคม 2026 ยังเป็น beta และเปิดให้องค์กรที่ผ่านเงื่อนไขใช้ model กลุ่มนี้แบบ ZDR ได้ สรุปคือต้องเช็กหน้า data retention ของรุ่นที่จะใช้ด้วยเสมอ
 
 สำหรับ OpenAI, เอกสาร business data ระบุว่าโดย default จะไม่ใช้ข้อมูลจาก ChatGPT Enterprise, ChatGPT Business, ChatGPT Edu, ChatGPT for Healthcare, ChatGPT for Teachers หรือ API platform รวมถึง inputs และ outputs เพื่อ train หรือ improve models และ OpenAI API ระบุว่าข้อมูลที่ส่งเข้า API ไม่ถูกใช้ train หรือ improve models เว้นแต่ opt in
 
@@ -227,14 +227,18 @@ Text on image: "ก่อนส่งข้อมูลคนอื่นเข�
 
 Claude Code docs ระบุว่า permission modes คุมว่า Claude ต้องขออนุญาตบ่อยแค่ไหนเมื่อจะ edit file, run command หรือทำ network request โหมดต่าง ๆ แลกกันระหว่างความสะดวกกับการกำกับดูแล
 
+จุดที่ต้องรู้ก่อนคือโหมดที่คุณเจอตอนเปิดใช้ครั้งแรก ตั้งแต่ Claude Code v2.1.283 session แบบโต้ตอบใน terminal และ VS Code จะเริ่มที่โหมด **auto** บนทุกแผน ถ้าใช้ model ที่รองรับ ไม่ใช่โหมดที่ถามก่อนลงมือ ใน auto การอ่านไฟล์และการแก้ไฟล์ในโฟลเดอร์งานผ่านไปได้เลย ส่วน action อื่นจะมี model อีกตัวคอยตรวจก่อนรัน และบล็อกอันที่มันประเมินว่าเสี่ยง ผู้ดูแลระบบขององค์กรปิด auto ทั้งองค์กรได้ ส่วนการรันแบบสั่งทีเดียวจบ (`claude -p`) ยังเริ่มที่ default ซึ่งถามก่อน คุณสลับโหมดระหว่างทำงานได้ด้วยปุ่ม Shift+Tab
+
+แปลว่าการกำกับดูแลไม่ได้เกิดเองแล้ว ถ้างานไหนเสี่ยง คุณต้องเป็นคนสลับไปโหมดที่ถามมากขึ้นเอง
+
 แผนที่แบบภาษาคน
 
 | โหมด | ภาพจำ | เหมาะกับ |
 |---|---|---|
+| auto (โหมดเริ่มต้นของ session แบบโต้ตอบ) | ลงมือเลย มี model อีกตัวตรวจ action เสี่ยงอยู่เบื้องหลัง | งานทั่วไปที่ทิศทางชัด แต่ยังไม่ใช่งานเสี่ยงสุด |
 | default / Manual | ขออนุญาตก่อนลงมือ | งานใหม่ งานเสี่ยง ข้อมูลละเอียดอ่อน |
 | plan | อ่านและเสนอแผน ยังไม่แก้ไฟล์ | สำรวจ codebase หรือคิดทางก่อนลงมือ |
 | acceptEdits / Edit automatically | แก้ไฟล์ในขอบเขตได้ แล้วคุณค่อย review | งานที่คุณดู diff ตามหลังได้ |
-| auto (ยังเป็น research preview ไม่ได้เปิดให้ทุกบัญชี) | ทำงานยาวขึ้นโดยมี safety checks เบื้องหลัง | งานยาวที่ทิศทางไว้ใจได้ แต่ยังไม่ใช่งานเสี่ยงสุด |
 | dontAsk | ทำเฉพาะที่ pre-approve ไว้ | CI หรือ script ที่ล็อกเครื่องมือชัด |
 | bypassPermissions | ข้ามการถามเกือบทั้งหมด (deny/ask rules ยังทำงาน) | เฉพาะ container หรือ VM ที่แยกจริง |
 
@@ -245,13 +249,13 @@ Text on image: "Permission modes = เลือกระดับเบรกม
 
 ประเด็นสำคัญคือ bypass ไม่ใช่โหมดเท่ มันคือโหมดอันตราย เอกสาร Claude Code ระบุว่า bypassPermissions ข้าม permission prompts เกือบทั้งหมด (deny rules กับ ask rules ที่ตั้งไว้ชัดยังทำงาน และคำสั่งลบล้างเครื่องอย่าง `rm -rf /` ยังถูกเบรกถามก่อน) และควรใช้เฉพาะ isolated environments เช่น containers, VMs หรือ dev containers ที่ตัดอินเทอร์เน็ตแล้ว เพื่อไม่ให้ทำลายเครื่องหลักหรือส่งข้อมูลออกไปได้
 
-สำหรับคนเริ่มต้น ให้ใช้กฎนี้
+สำหรับคนเริ่มต้น เพราะคุณเริ่มที่ auto อยู่แล้ว คำถามจริงจึงไม่ใช่ "จะเปิด auto ไหม" แต่คือ "งานนี้ควรสลับไปโหมดที่ถามมากขึ้นไหม" ให้ใช้กฎนี้
 
-- ยังไม่เข้าใจงาน: plan
-- งานมีข้อมูลสำคัญ: default
+- ยังไม่เข้าใจงาน: สลับไป plan
+- งานมีข้อมูลสำคัญ: สลับไป default
 - งานแก้ไฟล์เยอะ แต่คุณ review diff ได้: acceptEdits
-- งานยาว ทิศทางชัด environment ไม่เสี่ยง: auto
-- งาน production, เงิน, ลูกค้า, credential: อย่า auto โดยไม่มี policy
+- งานทั่วไป ทิศทางชัด environment ไม่เสี่ยง: อยู่ที่ auto ได้
+- งาน production, เงิน, ลูกค้า, credential: อย่าปล่อยไว้ที่ auto โดยไม่มี policy ให้สลับไป default หรือ plan ก่อนเริ่ม
 - ไม่แน่ใจ: เลือกโหมดที่ถามคุณมากกว่า
 
 ## Agent ทำผิดได้ทั้งจากตัวมันเองและจากสิ่งที่มันอ่าน
@@ -332,6 +336,7 @@ OpenAI safety docs แนะนำให้ทดสอบ adversarial input เ
 - https://code.claude.com/docs/en/data-usage
 - https://code.claude.com/docs/en/zero-data-retention
 - https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+- https://platform.claude.com/docs/en/manage-claude/enterprise-frontier-safeguards/overview
 - https://openai.com/business-data/
 - https://developers.openai.com/api/docs/guides/your-data
 - https://gppc.pdpc.or.th/

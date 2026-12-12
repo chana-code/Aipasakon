@@ -5,7 +5,7 @@ order: 3
 title: 'Skills, commands และ hooks ส่วนเสริมของ harness'
 status: reviewed
 prerequisites: []
-last_reviewed: '2026-07-09'
+last_reviewed: '2026-12-12'
 tldr: >-
   skill, slash command, hook และ plugin คือสี่วิธีต่อขยาย harness ที่ห่อ AI อยู่
   บทนี้แยกให้เห็นชัดด้วยคำถามเดียว ใครเป็นคนสั่ง skill คือความรู้ที่ AI
@@ -183,7 +183,7 @@ Return a verdict: pass or revise.
 
 จุดที่ต้องจริงจังที่สุดคือ skill และ plugin จากคนอื่น
 
-skill ธรรมดาอาจเป็นแค่ข้อความ แต่ skill สามารถมี script ประกอบได้ สามารถใช้ dynamic context injection เพื่อรันคำสั่งก่อนส่งเนื้อหาให้ Claude ได้ และสามารถตั้ง `allowed-tools` เพื่อ pre-approve tool บางอย่างตอน skill active ได้ เอกสาร Claude Code เตือนชัดว่า project skill ที่มี `allowed-tools` จะมีผลหลังคุณ trust workspace ดังนั้นควร review project skills ก่อน trust repo
+skill ธรรมดาอาจเป็นแค่ข้อความ แต่ skill สามารถมี script ประกอบได้ สามารถใช้ dynamic context injection เพื่อรันคำสั่งก่อนส่งเนื้อหาให้ Claude ได้ และสามารถตั้ง `allowed-tools` เพื่อ pre-approve tool บางอย่างตอน skill active ได้ เอกสาร Claude Code เตือนชัดว่า `allowed-tools` ของ project skill มีผลแม้ตอนรัน Claude Code แบบสั่งทีเดียวจบ (`claude -p`) ในโฟลเดอร์ที่คุณไม่เคยกดยืนยันว่าไว้ใจเลย แปลว่า skill ที่ติดมากับ repo ให้สิทธิ์ใช้เครื่องมือกว้าง ๆ กับตัวเองได้ ดังนั้นควรเปิดอ่าน skill ใน repo ก่อนรัน Claude Code ในโฟลเดอร์นั้นครั้งแรก อย่ารอให้มีหน้าต่างถามเรื่องความไว้ใจก่อนค่อยดู
 
 แปลเป็นภาษาคนคือ ถ้าคุณติดตั้ง skill จาก GitHub หรือรับ repo จากคนอื่น อย่าเพิ่งคิดว่า "ก็แค่ prompt" ให้เปิดอ่านก่อน
 
@@ -355,10 +355,9 @@ prompt เหมาะกับงานครั้งเดียว `CLAUDE.m
 
 - https://code.claude.com/docs/en/skills
 - https://code.claude.com/docs/en/commands
-- https://code.claude.com/docs/en/discover-plugins
-- https://code.claude.com/docs/en/plugins
+- https://code.claude.com/docs/en/plugins/install
+- https://code.claude.com/docs/en/plugins/overview
 - https://code.claude.com/docs/en/hooks-guide
 - https://code.claude.com/docs/en/hooks
 - https://code.claude.com/docs/en/agent-sdk/skills
-- https://code.claude.com/docs/en/agent-sdk/slash-commands
 - https://code.claude.com/docs/en/agent-sdk/plugins

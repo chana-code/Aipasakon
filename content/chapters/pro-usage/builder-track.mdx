@@ -5,7 +5,7 @@ order: 5
 title: Builder track ความรู้สายเทคที่ทำให้ใช้ AI สร้างของจริงได้
 status: reviewed
 prerequisites: []
-last_reviewed: '2026-07-09'
+last_reviewed: '2026-12-12'
 tldr: >-
   บทติดป้ายสำหรับคนที่เริ่มอยากให้ AI สร้างงานจริง ไม่ใช่แค่ตอบแชท อธิบาย
   Playwright, tmux, GitHub, worktrees, CI, dev containers, sandboxing, LLM
@@ -140,7 +140,7 @@ GitHub จึงไม่ใช่แค่ที่วาง code แต่ม�
 
 **worktree** คือการแยกพื้นที่ทำงานหลายอันจาก repo เดียวกัน แต่ละพื้นที่มีไฟล์ของตัวเอง branch ของตัวเอง และแก้พร้อมกันได้โดยไม่เหยียบกัน
 
-Claude Code docs อธิบายว่า worktree ช่วย isolate parallel sessions เพื่อให้การแก้ใน session หนึ่งไม่แตะไฟล์ในอีก session หนึ่ง และ Claude Code มี flag `--worktree` สำหรับเริ่ม session ในพื้นที่แยก รวมถึง desktop app ที่สร้าง worktree สำหรับ session ใหม่โดยอัตโนมัติ
+Claude Code docs อธิบายว่า worktree ช่วย isolate parallel sessions เพื่อให้การแก้ใน session หนึ่งไม่แตะไฟล์ในอีก session หนึ่ง และ Claude Code มี flag `--worktree` (ตัวย่อ `-w`) สำหรับเริ่ม session ในพื้นที่แยก ส่วนใน desktop app ตัวเลือก Worktree ปิดอยู่เป็นค่าเริ่มต้น Claude จะทำงานในโฟลเดอร์โปรเจกต์ตรง ๆ ถ้าอยากให้ session ไหนแยกพื้นที่ คุณต้องเปิดสวิตช์ Worktree ก่อนเริ่ม session นั้น
 
 เปรียบเทียบง่าย ๆ ถ้า repo หลักคือครัวกลาง worktree คือเคาน์เตอร์ทดลองหลายโต๊ะ โต๊ะหนึ่งทำเมนู A โต๊ะหนึ่งทำเมนู B ของไม่ปนกัน จนกว่าคุณตัดสินใจว่าจะเอาสูตรไหนกลับเข้าครัวกลาง
 
@@ -363,6 +363,7 @@ Builder track ไม่ใช่ checklist ที่ต้องติ๊กใ�
 - https://code.claude.com/docs/en/headless
 - https://code.claude.com/docs/en/terminal-config
 - https://code.claude.com/docs/en/worktrees
+- https://code.claude.com/docs/en/desktop
 - https://code.claude.com/docs/en/devcontainer
 - https://code.claude.com/docs/en/sandboxing
 - https://code.claude.com/docs/en/github-actions
