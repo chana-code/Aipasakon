@@ -1,8 +1,15 @@
+import type { Metadata } from 'next';
 import { loadSkills, groupByType, TYPE_META, TYPE_ORDER } from '@/lib/content/skills';
 import { fetchStarsForRepos, repoPath } from '@/lib/content/github-stars';
 import SkillsBrowser, { type SkillCard, type TypeInfo } from '@/components/skills/SkillsBrowser';
 
-export const metadata = { title: 'รวม Skill ที่น่าสนใจ — AI ภาษาคน' };
+export const metadata: Metadata = {
+  title: 'รวม Skill AI ที่น่าสนใจ',
+  description:
+    'คลัง Skill AI, MCP และเครื่องมือ CLI ที่คัดมาแล้ว สำหรับ Claude Code, Cowork และ Codex ' +
+    'แบ่งตามประเภท พร้อมวิธีใช้และคำสั่งภาษาไทย',
+  alternates: { canonical: '/skills' },
+};
 
 // Live star counts refresh hourly via the fetch ISR cache in github-stars.ts.
 export const revalidate = 3600;

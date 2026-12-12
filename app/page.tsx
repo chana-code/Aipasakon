@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Hero } from '@/components/landing/Hero';
 import { SpecialtyBand } from '@/components/landing/SpecialtyBand';
 import { ContentCards } from '@/components/landing/ContentCards';
@@ -6,6 +7,10 @@ import { AboutScene } from '@/components/landing/AboutScene';
 import { SITE } from '@/lib/seo/site';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { courseLd, faqLd } from '@/lib/seo/jsonld';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/', languages: { 'th-TH': '/' } },
+};
 
 export default function HomePage() {
   return (

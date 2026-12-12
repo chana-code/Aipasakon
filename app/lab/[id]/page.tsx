@@ -19,7 +19,11 @@ export async function generateMetadata({
   const { id } = await params;
   const lab = getLab(id);
   if (!lab) return {};
-  return { title: `${lab.title_th} — AI Lab — AI ภาษาคน`, description: lab.blurb };
+  return {
+    title: `${lab.title_th} — AI Lab`,
+    description: lab.blurb,
+    alternates: { canonical: `/lab/${lab.id}` },
+  };
 }
 
 export default async function LabDetailPage({

@@ -1,7 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { labsBySection, type Lab } from '@/lib/lab/registry';
 
-export const metadata = { title: 'AI Lab — เล่นกับ AI ให้เข้าใจจริง — AI ภาษาคน' };
+export const metadata: Metadata = {
+  title: 'AI Lab — เล่นกับ AI ให้เข้าใจจริง',
+  alternates: { canonical: '/lab' },
+};
 
 // Exhaustive by Lab['status'] so a new status added to the registry forces an update here.
 const STATUS_LABEL: Record<Lab['status'], string> = { live: '', beta: 'BETA', soon: 'เร็วๆ นี้' };

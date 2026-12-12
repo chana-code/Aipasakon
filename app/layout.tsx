@@ -24,10 +24,6 @@ export const metadata: Metadata = {
   creator: SITE.author,
   publisher: SITE.name,
   applicationName: SITE.name,
-  alternates: {
-    canonical: '/',
-    languages: { 'th-TH': '/' },
-  },
   openGraph: {
     type: 'website',
     locale: SITE.locale,

@@ -5,12 +5,17 @@ import { loadAllPosts } from '@/lib/content/blog';
 import { loadAllVideos } from '@/lib/content/videos';
 import { CORE_LEVELS } from '@/lib/content/levels';
 import { LABS } from '@/lib/lab/registry';
+import { loadSkills } from '@/lib/content/skills';
 
 export const dynamic = 'force-static';
 
+/**
+ * `lastModified` is only set where we know the real date (chapter review date,
+ * post date). Stamping every URL with the build time on each deploy teaches
+ * Google that our lastmod is noise, and then it ignores it for the pages
+ * where it matters.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-
   const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
     { path: '/', priority: 1.0, changeFrequency: 'weekly' },
     { path: '/curriculum', priority: 0.9, changeFrequency: 'weekly' },
@@ -24,7 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const entries: MetadataRoute.Sitemap = staticRoutes.map(r => ({
     url: absoluteUrl(r.path),
-    lastModified: now,
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }));
@@ -33,7 +37,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const level of CORE_LEVELS) {
     entries.push({
       url: absoluteUrl(`/${level}`),
-      lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.8,
     });
@@ -45,7 +48,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const c of chapters) {
       entries.push({
         url: absoluteUrl(`/${c.level}/${c.slug}`),
-        lastModified: c.last_reviewed ? new Date(c.last_reviewed) : now,
+        ...(c.last_reviewed ? { lastModified: new Date(c.last_reviewed) } : {}),
         changeFrequency: 'monthly',
         priority: 0.8,
       });
@@ -71,18 +74,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const v of videos) {
       entries.push({
         url: absoluteUrl(`/videos/${v.slug}`),
-        lastModified: now,
         changeFrequency: 'monthly',
         priority: 0.5,
       });
     }
   } catch { /* no videos */ }
 
+  // Skill catalog detail pages — the site's main source of Google traffic
+  try {
+    const skills = await loadSkills();
+    for (const s of skills) {
+      entries.push({
+        url: absoluteUrl(`/skills/${s.slug}`),
+        changeFrequency: 'weekly',
+        priority: 0.7,
+      });
+    }
+  } catch { /* no skills */ }
+
   // Lab detail pages
   for (const lab of LABS.filter(l => l.status === 'live' || l.status === 'beta')) {
     entries.push({
       url: absoluteUrl(`/lab/${lab.id}`),
-      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.6,
     });
