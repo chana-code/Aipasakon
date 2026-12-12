@@ -45,3 +45,6 @@ next-env.d.ts
 
 # test output
 /test-results
+
+# content-automation per-run working artifacts (card PNGs etc.) — local only; FB holds the queue, ledger.json is the record
+automation/runs/
