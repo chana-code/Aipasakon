@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 346,
+  "rotationIndex": 347,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3701,6 +3701,18 @@
       "postId": "122131862265259159",
       "card": "automation/runs/2026-12-13-tools-1800-cct-search-preview-stack/card.png",
       "angle": "มุมใหม่ (ต่างจาก 19 ส.ค. = คลัง+--agent/--health-check/--analytics; 8 ต.ค. = Conversation Monitor --chats/--tunnel) = ดูก่อนติดตั้ง: --search \"code review\" -> หน้า aitmpl.com 'preview every file a component writes' + คำสั่งติดตั้ง -> ติดตั้ง stack ในคำสั่งเดียว (agent development-team/frontend-developer + command testing/generate-tests + mcp integration/github-integration ตรงจาก Quickstart), CLI 'merges existing configuration instead of overwriting', ทุก PR ผ่าน plugin validator + NVIDIA SkillSpector. แก้ไขโพสต์ ต.ค.: --tunnel ถูกถอดใน 1.31.0 แนะนำ ssh -L 9876. README davila7/claude-code-templates main ดึง 2026-12-12 (1,980+ ชิ้น); GitHub API 34,975 ดาว MIT pushed 2026-12-12. ขั้นตอนให้ Claude Code อ่านไฟล์สรุปก่อน = คำแนะนำของเรา"
+    },
+    {
+      "date": "2026-12-12",
+      "track": "news",
+      "subject": "openai-gpt-6-3-astra-video-audio-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-14T01:00:00.000Z",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "blogUrl": "https://aipasakon.com/blog/openai-gpt-6-3-astra-video-audio-2026",
+      "postId": "122131870365259159",
+      "card": "automation/runs/2026-12-14-news-0800-gpt-6-3-astra-video-audio/card.png",
+      "angle": "GPT-6.3 Astra (OpenAI RSS 11 ธ.ค. 19:00Z + The Verge 11 ธ.ค. 21:05Z, curl ตรงได้ทั้งคู่). มุม = ฟังเสียง/ดูวิดีโอเองแทน transcript+ภาพนิ่ง (เสียงเป็น token, รวมเฟรม, ย้อนดูช่วงสั้นด้วยเฟรมเรตสูง) + ใช้กับงานจริง (ประชุม/คลิปขายของ ตัวอย่างของเรา) + persistent mode ใน Codex + โควตา 3x. ความซื่อตรง: เบนช์มาร์ก OpenAI วัดเอง, ไม่ระบุภาษาไทย/บัญชีฟรี, alignment regression 'continue past warnings or take actions beyond what the user had asked'. ความสด ~14h ตอนเตรียม ~54h ตอน slot (precedent 56-74h). ข้าม: SynthID C2PA, Gemini in Chrome skills, Nvidia/Huang (การเมือง), Google engineer ลาออก"
     }
   ]
 }
