@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 349,
+  "rotationIndex": 350,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3735,6 +3735,18 @@
       "postId": "122131957395259159",
       "card": "automation/runs/2026-12-15-tools-0800-llm-templates/card.png",
       "angle": "มุมใหม่ (ต่างจาก 2 ก.ค. = รีโมตคุมทุกโมเดล -m; 7 ก.ย. = llm logs; 31 ต.ค. = schemas) = templates: --save บันทึก system prompt/โมเดล/ค่าตั้งเป็นชุดเดียว, -t เรียกใช้, pipe ข้อมูลเข้า (cat/curl | llm -t), -m เปลี่ยนรุ่นเฉพาะครั้ง, llm templates ดูรายการ, llm templates edit แก้, เก็บเป็นไฟล์ YAML และเรียกจาก path/URL ได้ (แชร์ทีม). กราวด์จาก docs/templates.md บน simonw/llm main (ดึง 2026-12-13). เหตุผล 'prompt ที่ดีผ่านการแก้หลายรอบ พิมพ์เองไม่เหมือนเดิม' และ 'แชร์ไฟล์ให้ทีม' = มุมมองของเรา; runtime/ API key ตาม angle เดิม"
+    },
+    {
+      "date": "2026-12-15",
+      "track": "news",
+      "subject": "gemini-live-agent-background-tasks-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-15T11:00:00.000Z",
+      "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+      "blogUrl": "https://aipasakon.com/blog/gemini-live-agent-background-tasks-2026",
+      "postId": "122132102145259159",
+      "card": "automation/runs/2026-12-15-news-1800-gemini-live-agent/card.png",
+      "angle": "Google Blog 2 โพสต์ (new-gemini-live-agent + new-gemini-agent, 14 ธ.ค. 2026, curl ตรง) + The Verge (Jay Peters 14 ธ.ค. 17:00Z) + Ars (RSS ตัวย่อเท่านั้น). มุม = นำด้วยของที่คนไทยใช้ได้ คือ Gemini Live ทำงานต่อหลังวางสาย (ทั่วโลกยกเว้น UK/EEA, 70+ ภาษา, ฟรี) ไม่นำด้วยแท็บ Agent ที่ยังไม่เปิดในไทย (US/CA/AU/KR, ประเทศอื่นต้นปีหน้า). ภาษาไทยใน Live: Google Thailand blog ม.ค. 2025. ความซื่อตรง: ประกาศไม่ระบุความแม่นภาษาไทย, เชิงอรรถ 'Some features require setup or subscription'. ตัวอย่างร้านนับสต็อก = ของเรา. ทิ้งร่าง tracebit-agents-play-games (ค้างจากรอบ 14 ธ.ค. ไม่มี meta/blog) เพราะข่าวเกิน 48 ชม."
     }
   ]
 }
