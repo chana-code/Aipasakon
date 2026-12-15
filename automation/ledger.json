@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 352,
+  "rotationIndex": 353,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3769,6 +3769,18 @@
       "postId": "122132102253259159",
       "card": "automation/runs/2026-12-16-tools-1800-notebooklm-staff-qa/card.png",
       "angle": "มุมใหม่ (ก.ค. = export ควิซ/CSV/PPTX; 10 ต.ค. = offload อ่านเอกสารประหยัดโทเค็น) = ห้องถามตอบคู่มือให้ทีม: create --use, source add, configure --persona, ask, share view-level chat, share add. กราวด์จาก README (Grounded knowledge base, unofficial, undocumented APIs) และ docs/cli-reference.md บน main (ดึง 2026-12-15). persona/ชุดทดสอบ 10 ข้อ/คำเตือนเรื่องความลับ = คำแนะนำของเรา"
+    },
+    {
+      "date": "2026-12-15",
+      "track": "news",
+      "subject": "openai-skydive-chatgpt-computer-use-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-17T01:00:00.000Z",
+      "sourceUrl": "https://openai.com/index/meet-skydive/",
+      "blogUrl": "https://aipasakon.com/blog/openai-skydive-chatgpt-computer-use-2026",
+      "postId": "122132102295259159",
+      "card": "automation/runs/2026-12-17-news-0800-openai-skydive/card.png",
+      "angle": "OpenAI 'Meet Skydive' (14 ธ.ค. 18:00Z, curl ตรง) + The Verge (Emma Roth 14 ธ.ค. 19:00Z). มุม = ทำไมเร็วขึ้น (ภาพสดต่อเนื่องแทนวนแคปหน้าจอ) + แยก 17x (ต่อจังหวะ) กับ 5x (ต่องาน 11->2 นาที) + วิธีหยุด/ข้อมูลที่เก็บ. ความซื่อตรง: OpenAI วัดเอง, accuracy ใกล้เคียงเดิม, Mac+Pro/Business Premium เท่านั้น, อาจเก็บ transcript/สรุปหน้าจอ/บันทึกการกระทำเมื่อระบบตรวจพบความเสี่ยง. คำแนะนำอย่าลุกไปไหน = ของเรา. ความสดตอนเตรียม ~12 ชม. ตอน slot ~55 ชม."
     }
   ]
 }
