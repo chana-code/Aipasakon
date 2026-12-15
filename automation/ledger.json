@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 351,
+  "rotationIndex": 352,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3758,6 +3758,17 @@
       "postId": "122132102199259159",
       "card": "automation/runs/2026-12-16-knowledge-0800-benchmark-leaks/card.png",
       "angle": "มุมใหม่ (25 ส.ค. และ 12 ก.ย. = ภาษาไทยกิน token แพงกว่า) = อ่าน benchmark ไม่ให้โดนหลอก: รูรั่วสี่จุด (ข้อสอบหลุด/ติวมาสอบ/ตัน MMLU/ไม่เหมือนงานจริง) -> model เดียวกันคะแนนต่างเพราะ harness -> ถามว่าเก่งหมวดไหน -> ข้อสอบส่วนตัว 5 ข้อ. ทั้งหมดจากหัวข้อ วัดความเก่งยังไง / harness / ตัดสินเอง ในบท. ตัวอย่างงาน (อีเมลตามลูกค้า, รายงานประจำเดือน) และประโยคปิด = ของเรา"
+    },
+    {
+      "date": "2026-12-15",
+      "track": "tools",
+      "subject": "notebooklm",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-16T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/notebooklm",
+      "postId": "122132102253259159",
+      "card": "automation/runs/2026-12-16-tools-1800-notebooklm-staff-qa/card.png",
+      "angle": "มุมใหม่ (ก.ค. = export ควิซ/CSV/PPTX; 10 ต.ค. = offload อ่านเอกสารประหยัดโทเค็น) = ห้องถามตอบคู่มือให้ทีม: create --use, source add, configure --persona, ask, share view-level chat, share add. กราวด์จาก README (Grounded knowledge base, unofficial, undocumented APIs) และ docs/cli-reference.md บน main (ดึง 2026-12-15). persona/ชุดทดสอบ 10 ข้อ/คำเตือนเรื่องความลับ = คำแนะนำของเรา"
     }
   ]
 }
