@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 354,
+  "rotationIndex": 355,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3792,6 +3792,17 @@
       "postId": "122132171955259159",
       "card": "automation/runs/2026-12-17-knowledge-1800-same-question-twice/card.png",
       "angle": "มุมใหม่ (ต่างจาก 25 ส.ค. และ 8 ก.ย. = AI อธิบายวิธีคิดตัวเองไม่ถูก 36+59) = ไม่มีคลังคำตอบ: ถามเดิมสองครั้งได้ไม่เหมือนเดิมเพราะแต่งใหม่ทุกครั้ง -> ใช้ต่างกันสามงาน (ไอเดีย=ขอหลายแบบ, งานซ้ำ=แนบตัวอย่าง+เซฟ, ข้อเท็จจริง=ความต่างเป็นสัญญาณเตือน) + กันใช้กลับด้าน (ตรงกันไม่ได้แปลว่าถูก). กราวด์จากหัวข้อ 'สี่สิ่งที่ AI ไม่ได้เป็น' และ 'ลองทำดู' ท้ายบท. เลือกเพราะเป็นบทที่ห่างจากการโพสต์นานที่สุด. คำแนะนำสามงาน = ของเรา"
+    },
+    {
+      "date": "2026-12-16",
+      "track": "tools",
+      "subject": "paperclip",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-18T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/paperclip",
+      "postId": "122132172015259159",
+      "card": "automation/runs/2026-12-18-tools-0800-paperclip-routines/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 8 ส.ค. = งบ/heartbeat/audit log; 11 ต.ค. = execution policy ด่านตรวจ) = Routines แทน timer heartbeat: timer ปิดเป็นค่าเริ่มต้น, 5 ตัว x ทุก 5 นาที = 60 รอบ/ชม., routine สร้างงานแล้วมอบหมายจึงปลุก, ขั้นตอน New routine/Default agent/Add schedule (จ-ศ 9:00)/Run now, เขียนเพดานจำนวนในคำสั่ง, catch-up ค่าเริ่มต้น skip missed. กราวด์: docs.paperclip.ing/guides/projects-workflow/routines + how-to/create-a-daily-routine + README (Node 24.11+, telemetry default on) ดึง 2026-12-16. ตัวอย่างคำสั่งสรุปความเห็นลูกค้า = ของเรา. เลือกเพราะเป็นเครื่องมือในแคตตาล็อกที่ห่างจากการโพสต์นานที่สุด (10 ต.ค.)"
     }
   ]
 }
