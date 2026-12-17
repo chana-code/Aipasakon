@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 355,
+  "rotationIndex": 356,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3803,6 +3803,18 @@
       "postId": "122132172015259159",
       "card": "automation/runs/2026-12-18-tools-0800-paperclip-routines/card.png",
       "angle": "มุมใหม่ (ต่างจาก 8 ส.ค. = งบ/heartbeat/audit log; 11 ต.ค. = execution policy ด่านตรวจ) = Routines แทน timer heartbeat: timer ปิดเป็นค่าเริ่มต้น, 5 ตัว x ทุก 5 นาที = 60 รอบ/ชม., routine สร้างงานแล้วมอบหมายจึงปลุก, ขั้นตอน New routine/Default agent/Add schedule (จ-ศ 9:00)/Run now, เขียนเพดานจำนวนในคำสั่ง, catch-up ค่าเริ่มต้น skip missed. กราวด์: docs.paperclip.ing/guides/projects-workflow/routines + how-to/create-a-daily-routine + README (Node 24.11+, telemetry default on) ดึง 2026-12-16. ตัวอย่างคำสั่งสรุปความเห็นลูกค้า = ของเรา. เลือกเพราะเป็นเครื่องมือในแคตตาล็อกที่ห่างจากการโพสต์นานที่สุด (10 ต.ค.)"
+    },
+    {
+      "date": "2026-12-17",
+      "track": "news",
+      "subject": "adobe-photoshop-lightroom-turn-off-generative-ai-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-18T11:00:00.000Z",
+      "sourceUrl": "https://blog.adobe.com/en/publish/2026/12/16/expanding-choice-control-transparency-over-generative-ai-across-creative-cloud",
+      "blogUrl": "https://aipasakon.com/blog/adobe-photoshop-lightroom-turn-off-generative-ai-2026",
+      "postId": "122132243985259159",
+      "card": "automation/runs/2026-12-18-news-1800-adobe-genai-off-switch/card.png",
+      "angle": "Adobe Blog + The Verge (Weatherbed 16 ธ.ค. 15:45Z) + TechCrunch (Mehta 16 ธ.ค. 14:00Z) curl ตรงได้ทั้งสาม; HelpX ถูกบล็อก จึงไม่อ้างรายละเอียดจากหน้านั้น. มุม = วิธีปิด + สิ่งที่สวิตช์ไม่ได้ทำ (ไม่ลบ metadata C2PA เดิม, ไม่คุมปลั๊กอิน) + แยก AI สร้างภาพกับ AI ช่วยเลือกพื้นที่ + บรีฟ 'ห้ามใช้ AI' ต้องเขียนให้ชัด. เช็กลิสต์/คำแนะนำ = ของเรา. ต่อยอดข่าวป้าย AI ของ IG 5 ธ.ค. ความสดตอนเตรียม ~14 ชม."
     }
   ]
 }
