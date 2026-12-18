@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 357,
+  "rotationIndex": 358,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3826,6 +3826,17 @@
       "postId": "122132244027259159",
       "card": "automation/runs/2026-12-19-knowledge-0800-input-vs-output/card.png",
       "angle": "มุมใหม่ (ต่างจาก 26 ก.ค. = token นับทุกอย่าง/output แพงกว่า/ไทยกิน token; 29 ต.ค. = prompt caching) = แยกงานหนักอ่าน (input) กับหนักเขียน (output) แล้วประหยัดคนละจุด + อย่าประหยัดด้วยการตัดคำสั่ง. กราวด์จากหัวข้อ 'ต้นทุนมีสองฝั่ง', 'ลองทำดู: แยก input-heavy กับ output-heavy', 'เมนู optimize'. ไม่ใส่ราคา เพราะตัวเลขในบทเป็นของ ก.ค. เลือกเพราะห่างจากการโพสต์นาน (29 ต.ค.) และ hard-limits ที่ pickKnowledge เสนอเพิ่งใช้ 1 ธ.ค."
+    },
+    {
+      "date": "2026-12-18",
+      "track": "tools",
+      "subject": "claude-plugins",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-19T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/claude-plugins",
+      "postId": "122132314671259159",
+      "card": "automation/runs/2026-12-19-tools-1800-receipts-report/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 14 ส.ค. = ภาพรวมร้าน/ความไว้ใจ/explanatory+session-report; 26 ต.ค. = security-guidance) = ปลั๊กอิน receipts: รายงาน 'ใบเสร็จ' ผลงานจาก transcript ใน ~/.claude/projects สำหรับตอบหัวหน้าว่าคุ้มไหม; สิ่งที่มี (ไฟล์/บรรทัด/commit/PR, by project, แถว Research & investigation มักใหญ่สุด, framing for manager), สิ่งที่ตั้งใจไม่ใส่ (ไม่มีเงิน/ชั่วโมงที่ประหยัด/แยกตามกิจกรรม), คำสั่ง /plugin install receipts@claude-plugins-official, /receipts [week|quarter|N|for <project>], ได้ md + HTML (Export CSV, พิมพ์ PDF), privacy (local, ส่งโมเดลแค่ชื่อ git/ตัวเลขรวม/ชื่อโปรเจกต์), แยกกับ session-report. กราวด์: plugins/receipts/README.md ใน anthropics/claude-plugins-official ดึง 2026-12-18 (plugin มีตั้งแต่ ก.ค. 2026 จึงไม่เรียกว่าใหม่). การตีความแถว research = ของเรา. เลือกเพราะ claude-plugins ห่างจากการโพสต์นาน (26 ต.ค.) และมีของในร้านที่ยังไม่เคยเล่า"
     }
   ]
 }
