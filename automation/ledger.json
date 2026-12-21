@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 363,
+  "rotationIndex": 364,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3894,6 +3894,17 @@
       "postId": "122132542617259159",
       "card": "automation/runs/2026-12-22-knowledge-0800-quote-the-source/card.png",
       "angle": "มุมใหม่ (ต่างจาก 27 ก.ค. = ตรวจ 5 จุด + prompt แยก claim; 2 พ.ย. = โซนแดงห้าม paste/PDPA) = หัวข้อ 'ถ้าต้องอิงเอกสาร ให้บังคับกลับไปหาเอกสาร': AI สรุปเอกสารแล้วเติมช่องว่างเอง (ตัวอย่างสัญญา 'มีข้อไหนน่ากังวล' จากบท), prompt สามบรรทัดตามบทคำต่อคำ, Anthropic แนะนำยอมรับเมื่อไม่รู้ + quote ก่อนวิเคราะห์ (จากบท อ้าง platform.claude.com reduce-hallucinations), quote สั้นตรวจได้. กลไก 'สร้างจาก pattern + context' จากหัวข้อ 'AI ไม่ใช่แหล่งความจริง'. การอธิบายหน้าที่ของแต่ละบรรทัด + Ctrl+F หาประโยคในไฟล์ + 'ถ้อยคำต่างมากถือว่ายังไม่ตรวจ' = คำแนะนำเชิงปฏิบัติของเรา. เลือกเพราะพักจาก vibe-coding ที่ลงติดกัน และบทนี้ห่างจากการโพสต์ตั้งแต่ 2 พ.ย.; press-enter ถูกใช้มุมหลักครบแล้ว"
+    },
+    {
+      "date": "2026-12-21",
+      "track": "tools",
+      "subject": "anthropic-skills",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-22T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/anthropic-skills",
+      "postId": "122132542755259159",
+      "card": "automation/runs/2026-12-22-tools-1800-pptx-company-template/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 10 มิ.ย. = ชุดเอกสารสำเร็จรูป; 1 ก.ย. = เขียน Skill เอง; 5 พ.ย. = xlsx สูตรไม่ hardcode) = สกิล pptx ทำงานบนเทมเพลตบริษัท + ข่าว license: commit #2146 (6 พ.ย. 2026 22:32Z) ย้าย docx/pdf/pptx/xlsx เป็น Apache 2.0 (README ปัจจุบันยืนยัน; โพสต์ 5 พ.ย. ยังบอก source-available). ขั้นตอนจาก skills/pptx/SKILL.md บน main (ดึง 2026-12-21): thumbnail.py ทำภาพย่อทุกสไลด์เลือก layout, ทำซ้ำ slide/layout ด้วย add_slide.py, 'Template slots are not source items' ลบทั้งกลุ่ม, grep ข้อความ placeholder (lorem/ipsum/TODO/[insert), validate.py --original, และ 'A pass is not proof of a valid file'. คำสั่งติดตั้งจาก README: /plugin marketplace add anthropics/skills + /plugin install document-skills@anthropic-agent-skills; Claude.ai paid plans มีอยู่แล้ว. runtime honesty = ต้องรันในตัวช่วยที่รันโค้ดได้. prompt ตัวอย่าง = ของเรา. เลือกเพราะ repo มีของใหม่หลังโพสต์ล่าสุด; youtube-clipper (angle น้อยสุด) repo นิ่งตั้งแต่ ม.ค. 2026 และสองมุมเดิมครอบคลุมหมดแล้ว จึงข้าม"
     }
   ]
 }
