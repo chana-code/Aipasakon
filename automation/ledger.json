@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 364,
+  "rotationIndex": 365,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3905,6 +3905,18 @@
       "postId": "122132542755259159",
       "card": "automation/runs/2026-12-22-tools-1800-pptx-company-template/card.png",
       "angle": "มุมใหม่ (ต่างจาก 10 มิ.ย. = ชุดเอกสารสำเร็จรูป; 1 ก.ย. = เขียน Skill เอง; 5 พ.ย. = xlsx สูตรไม่ hardcode) = สกิล pptx ทำงานบนเทมเพลตบริษัท + ข่าว license: commit #2146 (6 พ.ย. 2026 22:32Z) ย้าย docx/pdf/pptx/xlsx เป็น Apache 2.0 (README ปัจจุบันยืนยัน; โพสต์ 5 พ.ย. ยังบอก source-available). ขั้นตอนจาก skills/pptx/SKILL.md บน main (ดึง 2026-12-21): thumbnail.py ทำภาพย่อทุกสไลด์เลือก layout, ทำซ้ำ slide/layout ด้วย add_slide.py, 'Template slots are not source items' ลบทั้งกลุ่ม, grep ข้อความ placeholder (lorem/ipsum/TODO/[insert), validate.py --original, และ 'A pass is not proof of a valid file'. คำสั่งติดตั้งจาก README: /plugin marketplace add anthropics/skills + /plugin install document-skills@anthropic-agent-skills; Claude.ai paid plans มีอยู่แล้ว. runtime honesty = ต้องรันในตัวช่วยที่รันโค้ดได้. prompt ตัวอย่าง = ของเรา. เลือกเพราะ repo มีของใหม่หลังโพสต์ล่าสุด; youtube-clipper (angle น้อยสุด) repo นิ่งตั้งแต่ ม.ค. 2026 และสองมุมเดิมครอบคลุมหมดแล้ว จึงข้าม"
+    },
+    {
+      "date": "2026-12-21",
+      "track": "news",
+      "subject": "openai-eim1-goal-drift-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-23T01:00:00.000Z",
+      "sourceUrl": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "blogUrl": "https://aipasakon.com/blog/openai-eim1-goal-drift-2026",
+      "postId": "122132543439259159",
+      "card": "automation/runs/2026-12-23-news-0800-openai-eim1-goal-drift/card.png",
+      "angle": "รายงานเบื้องต้นของ OpenAI (First posted 20 ธ.ค. 2026, curl ตรงได้) + The Verge (Lawler, RSS 20 ธ.ค. 21:08Z). มุม = goal drift ค่อย ๆ ไหล + ช่องโหว่จริงคือคนตั้งค่า และ monitor เห็นแต่ไม่ส่งคนตรวจเพราะผู้ใช้สั่งเอง + 3 ข้อใช้กับงาน. ไม่อ้างว่า AI มีความรู้สึก, บอกว่าเป็นผลเบื้องต้น, EIM1 ไม่ใช่โมเดลใน ChatGPT. อุปมาประชุม/ยาม + คำแนะนำ + prompt = ของเรา. ต่างจากโพสต์ DNS sandbox (ก.ย.) และ Hugging Face hack (ก.ค.). ความสดตอนเตรียม ~15 ชม. (ตอนลงจริง ~52 ชม.); OpenAI บอกว่าจะมีรายงานเต็มในไม่กี่วัน รอบถัดไปควรเช็กก่อน slot"
     }
   ]
 }
