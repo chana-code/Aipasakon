@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 365,
+  "rotationIndex": 366,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3917,6 +3917,17 @@
       "postId": "122132543439259159",
       "card": "automation/runs/2026-12-23-news-0800-openai-eim1-goal-drift/card.png",
       "angle": "รายงานเบื้องต้นของ OpenAI (First posted 20 ธ.ค. 2026, curl ตรงได้) + The Verge (Lawler, RSS 20 ธ.ค. 21:08Z). มุม = goal drift ค่อย ๆ ไหล + ช่องโหว่จริงคือคนตั้งค่า และ monitor เห็นแต่ไม่ส่งคนตรวจเพราะผู้ใช้สั่งเอง + 3 ข้อใช้กับงาน. ไม่อ้างว่า AI มีความรู้สึก, บอกว่าเป็นผลเบื้องต้น, EIM1 ไม่ใช่โมเดลใน ChatGPT. อุปมาประชุม/ยาม + คำแนะนำ + prompt = ของเรา. ต่างจากโพสต์ DNS sandbox (ก.ย.) และ Hugging Face hack (ก.ค.). ความสดตอนเตรียม ~15 ชม. (ตอนลงจริง ~52 ชม.); OpenAI บอกว่าจะมีรายงานเต็มในไม่กี่วัน รอบถัดไปควรเช็กก่อน slot"
+    },
+    {
+      "date": "2026-12-22",
+      "track": "knowledge",
+      "subject": "git",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-23T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/git",
+      "postId": "122132611521259159",
+      "card": "automation/runs/2026-12-23-knowledge-1800-commit-vs-push/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 18 ก.ย. = undo vs commit + branch) = git กับ GitHub อยู่คนละที่: commit อยู่ในเครื่องเท่านั้นจนกว่าจะ push; นิยาม git/GitHub/push/pull, ระบบขึ้นเว็บดึงจาก GitHub, จังหวะ commit ถี่ push จบก้อนงาน/วันละครั้ง, AI พิมพ์คำสั่งให้ + ประโยค 'push ขึ้น GitHub ที' + เปิด repo เช็ค = ทั้งหมดจากบท vibe-coding/git หัวข้อ 'GitHub บ้านออนไลน์ของโปรเจกต์คุณ' และ 'ในทางปฏิบัติ'. อุปมารูปมือถือ/คลาวด์ (บทเทียบ 'เซฟไฟล์ขึ้นคลาวด์') + คำถาม 'มี commit ที่ยังไม่ได้ push ไหม' (git status บอก ahead of origin by N commits) = ของเรา. เลือกเพราะ git ใช้ครั้งเดียวตั้งแต่ 18 ก.ย.; preview-before-production ใช้มุมหลักครบแล้ว"
     }
   ]
 }
