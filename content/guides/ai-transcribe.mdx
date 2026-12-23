@@ -3,7 +3,7 @@ kind: task
 title: "AI ถอดเสียงและสรุปประชุมภาษาไทย ฟรีตัวไหนใช้ได้"
 name: AI ถอดเสียง สรุปประชุม
 description: "เครื่องมือ AI ถอดเสียงภาษาไทยและสรุปประชุมที่รองรับภาษาไทย โควตาฟรีของแต่ละตัว วิธีทำทีละขั้น ความแม่น และกฎเรื่องอัดเสียงคนอื่น"
-answer: "ถอดเสียงไฟล์ภาษาไทยฟรีใช้ Gemini Notebook (ชื่อเดิม NotebookLM) ที่รับไฟล์เสียงได้ถึง 200 MB ประชุมออนไลน์ใช้ตัวช่วยใน Zoom, Google Meet หรือ Microsoft Teams ซึ่งรองรับไทยทั้งสามเจ้า แต่เงื่อนไขฟรีต่างกัน ก่อนอัดต้องบอกคนในห้อง และต้องตรวจชื่อ ตัวเลข กับข้อสรุปเทียบกับเสียงก่อนส่งต่อ"
+answer: "ถอดเสียงไฟล์ภาษาไทยฟรีใช้ Gemini Notebook (ชื่อเดิม NotebookLM) ที่รับไฟล์เสียงได้ถึง 200 MB ประชุมออนไลน์ใช้ Zoom หรือ Google Meet ที่สรุปภาษาไทยได้ แต่มีแค่ Zoom ที่ให้บัญชีฟรีใช้ เดือนละ 3 ประชุม ส่วน Microsoft Teams ยืนยันได้แค่บทถอดเสียงไทย ก่อนอัดต้องบอกคนในห้อง และต้องตรวจชื่อ ตัวเลข กับข้อสรุปเทียบกับเสียงก่อนส่งต่อ"
 published: 2026-12-24
 updated: 2026-12-24
 facts:
@@ -16,11 +16,11 @@ faq:
   - q: "AI ถอดเสียงภาษาไทยฟรีมีตัวไหนบ้าง"
     a: "Gemini Notebook นำเข้าไฟล์เสียงภาษาไทยแล้วแปลงเป็นข้อความได้ฟรี ส่วนแอป Gemini แบบฟรีรับเสียงรวมไม่เกิน 10 นาที ถ้าเป็นประชุมใน Zoom บัญชีฟรีให้ AI สรุปได้ 3 ประชุมต่อเดือน (ข้อมูลเดือนธันวาคม 2026)"
   - q: "ChatGPT ถอดเสียงไฟล์ได้ไหม"
-    a: "ได้เฉพาะแพ็กเกจเสียเงิน หน้าช่วยเหลือของ OpenAI ระบุว่าแบบฟรีอัปโหลดไฟล์เสียงไม่ได้ และโหมด Record ที่ใช้จดประชุมทำงานได้ดีที่สุดกับภาษาอังกฤษ"
+    a: "ได้เฉพาะแพ็กเกจเสียเงิน หน้าช่วยเหลือของ OpenAI ระบุว่าแบบฟรีอัปโหลดไฟล์เสียงไม่ได้ และแชตปกติที่ใช้ GPT-6 แบบ Instant รับไฟล์ยาวไม่เกิน 6 นาที ส่วนโหมด Record ที่ใช้จดประชุมทำงานได้ดีที่สุดกับภาษาอังกฤษ"
   - q: "อัดเสียงประชุมต้องขออนุญาตไหม"
     a: "อย่างน้อยต้องแจ้งก่อนอัด กฎหมายคุ้มครองข้อมูลส่วนบุคคล มาตรา 23 ให้แจ้งวัตถุประสงค์และระยะเวลาเก็บก่อนหรือขณะเก็บข้อมูล ถ้าเป็นเรื่องอ่อนไหวหรือมีคนนอกองค์กรร่วมด้วย ควรขอความยินยอมให้ชัด"
   - q: "Google Meet สรุปประชุมภาษาไทยได้หรือยัง"
-    a: "ได้แล้ว Google เริ่มเปิดภาษาไทยให้ Take notes for me และบทถอดเสียงเมื่อ 8 ธันวาคม 2026 ใช้ได้ทีละภาษาต่อประชุม และมีเฉพาะแพ็กเกจองค์กรกับแพ็กเกจ AI แบบเสียเงินที่ร่วมรายการ"
+    a: "ได้แล้ว Google เริ่มเปิดภาษาไทยให้ Take notes for me และบทถอดเสียงเมื่อ 8 ธันวาคม 2026 ใช้ได้ทีละภาษาต่อประชุม และมีเฉพาะแพ็กเกจองค์กรที่ร่วมรายการ กับ Google AI Pro และ Ultra ที่ได้โน้ตสรุปแต่ไม่ได้บทถอดเสียง"
   - q: "ถอดเสียงไทยปนอังกฤษตัวไหนรองรับ"
     a: "Nemotron 3.5 Transcribe ของ Nvidia ระบุในเอกสารว่ารองรับไทยแบบพูดสลับภาษา เป็นโมเดลเปิดที่ต้องมีทีมเทคนิคติดตั้ง ส่วนเครื่องมือทั่วไปให้ลองกับคลิปสั้นของคุณเองก่อน"
 sources:
@@ -29,7 +29,7 @@ sources:
   - { title: "Take notes for me and meeting transcripts in Google Meet expand to 25 languages (Google Workspace Updates)", url: "https://workspaceupdates.googleblog.com/2026/12/take-notes-for-me-and-meeting-transcripts-in-Google-Meet-expand-to-25-languages.html" }
   - { title: "Take notes for me in Google Meet (Google Meet Help)", url: "https://support.google.com/meet/answer/14754931?hl=en&co=GENIE.Platform%3DDesktop" }
   - { title: "Supported languages for Zoom AI features (Zoom Support)", url: "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0078144" }
-  - { title: "AI Meeting Summary (Zoom)", url: "https://zoom.com/en/products/ai-assistant/features/ai-note-taking/features/ai-meeting-summary" }
+  - { title: "AI Meeting Summary (Zoom)", url: "https://www.zoom.com/en/products/ai-assistant/features/ai-note-taking/meeting-summary/" }
   - { title: "Start, stop, and download live transcripts in Microsoft Teams meetings (Microsoft)", url: "https://support.microsoft.com/en-us/teams/meetings/start-stop-and-download-live-transcripts-in-microsoft-teams-meetings" }
   - { title: "Uploading files, audio, and videos to ChatGPT (OpenAI)", url: "https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt" }
   - { title: "ChatGPT Record (OpenAI)", url: "https://help.openai.com/en/articles/11487532-chatgpt-record" }
@@ -78,11 +78,11 @@ order: 70
 
 ## ให้ AI สรุปประชุมใน Zoom, Google Meet และ Teams ได้แค่ไหน
 
-ได้ทั้งสามเจ้าและรองรับไทยแล้ว ต่างกันที่ใครมีสิทธิ์เปิดและต้องจ่ายไหม
+Zoom กับ Google Meet สรุปประชุมภาษาไทยได้แล้ว ส่วน Teams ยืนยันได้แค่บทถอดเสียง ที่ต่างกันอีกคือใครมีสิทธิ์เปิดและต้องจ่ายไหม
 
 - **Zoom** บัญชี Basic ที่ฟรีได้สรุป 3 ประชุมต่อเดือน เกินกว่านั้นต้องใช้แพ็กเกจเสียเงิน
-- **Google Meet** ฟีเจอร์ชื่อ Take notes for me ประชุมภาษาไทยได้โน้ตความยาวมาตรฐาน โหมดโน้ตยาวยังมีแค่ 8 ภาษาเดิม และเลือกได้ทีละภาษา ประชุมที่สลับไทยกับอังกฤษจึงอาจหลุดคำ
-- **Microsoft Teams** ต้องตั้งภาษาที่พูดให้ตรงกับที่ใช้จริงก่อนเริ่ม Teams จะเตือนถ้าเห็นว่าไม่ตรง
+- **Google Meet** ฟีเจอร์ชื่อ Take notes for me บัญชีส่วนตัวต้องเป็น Google AI Pro ขึ้นไป ประชุมภาษาไทยได้โน้ตความยาวมาตรฐาน โหมดโน้ตยาวยังมีแค่ 8 ภาษาเดิม และเลือกได้ทีละภาษา ประชุมที่สลับไทยกับอังกฤษจึงอาจหลุดคำ
+- **Microsoft Teams** ต้องตั้งภาษาที่พูดให้ตรงกับที่ใช้จริงก่อนเริ่ม Teams จะเตือนถ้าเห็นว่าไม่ตรง โน้ตสรุปที่ AI เขียนให้อยู่ในแพ็กเกจเสียเงิน และยังยืนยันไม่ได้ว่าใช้กับประชุมภาษาไทยได้ ให้ลองกับประชุมสั้น ๆ ก่อน
 
 ทุกเจ้าขึ้นกับผู้ดูแลระบบขององค์กรด้วย ถ้าหาปุ่มไม่เจอ ให้ถามฝ่ายไอทีก่อนไปสมัครเครื่องมืออื่นเอง
 

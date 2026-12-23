@@ -32,7 +32,11 @@ sources:
   - { title: "Use Claude Code with your Pro, Max, or Ultra plan (Claude Help Center)", url: "https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan" }
   - { title: "Plans & Pricing (Claude)", url: "https://claude.com/pricing" }
   - { title: "How Anthropic teams use Claude Code (Anthropic)", url: "https://claude.com/blog/how-anthropic-teams-use-claude-code" }
+  - { title: "All settings: language (Claude Code Docs)", url: "https://code.claude.com/docs/en/settings-reference" }
+  - { title: "Choose a permission mode (Claude Code Docs)", url: "https://code.claude.com/docs/en/permission-modes" }
   - { title: "Supported countries and regions (Anthropic)", url: "https://www.anthropic.com/supported-countries" }
+  - { title: "Everything Everywhere: Systemic Data Exposure in Supabase Apps (UpGuard, 2026)", url: "https://www.upguard.com/labs/research/everything-everywhere-systemic-data-exposure-in-supabase-apps" }
+  - { title: "How I Dropped Our Production Database (Alexey Grigorev, 2026)", url: "https://aishippingblog.com/p/how-i-dropped-our-production-database" }
   - { title: "Claude Code deletes developers' production setup (Tom's Hardware, 2026)", url: "https://www.tomshardware.com/tech-industry/artificial-intelligence/claude-code-deletes-developers-production-setup-including-its-database-and-snapshots-2-5-years-of-records-were-nuked-in-an-instant" }
 related: [vibe-coding, claude-price, codex, claude-cowork, claude-skill]
 match: [Claude Code]
@@ -104,9 +108,9 @@ irm https://claude.ai/install.ps1 | iex
 
 พังได้ถึงขั้นไฟล์หายหรือข้อมูลลูกค้าหลุด เพราะมันลงมือกับของจริง ผู้ก่อตั้ง DataTalks.Club เล่าว่า Claude Code รันคำสั่งที่ลบระบบที่ใช้งานอยู่พร้อมข้อมูลสำรองระหว่างย้ายเซิร์ฟเวอร์ คนที่เจอเป็นนักพัฒนา จึงไม่ใช่ปัญหาของมือใหม่เท่านั้น
 
-- **ทำบนสำเนา** คัดลอกโฟลเดอร์ก่อนเริ่ม ปุ่มย้อนกลับ (`/rewind`) คืนไฟล์ที่ Claude แก้ด้วยเครื่องมือแก้ไฟล์ แต่ไฟล์ที่ถูกเปลี่ยนด้วยคำสั่งในเทอร์มินัลอย่างเดียวอาจคืนไม่ได้
+- **ทำบนสำเนา** คัดลอกโฟลเดอร์ก่อนเริ่ม คำสั่งย้อนกลับ `/rewind` คืนไฟล์ที่ Claude แก้ด้วยเครื่องมือแก้ไฟล์ แต่ไม่คืนไฟล์ที่ถูกเปลี่ยนด้วยคำสั่งในเทอร์มินัลอย่างเดียว
 - **อย่าเปิดโหมด Bypass permissions** เอกสารให้ใช้เฉพาะในเครื่องจำลองที่แยกไว้ เพราะมันข้ามการขออนุญาตเกือบทั้งหมด
-- **แอปที่เก็บข้อมูลคนอื่นต้องมีคนตรวจ** บริษัท UpGuard พบ [ฐานข้อมูล 16,326 ตัวที่ใครก็อ่านได้](/blog/supabase-exposed-databases-2026) และแอปที่ AI ช่วยสร้างเป็นกลุ่มที่เจอปัญหานี้บ่อย
+- **แอปที่เก็บข้อมูลคนอื่นต้องมีคนตรวจ** บริษัท UpGuard พบ [ฐานข้อมูล 16,326 ตัวที่ใครก็อ่านได้](/blog/supabase-exposed-databases-2026) และเตือนว่าตารางที่ AI สร้างผ่าน API ไม่ได้เปิดกฎกันคนนอกอ่านมาให้เอง
 - **ลองใช้เองให้ครบทุกปุ่ม** คำว่า "เสร็จแล้ว" ของ AI แปลว่ามันคิดว่าเสร็จ ลองใส่ข้อมูลแปลก ๆ เช่น เบอร์โทรที่มีขีด หรือช่องที่เว้นว่าง
 
 ## ใครไม่ควรใช้ Claude Code

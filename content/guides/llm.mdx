@@ -30,6 +30,9 @@ sources:
   - { title: "Generative AI Governance Guideline for Organizations (ศูนย์ AIGC, ETDA) ฉบับในห้องสมุด สสวท.", url: "https://library.ipst.ac.th/wp-content/uploads/2024/10/GenerativeAIGovernanceGuideline_Vol1_AIGC.pdf" }
   - { title: "Why Language Models Hallucinate (arXiv 2025)", url: "https://arxiv.org/abs/2509.04664" }
   - { title: "ThaiLLM launched to strengthen Thailand's national AI capacity (The Nation)", url: "https://www.nationthailand.com/business/tech/40065259" }
+  - { title: "Thailand Launches ThaiLLM (สวทช.)", url: "https://www.nstda.or.th/en/news/news-years-2026/thaillm.html" }
+  - { title: "UN turns to Google to make its global data ready for AI agents (TechCrunch)", url: "https://techcrunch.com/2026/09/17/un-turns-to-google-to-make-its-global-data-ready-for-ai-agents/" }
+  - { title: "moonshotai/Kimi-K3 (Hugging Face)", url: "https://huggingface.co/moonshotai/Kimi-K3" }
 related: [generative-ai, token, hallucination, chatgpt, deepseek]
 match: [LLM, โมเดลเปิด, open-weight]
 order: 40
@@ -80,7 +83,7 @@ LLM คือเครื่องยนต์ คำอื่นเป็นช
 | Gemini | Google | ในแอป Gemini, Google Workspace และ API |
 | Claude | Anthropic | ในแอป Claude และ API |
 | Kimi K3 | Moonshot | ดาวน์โหลดตัวโมเดลได้ ([อ่านว่า open-weight คืออะไร](/blog/kimi-k3-open-weight-2026)) |
-| ThaiLLM | สวทช. และหน่วยงานร่วม | ทดลองใน ThaiLLM Playground และผ่าน API |
+| ThaiLLM | สวทช. และหน่วยงานร่วม | ทดลองใน ThaiLLM Playground, API และดาวน์โหลดตัวโมเดลได้ |
 
 แต่ละตระกูลยังมีหลายขนาด ตัวใหญ่คิดได้ลึกกว่าแต่ช้าและแพงกว่า ตัวเล็กเหมาะกับงานสั้นที่ทำซ้ำบ่อย
 
@@ -98,7 +101,7 @@ LLM เก่งเมื่อคำตอบอยู่ในข้อคว�
 
 **พลาดบ่อย**
 
-- **ตัวเลข ชื่อคน และแหล่งอ้างอิง** เพราะมันเลือกสิ่งที่ฟังดูเข้ากัน อาการนี้เรียกว่า [hallucination](/guide/hallucination) UNICEF เคยทดสอบ LLM 6 ตัวด้วยคำถามสถิติการพัฒนา ได้ความแม่นยำเฉลี่ย [21.2%](/blog/un-data-commons-ai-agents-2026)
+- **ตัวเลข ชื่อคน และแหล่งอ้างอิง** เพราะมันเลือกสิ่งที่ฟังดูเข้ากัน อาการนี้เรียกว่า [hallucination](/guide/hallucination) UNICEF เคยถามสถิติการพัฒนากับ LLM 6 ตัว เช่น GPT-4o และ Claude Sonnet 4.5 ได้ความแม่นยำเฉลี่ย [21.2%](/blog/un-data-commons-ai-agents-2026) โดยราวสามในห้าคำตอบไม่มีตัวเลขที่ใช้ได้เลย
 - **เรื่องใหม่** ถ้าไม่ได้ต่อการค้นเว็บ
 - **คำนวณและนับยาว ๆ** เว้นแต่แอปจะเรียกเครื่องคิดเลขหรือรันโค้ดให้
 - **เรื่องภายในองค์กร** มันไม่รู้ราคาสินค้าหรือนโยบายของคุณ จนกว่าคุณจะให้เอกสาร วิธีที่องค์กรใช้กันคือ [RAG](/guide/rag)

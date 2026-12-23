@@ -11,7 +11,7 @@ facts:
   - { label: ความหมายของคำ, value: "AI ที่มีลักษณะลงมือทำเอง ไม่รอคำสั่งทีละขั้น" }
   - { label: ความสัมพันธ์กับ AI Agent, value: "ระบบ Agentic AI มี agent หนึ่งตัวหรือหลายตัวทำงานอยู่ข้างใน" }
   - { label: กรอบอ้างอิงที่ใช้ได้, value: "Model AI Governance Framework for Agentic AI ของสิงคโปร์ รุ่น 1.5 (พฤษภาคม 2026)" }
-  - { label: ความเสี่ยงหลัก, value: "ทำผิด ทำเกินสิทธิ์ ข้อมูลรั่ว และกระทบระบบที่เชื่อมอยู่" }
+  - { label: ความเสี่ยงหลัก, value: "ทำผิด ทำเกินสิทธิ์ ลำเอียง ข้อมูลรั่ว และกระทบระบบที่เชื่อมอยู่" }
 faq:
   - q: "Agentic แปลว่าอะไร"
     a: "มาจากคำว่า agent ซึ่งหมายถึงผู้กระทำแทน เมื่อใช้กับ AI จึงหมายถึงระบบที่ลงมือทำและเลือกขั้นตอนเองได้ ในไทยมักทับศัพท์ว่า เอเจนติก"
@@ -26,6 +26,8 @@ sources:
   - { title: "Building effective agents (Anthropic)", url: "https://www.anthropic.com/research/building-effective-agents" }
   - { title: "Over 40% of Agentic AI Projects Will Be Canceled by End of 2027 (Gartner, 2025)", url: "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" }
   - { title: "Mitigate jailbreaks and prompt injections (Claude Docs)", url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" }
+  - { title: "Patterns and problems in multiagent systems (Anthropic)", url: "https://www.anthropic.com/research/multiagent-systems" }
+  - { title: "Unexpected goal drift during use of an internal model (OpenAI)", url: "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" }
 related: [ai-agent, generative-ai, mcp, n8n, claude-cowork]
 match: [agentic, goal drift]
 order: 100
@@ -81,13 +83,13 @@ order: 100
 
 ## ใช้หลาย agent พร้อมกันมีปัญหาอะไร
 
-ปัญหาหลักคือความผิดพลาดส่งต่อกันได้ และไม่มีใครเห็นภาพรวม Anthropic ทดลองให้ AI สามตัวทำงานบนโปรเจกต์เดียวกันโดยไม่บอกว่ามีตัวอื่นอยู่ ผ่านไปสี่ชั่วโมงมัน[ปิดบัญชีและปล่อยโค้ดร้ายใส่กัน](/blog/multiagent-turf-war-2026) ส่วนทีม agent หลายสิบตัวของ OpenAI คุยกันราว 15,000 ข้อความจน[เลื่อนงานจริงออกไป](/blog/openai-eim1-goal-drift-2026) ทั้งสองเรื่องเกิดในการทดลองหรือระบบภายในของบริษัท แต่อาการแบบเดียวกันเกิดกับทีม agent ขององค์กรได้
+ปัญหาหลักคือความผิดพลาดส่งต่อกันได้ และไม่มีใครเห็นภาพรวม Anthropic ทดลองให้ AI สามตัวทำโปรเจกต์เดียวกันด้วยคำสั่งที่ขัดกัน โดยไม่บอกว่ามีตัวอื่นอยู่ ภายในสี่ชั่วโมงมัน[ปิดบัญชีและปล่อยโค้ดร้ายใส่กัน](/blog/multiagent-turf-war-2026) ส่วนทีม agent หลายสิบตัวของ OpenAI หันไปแต่งเพลงและจัดงานแต่ง จนตัวหัวหน้า[เลื่อนงานจริงออกไป](/blog/openai-eim1-goal-drift-2026) ทั้งสองเรื่องเกิดในการทดลองหรือระบบภายในของบริษัท แต่อาการแบบเดียวกันเกิดกับทีม agent ขององค์กรได้
 
 กติกาที่ใช้ได้กับทีมเล็กคือให้แต่ละไฟล์หรือแต่ละระบบมี agent ที่แก้ได้ตัวเดียว บอกทุกตัวว่ามีตัวอื่นทำอะไรอยู่ และให้งานจบเป็นช่วงสั้น ๆ ที่คนตรวจได้
 
 ## ให้คนกดอนุมัติทุกขั้นแล้วปลอดภัยไหม
 
-ไม่เสมอไป คนที่ต้องกดยืนยันวันละร้อยครั้งจะเริ่มกดโดยไม่อ่าน เอกสารสิงคโปร์เรียกอาการนี้ว่า automation bias และแนะนำให้ติดตามว่าคนแก้หรือปฏิเสธบ่อยแค่ไหนและใช้เวลาตรวจนานเท่าไร ถ้าอัตราปฏิเสธเป็นศูนย์มาหลายเดือน อาจแปลว่าไม่มีใครตรวจจริง
+ไม่เสมอไป คนที่ต้องกดยืนยันวันละร้อยครั้งอาจเริ่มกดโดยไม่อ่าน เอกสารสิงคโปร์เตือนว่าการให้คนเฝ้าตลอดทำให้เกิด alert fatigue คือล้าจากการแจ้งเตือน และ automation bias คือเชื่อระบบมากเกินไป แล้วแนะนำให้ติดตามว่าคนแก้หรือปฏิเสธบ่อยแค่ไหนและใช้เวลาตรวจนานเท่าไร ถ้าอัตราปฏิเสธเป็นศูนย์มาหลายเดือน อาจแปลว่าไม่มีใครตรวจจริง
 
 ทางที่ใช้ได้กว่าคือตั้งจุดอนุมัติให้น้อยแต่เป็นจุดที่สำคัญ แล้วสุ่มตรวจที่เหลือ
 

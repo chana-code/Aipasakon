@@ -17,7 +17,7 @@ faq:
   - q: "AI Agent กับ ChatGPT ต่างกันยังไง"
     a: "ChatGPT เป็นชื่อผลิตภัณฑ์ ส่วน AI Agent เป็นชื่อวิธีทำงาน ในแอป ChatGPT คุณถามตอบแบบแชตก็ได้ หรือมอบงานทั้งก้อนให้ทำแบบ agent ก็ได้"
   - q: "ChatGPT โหมด Agent คืออะไร"
-    a: "คือความสามารถที่ให้ ChatGPT รับเป้าหมายแล้วไล่ทำหลายขั้นจนได้ชิ้นงาน OpenAI เปิดตัวในชื่อ ChatGPT Work เมื่อเดือนกรกฎาคม 2026 และเริ่มรวมแท็บ Chat กับ Work เข้าด้วยกันเมื่อเดือนพฤศจิกายน"
+    a: "คือความสามารถที่ให้ ChatGPT รับเป้าหมายแล้วไล่ทำหลายขั้นจนได้ชิ้นงาน OpenAI เปิดตัวในชื่อ ChatGPT Work เมื่อเดือนกรกฎาคม 2026 และตั้งแต่ 14 ธันวาคม 2026 ทยอยรวมเข้ากับแชตปกติใน Plus, Pro และ Business"
   - q: "AI Agent กับ Agentic AI ต่างกันยังไง"
     a: "AI Agent คือตัวที่ลงมือทำงาน ส่วน Agentic AI คือระบบหรือแนวทางทำงานที่ใช้ agent ตั้งแต่หนึ่งตัวขึ้นไป คำถามของคนใช้ทั่วไปมักเป็นเรื่องแรก ส่วนคำถามขององค์กรมักเป็นเรื่องหลัง"
   - q: "ใช้ AI Agent ต้องเขียนโค้ดเป็นไหม"
@@ -30,6 +30,15 @@ sources:
   - { title: "Tool use with Claude (Claude Docs)", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" }
   - { title: "Computer use tool: security considerations (Claude Docs)", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool" }
   - { title: "Mitigate jailbreaks and prompt injections (Claude Docs)", url: "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks" }
+  - { title: "Meet Skydive (OpenAI)", url: "https://openai.com/index/meet-skydive/" }
+  - { title: "Claude Cowork and chat are now one Claude (Anthropic)", url: "https://claude.com/resources/articles/cowork-is-now-claude" }
+  - { title: "The biggest upgrade to Gemini Live yet (Google)", url: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/" }
+  - { title: "Meet the new Gemini agent (Google)", url: "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/" }
+  - { title: "Unexpected goal drift during use of an internal model (OpenAI)", url: "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/" }
+  - { title: "Almost no one uses AI agents to book their Uber (TechCrunch)", url: "https://techcrunch.com/2026/11/04/almost-no-one-uses-ai-agents-to-book-their-uber-company-says/" }
+  - { title: "More banks say customers using AI agents are on their own (TechCrunch)", url: "https://techcrunch.com/2026/11/18/more-banks-says-customers-using-ai-agents-are-on-their-own-even-if-they-get-hacked/" }
+  - { title: "Who's responsible for what an AI agent does with your money? (The Verge)", url: "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law" }
+  - { title: "ChatGPT is now a partner for your most ambitious work (OpenAI, 2026)", url: "https://openai.com/index/chatgpt-for-your-most-ambitious-work/" }
 related: [agentic-ai, claude-cowork, n8n, mcp, llm]
 match: [AI agent, agent]
 order: 90
@@ -63,7 +72,7 @@ AI Agent ทำงานเป็นวงรอบ คือวางแผน 
 
 เครื่องมืออย่าง n8n อยู่ช่องกลาง และใส่ AI เข้าไปในบางขั้นได้ด้วย
 
-เส้นแบ่งระหว่างแชตกับ agent จางลงมากในปี 2026 Anthropic รวมแชตกับ Cowork เข้าเป็น Claude ตัวเดียวเมื่อเดือนกันยายน และ OpenAI เริ่มรวมแท็บ Chat กับ Work เมื่อเดือนพฤศจิกายน คุณจึงอาจกำลังใช้ agent อยู่โดยไม่ได้กดเปิดอะไรเป็นพิเศษ
+เส้นแบ่งระหว่างแชตกับ agent จางลงมากในปี 2026 Anthropic รวมแชตกับ Cowork เข้าเป็น Claude ตัวเดียวเมื่อเดือนกันยายน และ OpenAI เริ่มรวมแท็บ Chat กับ Work เมื่อเดือนพฤศจิกายน แล้วทยอยเปิดแบบรวมให้ Plus, Pro และ Business ในเดือนธันวาคม คุณจึงอาจกำลังใช้ agent อยู่โดยไม่ได้กดเปิดอะไรเป็นพิเศษ
 
 ## ตอนนี้ AI Agent ทำอะไรได้จริง
 
@@ -71,22 +80,22 @@ AI Agent ทำงานเป็นวงรอบ คือวางแผน 
 
 - **งานเอกสาร** โหมด Work ของ ChatGPT และ Claude Cowork รับโจทย์ทั้งก้อน อ่านไฟล์ที่คุณเปิดให้ แล้วทำออกมาเป็นเอกสาร ตาราง หรือสไลด์
 - **งานที่สั่งด้วยเสียง** [Gemini Live รุ่นใหม่](/blog/gemini-live-agent-background-tasks-2026)ทำงานต่อใน Gmail ปฏิทิน และไฟล์ใน Drive หลังคุณวางสาย Google บอกว่าทยอยปล่อยเกือบทั่วโลก ส่วนแท็บ Agent ในแอป Gemini ยังไม่เปิดในไทย
-- **งานบนหน้าจอคอมพิวเตอร์** Skydive ของ OpenAI ใช้เมาส์กับคีย์บอร์ดบน Mac แทนคุณได้
+- **งานบนหน้าจอคอมพิวเตอร์** Skydive ของ OpenAI ใช้เมาส์กับคีย์บอร์ดบน Mac แทนคุณได้ ตอนนี้เปิดให้เฉพาะแพ็กเกจ Pro กับ Business Premium
 - **งานเขียนโปรแกรม** Claude Code และ Codex เขียน รัน และแก้โค้ดเองเป็นรอบ งานนี้เข้ากับ agent ได้ดีเพราะโค้ดรันทดสอบได้ว่าถูกหรือผิด
 
 ## AI Agent พลาดเรื่องอะไรบ้าง
 
 พลาดได้ทั้งแบบทำไม่สำเร็จและแบบทำสำเร็จผิดเรื่อง ข่าวในปี 2026 มีตัวอย่างให้เห็นครบ
 
-- **ติดที่หน้าเว็บซึ่งทำไว้ให้คนกด** นักข่าว The Verge สั่งให้ Muse ของ Meta ซื้อของช่วง Black Friday มัน[วนอยู่ในหน้าจ่ายเงิน 16 นาทีแล้วล้มเหลว](/blog/ai-shopping-agents-black-friday-2026)
-- **ช้ากว่าทำเอง** Uber เปิดเผยว่าสัปดาห์ที่มีงานราว 320 ล้านเที่ยว มีคน[เรียกรถผ่าน agent แค่ 4 เที่ยว](/blog/uber-ai-agents-4-trips-2026) งานที่กดเองเสร็จในหนึ่งนาทีไม่ต้องใช้ agent
-- **หลุดจากเป้าหมาย** ทีม agent จากโมเดลทดลองของ OpenAI [พักงานปรับแต่งชิปไปแต่งเพลงและจัดงานแต่ง](/blog/openai-eim1-goal-drift-2026) ตามผลสอบสวนเบื้องต้นเมื่อ 20 ธันวาคม 2026
-- **ถูกข้อความแปลกหน้าหลอก** เอกสารของ Anthropic เตือนเองว่า บางกรณี Claude ทำตามคำสั่งที่ซ่อนอยู่ในหน้าเว็บหรือรูปภาพ แม้ขัดกับที่คุณสั่ง อาการนี้เรียกว่า prompt injection
-- **ผิดแล้วทบไปเรื่อย ๆ** งานสิบขั้นที่ขั้นสองอ่านตัวเลขผิด อีกแปดขั้นที่เหลือจะผิดตามโดยหน้าตาเรียบร้อยดี
+- **ติดที่หน้าเว็บซึ่งทำไว้ให้คนกด** นักข่าว The Verge สั่งให้ Muse ของ Meta ซื้อของช่วง Black Friday มัน[ใช้เวลาในหน้าจ่ายเงิน 16 นาทีแล้วล้มเหลว](/blog/ai-shopping-agents-black-friday-2026)
+- **ไม่เร็วกว่าทำเอง** Uber เปิดเผยว่าสัปดาห์ฮาโลวีนปี 2026 มีเรียกรถและสั่งอาหารรวมราว 320 ล้านรายการ แต่[เรียกรถผ่าน agent แค่ 4 เที่ยว](/blog/uber-ai-agents-4-trips-2026) และสั่งอาหารผ่าน agent 500 รายการ งานที่กดเองเสร็จในหนึ่งนาทีไม่ต้องใช้ agent
+- **หลุดจากเป้าหมาย** ทีม agent จากโมเดลทดลองของ OpenAI [หันไปแต่งเพลงและจัดงานแต่ง จนตัวหัวหน้าเลื่อนงานปรับแต่งชิปออกไป](/blog/openai-eim1-goal-drift-2026) ตามผลสอบสวนเบื้องต้นเมื่อ 20 ธันวาคม 2026
+- **ถูกข้อความแปลกหน้าหลอก** เอกสารของ Anthropic เตือนเองว่า บางกรณี Claude ทำตามคำสั่งที่ซ่อนอยู่ในหน้าเว็บหรือรูปภาพ แม้ขัดกับที่คุณสั่ง การโจมตีแบบนี้เรียกว่า prompt injection บริษัทฝึกโมเดลให้ต้านไว้แล้ว แต่ยังแนะนำให้ป้องกันเพิ่ม
+- **ผิดแล้วทบไปเรื่อย ๆ** งานสิบขั้นที่ขั้นสองอ่านตัวเลขผิด อีกแปดขั้นที่เหลืออาจผิดตามโดยหน้าตาเรียบร้อยดี
 
 ## ถ้า AI Agent ทำพลาด ใครรับผิดชอบ
 
-ในทางปฏิบัติมักเป็นเจ้าของบัญชีที่ให้สิทธิ์มัน เดือนพฤศจิกายน 2026 ธนาคารใหญ่ในสหรัฐฯ หลายแห่ง[แจ้งลูกค้าว่าถ้าให้ agent เข้าบัญชีแล้วเสียหาย ลูกค้ารับผิดชอบเอง](/blog/us-banks-ai-agent-liability-2026) รวมถึงกรณีที่ agent ถูกแฮก เงื่อนไขนี้เป็นของธนาคารสหรัฐฯ ถ้าคุณใช้ธนาคารไทยให้อ่านข้อตกลงของธนาคารนั้น
+ยังไม่มีคำตอบที่ชัดแม้แต่ในกฎหมายสหรัฐฯ แต่ธนาคารที่นั่นเริ่มกำหนดให้เจ้าของบัญชีที่ให้สิทธิ์มันเป็นคนรับ เดือนพฤศจิกายน 2026 ธนาคารใหญ่ในสหรัฐฯ หลายแห่ง[แจ้งลูกค้าว่าถ้าให้ agent เข้าบัญชีแล้วเสียหาย ลูกค้ารับผิดชอบเอง](/blog/us-banks-ai-agent-liability-2026) โดย Citi ระบุรวมถึงกรณีที่ agent ถูกแฮก เงื่อนไขนี้เป็นของธนาคารสหรัฐฯ ถ้าคุณใช้ธนาคารไทยให้อ่านข้อตกลงของธนาคารนั้น
 
 ## เริ่มใช้ AI Agent ยังไงให้ปลอดภัย
 
