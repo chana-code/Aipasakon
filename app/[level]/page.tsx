@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { loadAllChapters } from '@/lib/content/chapters';
-import { isCoreLevel, LEVEL_META, CORE_LEVELS, levelsInGroup } from '@/lib/content/levels';
+import { isCoreLevel, LEVEL_META, LEVEL_SEO, CORE_LEVELS, levelsInGroup } from '@/lib/content/levels';
 import { listGatedArticles } from '@/lib/content/gated-articles';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Crumbs } from '@/components/chrome/Crumbs';
@@ -27,8 +27,7 @@ export async function generateMetadata({
   const { level } = await params;
   if (!isCoreLevel(level)) return {};
   const meta = LEVEL_META[level];
-  const title = `${meta.label_th} — บทเรียน AI`;
-  const description = meta.tagline_th;
+  const { title, description } = LEVEL_SEO[level] ?? { title: `บทเรียน AI: ${meta.label_th}`, description: meta.tagline_th };
   const image = ogImageUrl({ title: meta.label_th, tag: `Level ${meta.order}`, kicker: SITE.name });
 
   return {

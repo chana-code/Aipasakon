@@ -53,6 +53,7 @@ export function PostListing({ posts, page, basePath }: { posts: BlogPost[]; page
   const rest = slice.slice(featured.length);
   return (
     <>
+      <h2 className="sr-only">รายการข่าว</h2>
       {featured.length > 0 && <LeadAndRows posts={featured} />}
       {rest.length > 0 && (
         <div className={`grid gap-4 lg:grid-cols-2 lg:gap-5 ${featured.length ? 'mt-10 lg:mt-12' : ''}`}>

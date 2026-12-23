@@ -41,13 +41,13 @@ export function CurriculumSpine({
     >
       {!isMobile && (
         <div style={{ marginBottom: 28 }}>
-          <h3 style={{
+          <p style={{
             margin: 0,
             fontFamily: "var(--font-display)",
             fontSize: 18,
             fontWeight: 700,
             color: "var(--accent)",
-          }}>บทเรียน</h3>
+          }}>บทเรียน</p>
           <p style={{
             margin: "2px 0 0",
             fontFamily: "var(--font-latin)",

@@ -4,9 +4,9 @@ import { SectionHead } from '@/components/news/SectionHead';
 import { LabPoster } from '@/components/portal/LabPosters';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 
-const LAB_DESC = 'เครื่องมือทดลองแบบกดเล่นได้ ให้เห็นกับตาว่า AI คิดและทำงานอย่างไร แต่ละชิ้นจับคู่กับบทเรียน';
+const LAB_DESC = 'AI Lab คือห้องทดลอง AI แบบกดเล่นได้บนเว็บ ฟรี ไม่ต้องติดตั้ง ให้เห็นกับตาว่า AI ตัดคำ เดาคำ และทำงานทีละขั้นอย่างไร แต่ละชิ้นจับคู่กับบทเรียน';
 
-export const metadata = pageMetadata({ title: 'AI Lab — เล่นกับ AI ให้เข้าใจจริง', description: LAB_DESC, path: '/lab' });
+export const metadata = pageMetadata({ title: 'AI Lab คืออะไร ลองเล่นให้เห็นว่า AI คิดยังไง', description: LAB_DESC, path: '/lab' });
 
 export default function LabPage() {
   const groups = labsBySection();

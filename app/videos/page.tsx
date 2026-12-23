@@ -8,7 +8,11 @@ import { pageMetadata } from '@/lib/seo/page-metadata';
 
 const VIDEOS_DESC = 'คลิปสั้นที่อธิบายแนวคิด AI ให้เห็นภาพ จัดเรียงตามระดับของบทเรียน';
 
-export const metadata = pageMetadata({ title: 'วีดีโอการสอน', description: VIDEOS_DESC, path: '/videos', tag: 'วิดีโอ' });
+export const metadata = {
+  ...pageMetadata({ title: 'วิดีโอสอน AI', description: VIDEOS_DESC, path: '/videos', tag: 'วิดีโอ' }),
+  // The only clip is still a stand-in. Remove this and the same line in videos/[slug] once real clips are up.
+  robots: { index: false },
+};
 
 export default async function VideosIndex() {
   const videos = await loadAllVideos();

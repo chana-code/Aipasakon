@@ -1,6 +1,6 @@
 # AI ภาษาคน — Website
 
-Thai AI news site with a free five-level course behind it. Design rules are in `DESIGN.md`.
+Thai AI news site with sourced guides and a free five-level course behind it. Design rules are in `DESIGN.md`.
 
 - **Stack:** Next.js 15, TypeScript, Tailwind CSS, MDX
 - **Content:** lives in `/content/` as MDX (chapters) and JSON (videos, glossary)
@@ -20,9 +20,27 @@ Create `content/blog/<slug>.mdx`:
       - ความปลอดภัย
     cover_text: "บรรทัดแรก|บรรทัดสอง"   # optional, short words for the cover
     cover: /covers/photo.jpg             # optional, a real photo replaces the drawn cover
+    updated: 2026-12-24                  # optional, only when old facts were corrected
     ---
 
 Home, topic pages, page numbers, related stories, sitemap and the share image update on the next build.
+A post also links itself to the guides it is about, through its title and tags (`match` in each guide).
+
+## Add or update a guide
+
+A guide answers one search question at `/guide/<slug>`. Rules and frontmatter: `docs/GUIDE-WRITING.md`.
+
+    npx tsx scripts/check-guides.ts          # checks every guide against the rules
+
+- **A price changed:** edit `content/ai-prices.json` only. Every table on the site reads from it. Update `checked` for that vendor.
+- **Facts were re-checked:** change `updated` in the guide. Do not change it without checking.
+- **A lesson needs a better search title:** edit `lib/content/chapter-titles.ts`, not the lesson file, which is generated.
+
+## Search engines
+
+- `/sitemap.xml`, `/news-sitemap.xml` (last two days) and `/rss.xml` are built from the content.
+- The `.txt` file with a long name in `public/` is the IndexNow key that lets us tell Bing about new pages. Keep it.
+- `/videos` and members-only articles are set to noindex. Remove that from `app/videos` when real clips are up.
 
 ## Develop
 
@@ -40,12 +58,7 @@ Home, topic pages, page numbers, related stories, sitemap and the share image up
 
 ## Deployment
 
-The site is configured for Vercel. To deploy:
-
-1. Push this repo to GitHub (private).
-2. Import the GitHub repo into Vercel (free tier).
-3. Vercel auto-detects Next.js. The build command (`npm run build`) generates the Pagefind index.
-4. Point your domain at Vercel's DNS instructions when you have one.
+Netlify builds and publishes `main` to aipasakon.com. Settings are in `netlify.toml`. Every pull request gets its own preview address.
 
 ## Plan B and C (next)
 

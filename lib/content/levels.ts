@@ -36,6 +36,30 @@ export const LEVEL_META: Record<
   'layer-1':          { label: 'Layer 1',          label_th: 'Layer 1',      tagline_th: 'ฉบับร่างเก่า (30 บท)',                          color: '#2FD6C9', order: 0, group: 'archive' },
 };
 
+/** Browser title and search snippet for each level page, in the words people search with. */
+export const LEVEL_SEO: Partial<Record<Level, { title: string; description: string }>> = {
+  'what-is-ai': {
+    title: 'เรียน AI เบื้องต้น AI คืออะไร ทำงานยังไง',
+    description: 'บทเรียนพื้นฐาน AI ภาษาไทย AI ทำงานยังไง ถูกเทรนมายังไง ประวัติ ชนิดของ AI และสิ่งที่มันทำไม่ได้ อ่านฟรี ไม่ต้องมีพื้นฐาน',
+  },
+  products: {
+    title: 'ChatGPT Claude Gemini ทำงานยังไงข้างใน',
+    description: 'บทเรียนที่เปิดดูข้างในแอป AI โมเดลคืออะไร harness คืออะไร กด Enter แล้วเกิดอะไรขึ้น และทำไมแต่ละแอปทำงานได้ไม่เท่ากัน',
+  },
+  'pro-usage': {
+    title: 'ใช้ AI ให้เก่งขึ้น context, token, skill, connector',
+    description: 'บทเรียนสำหรับคนที่ใช้ AI อยู่แล้วและอยากได้งานดีขึ้น วิธีสั่งงาน จัดการ context ประหยัด token ต่อ AI กับแอปอื่น และตรวจงานให้เป็น',
+  },
+  'in-practice': {
+    title: 'เริ่มใช้ Claude Code ติดตั้ง แก้ปัญหา ทีละขั้น',
+    description: 'บทเรียนสำหรับคนไม่ใช่โปรแกรมเมอร์ ติดตั้งและเปิดใช้ Claude Code ครั้งแรก อ่านคู่มือทางการให้รู้เรื่อง และแก้อาการที่เจอบ่อย',
+  },
+  'vibe-coding': {
+    title: 'เรียน Vibe Coding ฟรี สร้างแอปด้วย AI ภาษาไทย',
+    description: 'บทเรียนสำหรับคนเขียนโค้ดไม่เป็นที่อยากสร้างเว็บหรือแอปด้วย AI ตั้งแต่ Git, terminal, database ไปจนถึง deploy และดูแลไม่ให้พัง',
+  },
+};
+
 export const CORE_LEVELS = LEVELS.filter(l => LEVEL_META[l].group === 'core');
 export const ARCHIVE_LEVELS = LEVELS.filter(l => LEVEL_META[l].group === 'archive');
 

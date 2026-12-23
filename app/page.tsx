@@ -19,14 +19,20 @@ import { LabPoster } from '@/components/portal/LabPosters';
 import { SkillRanking } from '@/components/portal/SkillRanking';
 import { SITE } from '@/lib/seo/site';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { courseLd, faqLd } from '@/lib/seo/jsonld';
+import { collectionLd } from '@/lib/seo/jsonld';
+import { guideHref, loadAllGuides } from '@/lib/content/guides';
+import { GuideGrid } from '@/components/guide/GuideCards';
 
 export const metadata: Metadata = {
+  title: { absolute: `${SITE.name}: ข่าว AI คู่มือ และบทเรียน AI ภาษาไทย` },
   alternates: { canonical: '/', languages: { 'th-TH': '/' } },
 };
 
 // Star counts come from the same hourly source as /skills, so the two pages agree.
 export const revalidate = 3600;
+
+/** The questions most people in Thailand search for, by monthly volume. */
+const HOME_GUIDES = ['th-ai-passport', 'ai-price', 'ai-free', 'claude', 'what-is-ai', 'which-ai'];
 
 /** Hands out posts section by section so the same story never appears twice on the page. */
 function dealer() {
@@ -39,7 +45,8 @@ function dealer() {
 }
 
 export default async function HomePage() {
-  const [posts, chapters, skills] = await Promise.all([loadAllPosts(), loadAllChapters(), loadSkills()]);
+  const [posts, chapters, skills, guides] = await Promise.all([loadAllPosts(), loadAllChapters(), loadSkills(), loadAllGuides()]);
+  const topGuides = HOME_GUIDES.map(s => guides.find(g => g.slug === s)).filter(g => g !== undefined);
 
   // This page is rebuilt hourly on the server. If the posts cannot be read, fail so the
   // last good version stays up instead of being replaced by a home page with no news.
@@ -66,40 +73,15 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd
-        data={[
-          courseLd({
-            name: 'หลักสูตร AI ภาษาคน',
-            description: SITE.description,
-            path: '/curriculum',
-          }),
-          faqLd([
-            {
-              question: 'AI ภาษาคน คืออะไร?',
-              answer:
-                'AI ภาษาคน คือหลักสูตรเรียน AI ภาษาไทยแบบฟรี ที่อธิบายตั้งแต่ AI คืออะไร ทำงานยังไง ไปจนถึงการใช้งานจริง เขียนให้คนทั่วไปเข้าใจได้โดยไม่ต้องมีพื้นฐานเทคนิค',
-            },
-            {
-              question: 'ต้องมีพื้นฐานเขียนโปรแกรมไหม?',
-              answer:
-                'ไม่ต้องเลย เนื้อหาออกแบบมาสำหรับคนที่ไม่ได้เป็นโปรแกรมเมอร์ เราเน้นสอนวิธีคิดและวิธีสั่งงาน AI ด้วยมุมมองของคนทำงานและคนทำธุรกิจ ไม่ใช่การเขียนโค้ด',
-            },
-            {
-              question: 'เนื้อหาเหมาะกับใคร?',
-              answer:
-                'เหมาะกับคนทั่วไปที่อยากเข้าใจ AI ตั้งแต่ศูนย์ ไปจนถึงคนทำงานและเจ้าของธุรกิจที่อยากใช้ AI ให้เกิดผลจริง โดยไม่ต้องมีความรู้ทางเทคนิคมาก่อน',
-            },
-            {
-              question: 'เรียนฟรีไหม?',
-              answer:
-                'ฟรีทั้งหมด ความรู้พื้นฐานเรื่อง AI ควรเข้าถึงได้สำหรับทุกคน และเราปรับปรุงเนื้อหาให้ทันสมัยอยู่เสมอ',
-            },
-            {
-              question: 'ครอบคลุมเรื่องอะไรบ้าง?',
-              answer:
-                'ครอบคลุมตั้งแต่ AI คืออะไร กลไกการทำงานของโมเดลภาษา (LLM) การแยกแยะผลิตภัณฑ์ AI ต่าง ๆ ไปจนถึงเทคนิคการสั่งงาน AI อย่างมืออาชีพและการนำไปใช้จริงในงาน',
-            },
-          ]),
-        ]}
+        data={collectionLd({
+          name: `${SITE.name}: ข่าวล่าสุดและคู่มือ`,
+          description: SITE.description,
+          path: '/',
+          items: [
+            ...top.map(p => ({ name: p.title, path: `/blog/${p.slug}` })),
+            ...topGuides.map(g => ({ name: g.title, path: guideHref(g) })),
+          ],
+        })}
       />
       <div className="shell pt-4 md:pt-6">
         <h1 className="mb-4 text-[17px] leading-[1.6] font-semibold text-fg-2 md:text-[19px]">
@@ -123,6 +105,11 @@ export default async function HomePage() {
         <section>
           <SectionHead title="ข่าวล่าสุด" href="/blog" />
           <LeadAndRows posts={latest} />
+        </section>
+
+        <section>
+          <SectionHead title="คู่มือ AI" href="/guide" note="คำถามที่คนไทยค้นบ่อยที่สุด ตอบตั้งแต่บรรทัดแรก พร้อมแหล่งอ้างอิง" />
+          <GuideGrid guides={topGuides} />
         </section>
 
         <section>

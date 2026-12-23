@@ -6,6 +6,9 @@ import { sanitizeArticleHtml } from '@/lib/content/sanitize-html';
 import { ArticleGate } from '@/components/articles/ArticleGate';
 import Embed from '@/components/reader/Embed';
 
+/** Members-only pages show a sign-in wall to everyone else, search engines included. */
+export const metadata = { robots: { index: false } };
+
 export default async function GatedArticlePage({
   params,
 }: {

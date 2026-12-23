@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { absoluteUrl } from '@/lib/seo/site';
 import { loadAllChapters } from '@/lib/content/chapters';
 import { loadAllPosts } from '@/lib/content/blog';
-import { loadAllVideos } from '@/lib/content/videos';
+import { guideHref, loadAllGuides } from '@/lib/content/guides';
 import { CORE_LEVELS } from '@/lib/content/levels';
 import { LABS } from '@/lib/lab/registry';
 import { TOPICS, topicHref } from '@/lib/content/topics';
@@ -19,12 +19,12 @@ export const dynamic = 'force-static';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
     { path: '/', priority: 1.0, changeFrequency: 'daily' },
+    { path: '/guide', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/curriculum', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/glossary', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/skills', priority: 0.7, changeFrequency: 'weekly' },
     { path: '/blog', priority: 0.8, changeFrequency: 'daily' },
     { path: '/lab', priority: 0.7, changeFrequency: 'weekly' },
-    { path: '/videos', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/about', priority: 0.5, changeFrequency: 'monthly' },
   ];
 
@@ -67,24 +67,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const p of posts) {
       entries.push({
         url: absoluteUrl(`/blog/${p.slug}`),
-        lastModified: new Date(p.date),
+        lastModified: new Date(p.updated ?? p.date),
         changeFrequency: 'monthly',
         priority: 0.6,
       });
     }
   } catch { /* no posts */ }
 
-  // Videos
-  try {
-    const videos = await loadAllVideos();
-    for (const v of videos) {
-      entries.push({
-        url: absoluteUrl(`/videos/${v.slug}`),
-        changeFrequency: 'monthly',
-        priority: 0.5,
-      });
-    }
-  } catch { /* no videos */ }
+  // Guides
+  for (const g of await loadAllGuides()) {
+    entries.push({
+      url: absoluteUrl(guideHref(g)),
+      lastModified: new Date(g.updated),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    });
+  }
 
   // Skill catalog detail pages — the site's main source of Google traffic
   try {

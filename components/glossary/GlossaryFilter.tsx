@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ArrowRight, Search } from 'lucide-react';
 import type { GlossaryEntry } from '@/lib/content/schemas';
 
-export function GlossaryFilter({ entries }: { entries: GlossaryEntry[] }) {
+export function GlossaryFilter({ entries, guides = {} }: { entries: GlossaryEntry[]; guides?: Record<string, string> }) {
   const [q, setQ] = useState('');
 
   const grouped = useMemo(() => {
@@ -57,11 +57,18 @@ export function GlossaryFilter({ entries }: { entries: GlossaryEntry[] }) {
                   </dt>
                   <dd className="text-[16px] leading-[1.8] text-fg-2">
                     {e.definition_th}
-                    {e.full_chapter && (
-                      <Link href={e.full_chapter} className="mt-1.5 flex w-fit items-center gap-1.5 text-[15px] font-medium text-accent no-underline hover:underline">
-                        อ่านบทเต็ม <ArrowRight size={15} aria-hidden />
-                      </Link>
-                    )}
+                    <span className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1">
+                      {guides[e.term_en] && (
+                        <Link href={`/guide/${guides[e.term_en]}`} className="flex w-fit items-center gap-1.5 text-[15px] font-medium text-accent no-underline hover:underline">
+                          {e.term_en} คืออะไร แบบละเอียด <ArrowRight size={15} aria-hidden />
+                        </Link>
+                      )}
+                      {e.full_chapter && (
+                        <Link href={e.full_chapter} className="flex w-fit items-center gap-1.5 text-[15px] font-medium text-accent no-underline hover:underline">
+                          อ่านบทเต็ม <ArrowRight size={15} aria-hidden />
+                        </Link>
+                      )}
+                    </span>
                   </dd>
                 </div>
               ))}

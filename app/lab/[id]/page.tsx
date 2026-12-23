@@ -5,6 +5,7 @@ import { Crumbs } from '@/components/chrome/Crumbs';
 import Lab from '@/components/lab/Lab';
 import { LABS, getLab } from '@/lib/lab/registry';
 import { loadAllChapters } from '@/lib/content/chapters';
+import { pageMetadata } from '@/lib/seo/page-metadata';
 
 export const dynamicParams = false;
 
@@ -20,11 +21,12 @@ export async function generateMetadata({
   const { id } = await params;
   const lab = getLab(id);
   if (!lab) return {};
-  return {
-    title: `${lab.title_th} — AI Lab`,
-    description: lab.blurb,
-    alternates: { canonical: `/lab/${lab.id}` },
-  };
+  return pageMetadata({
+    title: `${lab.title_th} ลองเล่นใน AI Lab`,
+    description: `${lab.blurb} เปิดเล่นบนเว็บได้ฟรี ไม่ต้องติดตั้งหรือสมัครสมาชิก อธิบายเป็นภาษาไทย`,
+    path: `/lab/${lab.id}`,
+    tag: 'AI Lab',
+  });
 }
 
 export default async function LabDetailPage({

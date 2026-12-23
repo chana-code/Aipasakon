@@ -15,7 +15,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props) {
   const { page } = await params;
-  return pageMetadata({ title: `ข่าว AI หน้า ${page}`, description: NEWS_DESC, path: `/blog/page/${page}` });
+  return pageMetadata({ title: `ข่าว AI หน้า ${page}`, description: `ข่าว AI ภาษาไทยย้อนหลัง หน้า ${page} ${NEWS_DESC}`, path: `/blog/page/${page}` });
 }
 
 export default async function BlogPageN({ params }: Props) {

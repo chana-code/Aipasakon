@@ -10,7 +10,7 @@ const ABOUT_DESC =
   'AI กำลังมาและไม่มีใครหยุดมันได้ — เป้าหมายของ AI ภาษาคน คือช่วยให้คนไทยปรับตัวทัน ด้วยภาษาที่คนเข้าใจจริง ๆ ไม่ใช่ศัพท์เทคนิคที่ยากเกินเข้าถึง';
 
 export const metadata: Metadata = {
-  title: 'เกี่ยวกับเรา',
+  title: 'เกี่ยวกับ AI ภาษาคน และอ๋อง ผู้ก่อตั้ง',
   description: ABOUT_DESC,
   alternates: { canonical: '/about' },
   openGraph: {
@@ -62,7 +62,6 @@ export default function AboutPage() {
               opacity/transform animation) keeps multiply working. */}
           <div
             className="w-40 h-40 shrink-0 relative overflow-hidden rounded-full bg-[var(--poster-teal)]"
-            aria-label="ผู้ก่อตั้ง อ๋อง"
           >
             <AvatarMedia
               cover
@@ -182,7 +181,7 @@ export default function AboutPage() {
           <div className="flex items-start gap-4 border-b border-line pb-5">
             <Check size={22} strokeWidth={3} aria-hidden className="mt-1 shrink-0 text-accent" />
             <div>
-              <h4 className="font-bold text-fg">ภาษาคน ไม่ใช่ศัพท์เทคนิค</h4>
+              <h3 className="font-bold text-fg">ภาษาคน ไม่ใช่ศัพท์เทคนิค</h3>
               <p className="text-fg-2 text-sm mt-1">
                 ทุกบทเรียนถูกแปลจาก Tech Speak เป็น Business Speak ที่เข้าใจง่ายที่สุด
               </p>
@@ -192,7 +191,7 @@ export default function AboutPage() {
           <div className="flex items-start gap-4 border-b border-line pb-5">
             <Check size={22} strokeWidth={3} aria-hidden className="mt-1 shrink-0 text-accent" />
             <div>
-              <h4 className="font-bold text-fg">ลงมือทำได้จริง</h4>
+              <h3 className="font-bold text-fg">ลงมือทำได้จริง</h3>
               <p className="text-fg-2 text-sm mt-1">
                 เน้นกรณีศึกษาที่เจอในชีวิตการทำงานจริง ไม่ใช่แค่ทฤษฎีในห้องแล็บ
               </p>
@@ -202,7 +201,7 @@ export default function AboutPage() {
           <div className="flex items-start gap-4 border-b border-line pb-5">
             <Check size={22} strokeWidth={3} aria-hidden className="mt-1 shrink-0 text-accent" />
             <div>
-              <h4 className="font-bold text-fg">ซื่อสัตย์เรื่องข้อจำกัดของ AI</h4>
+              <h3 className="font-bold text-fg">ซื่อสัตย์เรื่องข้อจำกัดของ AI</h3>
               <p className="text-fg-2 text-sm mt-1">
                 เราบอกชัดเจนว่าอะไรที่ AI ทำไม่ได้ และอะไรที่มนุษย์ยังต้องควบคุม
               </p>
@@ -212,12 +211,29 @@ export default function AboutPage() {
           <div className="flex items-start gap-4 border-b border-line pb-5">
             <Check size={22} strokeWidth={3} aria-hidden className="mt-1 shrink-0 text-accent" />
             <div>
-              <h4 className="font-bold text-fg">ฟรีและอัปเดตเรื่อยๆ</h4>
+              <h3 className="font-bold text-fg">ฟรีและอัปเดตเรื่อยๆ</h3>
               <p className="text-fg-2 text-sm mt-1">
                 ความรู้พื้นฐานควรเข้าถึงได้ทุกคน และเราจะปรับปรุงเนื้อหาให้ทันสมัยอยู่เสมอ
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* How the content is made. Linked from every guide and from the Organization markup. */}
+      <section id="how-we-work" className="max-w-[720px] mx-auto px-6 mb-20 scroll-mt-[96px]">
+        <h2 className="text-[28px] leading-[1.3] font-semibold text-fg mb-6">เนื้อหาในเว็บนี้ทำยังไง</h2>
+        <div className="space-y-4 text-[17px] leading-[1.85] text-fg-2">
+          <p>
+            <strong className="text-fg">คู่มือ</strong> ร่างด้วย AI จากหน้าเว็บทางการ เอกสารของผู้ผลิต และงานวิจัย ทุกหน้ามีรายการแหล่งอ้างอิงให้กดตรวจเองได้
+            และบอกวันที่ตรวจข้อมูลล่าสุดไว้ใต้ชื่อเรื่อง
+          </p>
+          <p>
+            <strong className="text-fg">ราคา</strong> มาจากหน้าราคาของผู้ให้บริการโดยตรง ถ้าไม่มีราคาเป็นเงินบาท เราแปลงให้และเขียนกำกับว่า &ldquo;ราว&rdquo;
+          </p>
+          <p>
+            <strong className="text-fg">สิ่งที่ยังยืนยันไม่ได้</strong> เราบอกตรง ๆ ว่ายังไม่มีข้อมูล ไม่เดาแทน และไม่อ้างว่าทดสอบเองถ้าไม่ได้ทดสอบ
+          </p>
         </div>
       </section>
 
