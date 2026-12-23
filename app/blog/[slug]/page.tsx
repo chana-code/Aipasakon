@@ -3,8 +3,15 @@ import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import Link from 'next/link';
-import { loadAllPosts, loadPost } from '@/lib/content/blog';
-import { SITE, metaDescription, ogImageUrl } from '@/lib/seo/site';
+import { formatPostDate, loadAllPosts, loadPost } from '@/lib/content/blog';
+import { coverFor, postOgImage } from '@/lib/content/cover';
+import { primaryCategory, relatedPosts, topicForTag, topicHref } from '@/lib/content/topics';
+import { Crumbs } from '@/components/chrome/Crumbs';
+import { PostMeta, ShelfCard } from '@/components/news/PostCards';
+import { PostCover, PosterArt } from '@/components/news/Cover';
+import { SectionHead } from '@/components/news/SectionHead';
+import { Shelf } from '@/components/news/Shelf';
+import { SITE, metaDescription } from '@/lib/seo/site';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { articleLd, breadcrumbLd } from '@/lib/seo/jsonld';
 
@@ -26,7 +33,7 @@ export async function generateMetadata({
 
   const description = metaDescription(post.summary || post.body);
   const path = `/blog/${post.slug}`;
-  const image = ogImageUrl({ title: post.title, tag: 'บทความ', kicker: SITE.name });
+  const image = postOgImage(post);
 
   return {
     title: post.title,
@@ -56,9 +63,15 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const description = metaDescription(post.summary || post.body);
+  const all = await loadAllPosts();
+  const cover = coverFor(post);
+  const category = primaryCategory(post);
+  const highlights = all.filter(p => p.slug !== post.slug).slice(0, 4);
+  const shown = new Set(highlights.map(p => p.slug));
+  const related = relatedPosts(post, all.filter(p => !shown.has(p.slug)), 8);
 
   return (
-    <div className="bg-[#fbf9f4] min-h-screen">
+    <div>
       <JsonLd
         data={[
           articleLd({
@@ -66,43 +79,88 @@ export default async function BlogPostPage({
             description,
             path: `/blog/${post.slug}`,
             datePublished: post.date,
-            image: ogImageUrl({ title: post.title, tag: 'บทความ', kicker: SITE.name }),
+            image: postOgImage(post),
             tags: post.tags,
           }),
           breadcrumbLd([
-            { name: 'บทความ', path: '/blog' },
+            { name: 'ข่าว AI', path: '/blog' },
+            ...(category ? [{ name: category.label, path: topicHref(category) }] : []),
             { name: post.title, path: `/blog/${post.slug}` },
           ]),
         ]}
       />
-      <article className="mx-auto max-w-[720px] px-6 pt-8 pb-24">
-        <nav className="flex gap-2 text-sm text-[#00143C]/60 mb-8">
-          <Link href="/blog" className="hover:text-[#14B5AB] transition-colors">บทความ</Link>
-          <span>/</span>
-          <span className="text-[#00143C]">{post.title}</span>
-        </nav>
+      <article>
+        <div className="shell py-4 md:py-5">
+          <Crumbs items={[{ label: 'ข่าว AI', href: '/blog' }, ...(category ? [{ label: category.label, href: topicHref(category) }] : [])]} />
+        </div>
 
-        <div className="text-[13px] text-[#6c7a78] mb-3 tabular-nums">{post.date}</div>
-        <h1 className="text-[32px] md:text-[40px] leading-[1.2] font-bold text-[#00143C] mb-3">
-          {post.title}
-        </h1>
-        {post.tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 mb-10">
-            {post.tags.map(t => (
-              <span key={t} className="text-[13px] px-3 py-0.5 rounded-full bg-[#14B5AB1a] text-[#0f8a82]">
-                #{t}
-              </span>
-            ))}
+        {post.cover ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={post.cover} alt="" className="max-h-[560px] w-full object-cover" />
+        ) : (
+          <div style={{ background: `var(--poster-${cover.color})` }}>
+            <div className="mx-auto max-w-[900px]"><PosterArt cover={cover} /></div>
           </div>
         )}
 
-        <div
-          className="prose-chapter font-['IBM_Plex_Sans_Thai_Looped',sans-serif] text-[#00143C]"
-          style={{ fontSize: 16.5, lineHeight: 1.85 }}
-        >
-          <MDXRemote source={post.body} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+        <div className="shell pt-8 md:pt-10">
+          <h1 className="max-w-[1000px] text-[26px] leading-[1.45] font-bold text-fg md:text-[38px] md:leading-[1.38]">{post.title}</h1>
+          <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-fg-3">
+            <Link href="/about" className="font-semibold text-accent no-underline underline-offset-4 hover:underline">{SITE.author}</Link>
+            <time dateTime={post.date} className="tabular-nums">{formatPostDate(post.date)}</time>
+            <span>อ่าน {post.readMinutes} นาที</span>
+          </p>
+
+          <div className="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-14">
+            <div className="min-w-0">
+              <div className="prose-chapter max-w-[740px] text-[17px] leading-[1.85] text-fg-2">
+                <MDXRemote source={post.body} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+              </div>
+              {post.tags.length > 0 && (
+                <ul aria-label="แท็ก" className="mt-10 flex max-w-[740px] flex-wrap gap-2 border-t border-line pt-6">
+                  {post.tags.map(t => {
+                    const topic = topicForTag(t);
+                    const chip = 'inline-block rounded-full bg-card px-3.5 py-1.5 text-[14px] leading-[1.5]';
+                    return (
+                      <li key={t}>
+                        {topic ? (
+                          <Link href={topicHref(topic)} className={`${chip} text-fg-2 no-underline transition-colors hover:bg-sunk hover:text-fg`}>{t}</Link>
+                        ) : (
+                          <span className={`${chip} text-fg-3`}>{t}</span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+            </div>
+
+            <aside data-pagefind-ignore className="h-fit rounded-[20px] border border-accent p-4 lg:sticky lg:top-[92px]">
+              <h2 className="px-1 text-[20px] font-bold text-accent">ข่าวเด่น</h2>
+              <ul className="mt-3 space-y-3">
+                {highlights.map(p => (
+                  <li key={p.slug}>
+                    <Link href={`/blog/${p.slug}`} className="grid grid-cols-[116px_1fr] items-start gap-3 rounded-[14px] bg-card p-2 no-underline transition-colors hover:bg-sunk">
+                      <PostCover post={p} className="rounded-[8px]" />
+                      <div className="min-w-0">
+                        <p className="line-clamp-3 text-[14px] leading-[1.5] font-semibold text-fg">{p.title}</p>
+                        <PostMeta post={p} className="mt-0.5 text-[12px]" />
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          </div>
         </div>
       </article>
+
+      <section data-pagefind-ignore className="shell mt-16 md:mt-20">
+        <SectionHead title="เรื่องที่เกี่ยวข้อง" href={category ? topicHref(category) : '/blog'} />
+        <Shelf label="ข่าวที่เกี่ยวข้อง">
+          {related.map(p => <ShelfCard key={p.slug} post={p} />)}
+        </Shelf>
+      </section>
     </div>
   );
 }

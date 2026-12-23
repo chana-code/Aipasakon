@@ -1,8 +1,8 @@
 const STATUS_COLOR: Record<string, string> = {
-  stub:     '#94896E',
-  drafting: '#C18A2E',
-  reviewed: '#14B5AB',
-  stable:   '#2A7A3F',
+  stub:     '#A79C80',
+  drafting: 'var(--poster-sun)',
+  reviewed: 'var(--accent)',
+  stable:   'var(--ok)',
 };
 
 export function StatusBadge({ status }: { status: 'stub' | 'drafting' | 'reviewed' | 'stable' }) {
@@ -13,7 +13,7 @@ export function StatusBadge({ status }: { status: 'stub' | 'drafting' | 'reviewe
       gap: 6,
       padding: "3px 10px 3px 8px",
       borderRadius: 999,
-      background: "#fff",
+      background: "var(--bg-card)",
       border: "1px solid var(--line-2)",
       fontFamily: "var(--font-latin)",
       fontSize: 11.5,

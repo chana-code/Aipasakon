@@ -3,9 +3,9 @@ import { test, expect } from '@playwright/test';
 /**
  * The design system bundles ONLY Prompt + JetBrains Mono (styles/colors_and_type.css).
  * No rendered text element may resolve to any other family. Guards against the
- * font-['Noto_Serif_Thai',serif] / font-['DM_Sans',sans-serif] drift ever returning.
+ * font-['Noto_Serif_Thai',serif] / font-['DM_Sans',sans-serif] drift (or a font that is named but never loaded) ever returning.
  */
-const PAGES = ['/', '/curriculum', '/about', '/foundations/what-is-ai'];
+const PAGES = ['/', '/curriculum', '/about', '/blog', '/what-is-ai/history'];
 
 for (const path of PAGES) {
   test(`no off-system fonts render on ${path}`, async ({ page }) => {
@@ -14,7 +14,7 @@ for (const path of PAGES) {
 
     const offenders = await page.evaluate(() => {
       // Bundled families are Prompt + JetBrains Mono; anything matching these is drift.
-      const forbidden = /Noto Serif|DM Sans/i;
+      const forbidden = /Noto Serif|DM Sans|IBM Plex/i;
       const bad: { tag: string; cls: string; text: string; font: string }[] = [];
       document.querySelectorAll('body *').forEach((el) => {
         const text = (el.textContent || '').trim();

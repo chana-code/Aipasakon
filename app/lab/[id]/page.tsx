@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { Crumbs } from '@/components/chrome/Crumbs';
 import Lab from '@/components/lab/Lab';
 import { LABS, getLab } from '@/lib/lab/registry';
 import { loadAllChapters } from '@/lib/content/chapters';
@@ -42,26 +43,16 @@ export default async function LabDetailPage({
     .map(c => ({ slug: c!.slug, title: c!.title, level: c!.level }));
 
   return (
-    <div className="bg-[#fbf9f4] min-h-screen">
-      <div className="mx-auto max-w-[920px] px-4 md:px-8 py-10 md:py-14">
-        <nav aria-label="breadcrumb" className="flex flex-wrap gap-2 text-sm text-[#00143C]/60 mb-6">
-          <Link href="/lab" className="hover:text-[#14B5AB] transition-colors">AI Lab</Link>
-          <span>/</span>
-          <span className="text-[#00143C]">{lab.title_th}</span>
-        </nav>
+    <div className="shell pt-5 md:pt-6">
+        <Crumbs items={[{ label: 'AI Lab', href: '/lab' }, { label: lab.title_th, href: `/lab/${lab.id}` }]} />
+        <h1 className="mt-5 text-[28px] leading-[1.35] font-bold text-fg md:text-[38px]">{lab.title_th}</h1>
+        <p className="mt-2 max-w-[680px] text-[16px] leading-[1.8] text-fg-2 md:text-[17px]">{lab.blurb}</p>
 
-        <h1 className="text-[32px] md:text-[40px] leading-[1.2] font-bold text-[#00143C] mb-3">
-          {lab.title_th}
-        </h1>
-        <p className="text-[17px] leading-[1.8] text-[#00143C]/70 max-w-[640px] mb-8">{lab.blurb}</p>
-
-        <div className="rounded-lg overflow-hidden">
-          <Lab id={lab.id} />
-        </div>
+        <Lab id={lab.id} />
 
         {related.length > 0 && (
           <section className="mt-12">
-            <h2 className="font-bold text-sm text-[#00143C]/60 uppercase mb-4 tracking-widest">
+            <h2 className="mb-4 text-[20px] font-bold text-accent">
               บทเรียนที่เกี่ยวข้อง
             </h2>
             <div className="flex flex-wrap gap-2">
@@ -69,7 +60,7 @@ export default async function LabDetailPage({
                 <Link
                   key={c.slug}
                   href={`/${c.level}/${c.slug}`}
-                  className="px-4 py-2 bg-[#eae8e3] rounded-full text-sm text-[#00143C] hover:bg-[#14B5AB] hover:text-white transition-all no-underline"
+                  className="rounded-full bg-card px-4 py-2 text-[15px] text-fg hover:bg-accent hover:text-on-accent transition-all no-underline"
                 >
                   {c.title}
                 </Link>
@@ -77,7 +68,6 @@ export default async function LabDetailPage({
             </div>
           </section>
         )}
-      </div>
     </div>
   );
 }

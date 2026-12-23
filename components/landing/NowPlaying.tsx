@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReduced } from './useReduced';
 import { useEffect, useRef, useState } from 'react';
 
 const VOLUME = 0.25;
@@ -13,7 +14,7 @@ const VOLUME = 0.25;
  * Needs an audio file at /landing/audio/lofi.mp3.
  */
 export function NowPlaying() {
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   const wrapRef = useRef<HTMLDivElement>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -65,7 +66,7 @@ export function NowPlaying() {
   };
 
   return (
-    <div ref={wrapRef} className="fixed bottom-4 right-4 z-50 w-[88px] md:w-[104px]">
+    <div ref={wrapRef} className="fixed right-4 bottom-[76px] lg:bottom-4 z-50 w-[88px] md:w-[104px]">
       <audio ref={audioRef} src="/landing/audio/lofi.mp3" loop preload="auto" />
       <motion.button
         type="button"

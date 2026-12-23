@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('rotating band exposes a pause state and pauses on hover', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/about');
   const band = page.locator('[data-rotating-band]');
   await expect(band).toHaveAttribute('data-paused', 'false');
   await band.hover();
@@ -10,7 +10,7 @@ test('rotating band exposes a pause state and pauses on hover', async ({ page })
 
 test('rotating band is static under reduced motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/about');
   const phrase = page.locator('[data-rotating-band] [data-phrase]');
   const first = await phrase.textContent();
   // Wait past one full 2600ms rotation cycle (+600ms buffer). Under reduced motion

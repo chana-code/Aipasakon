@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 const RULES = [
   {
     id: 'off-system-font',
-    re: /font-\['Noto_Serif_Thai'|font-\['DM_Sans'/,
+    re: /font-\['(Noto_Serif_Thai|DM_Sans|IBM_Plex)/,
     msg: "off-system font class — use Prompt (inherited); see DESIGN.md",
   },
   {

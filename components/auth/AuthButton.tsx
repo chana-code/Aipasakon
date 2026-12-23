@@ -38,40 +38,22 @@ export function AuthButton() {
     router.refresh();
   }
 
+  const pill =
+    'inline-flex h-9 items-center rounded-full px-4 text-[14px] font-semibold whitespace-nowrap no-underline transition-colors';
+
   if (loading) {
-    return <span style={{ width: 80, height: 32, display: 'inline-block' }} />;
+    return <span className="inline-block h-9 w-[104px]" />;
   }
 
   if (user) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <Link
-          href="/learn"
-          style={{
-            padding: '6px 14px',
-            background: 'var(--teal-600)',
-            color: '#fff',
-            borderRadius: 6,
-            textDecoration: 'none',
-            fontFamily: 'var(--font-thai)',
-            fontSize: 13.5,
-            fontWeight: 500,
-          }}
-        >
+      <div className="flex items-center gap-2">
+        <Link href="/learn" className={`${pill} bg-accent text-on-accent hover:bg-accent-hover`}>
           แดชบอร์ด
         </Link>
         <button
           onClick={handleLogout}
-          style={{
-            padding: '6px 12px',
-            background: 'transparent',
-            color: 'var(--fg-3)',
-            border: '1px solid var(--line)',
-            borderRadius: 6,
-            fontFamily: 'var(--font-thai)',
-            fontSize: 13,
-            cursor: 'pointer',
-          }}
+          className={`${pill} cursor-pointer border border-line-strong text-fg-2 hover:border-fg-3 hover:text-fg`}
         >
           ออกจากระบบ
         </button>
@@ -80,10 +62,7 @@ export function AuthButton() {
   }
 
   return (
-    <Link
-      href="/login"
-      className="px-5 py-2 bg-[#14B5AB] text-white rounded-lg font-semibold hover:bg-[#12a39a] transition-all no-underline active:scale-95"
-    >
+    <Link href="/login" className={`${pill} bg-fg text-ink hover:bg-accent`}>
       เข้าสู่ระบบ
     </Link>
   );

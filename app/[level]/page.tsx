@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { loadAllChapters } from '@/lib/content/chapters';
 import { isCoreLevel, LEVEL_META, CORE_LEVELS, levelsInGroup } from '@/lib/content/levels';
 import { listGatedArticles } from '@/lib/content/gated-articles';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { Crumbs } from '@/components/chrome/Crumbs';
+import { ChapterRows } from '@/components/portal/ChapterRows';
+import { LEVEL_ART } from '@/components/portal/LevelPosters';
 import { GatedArticleCard } from '@/components/articles/GatedArticleCard';
 import { SITE, ogImageUrl } from '@/lib/seo/site';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -48,7 +52,6 @@ export default async function LevelIndex({ params }: { params: Promise<{ level: 
   if (!isCoreLevel(level)) notFound();
 
   const meta    = LEVEL_META[level];
-  const hex     = meta.color;
   const chapters = (await loadAllChapters()).filter(c => c.level === level);
   const gated = listGatedArticles(level);
 
@@ -58,10 +61,8 @@ export default async function LevelIndex({ params }: { params: Promise<{ level: 
   const prev = idx > 0 ? siblings[idx - 1] : null;
   const next = idx < siblings.length - 1 ? siblings[idx + 1] : null;
 
-  const isReady = (status: string) => status === 'reviewed' || status === 'stable';
-
   return (
-    <div className="max-w-[720px] mx-auto px-6 py-12 min-h-screen">
+    <div>
       <JsonLd
         data={[
           courseLd({
@@ -77,176 +78,62 @@ export default async function LevelIndex({ params }: { params: Promise<{ level: 
         ]}
       />
 
-      {/* 1. Breadcrumb */}
-      <nav className="mb-8">
-        <ol className={`flex items-center gap-2 text-xs text-[#6c7a78] uppercase tracking-widest`}>
-          <li>
-            <Link href="/curriculum" className="hover:text-[#14B5AB] transition-colors">
-              หลักสูตร
-            </Link>
-          </li>
-          <li className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-[12px]">chevron_right</span>
-            <span className="font-bold" style={{ color: hex }}>{meta.label_th}</span>
-          </li>
-        </ol>
-      </nav>
+      <div className="shell py-4 md:py-5">
+        <Crumbs items={[{ label: 'บทเรียน', href: '/curriculum' }, { label: meta.label_th, href: `/${level}` }]} />
+      </div>
 
-      {/* 2. Level Hero */}
-      <section className="mb-12">
-        {/* Tinted chip */}
-        <div
-          className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold mb-6`}
-          style={{ background: `${hex}1a`, color: hex }}
-        >
-          Level {meta.order} · {meta.label_th}
+      <header className="text-ink" style={{ background: meta.color }}>
+        <div className="shell grid items-end gap-4 md:grid-cols-[1.3fr_1fr]">
+          <div className="self-center pt-8 md:py-14">
+            <p className="text-[16px] font-semibold">ระดับ {meta.order} จาก {CORE_LEVELS.length}</p>
+            <h1 className="mt-1 text-[36px] leading-[1.3] font-extrabold md:text-[52px]">{meta.label_th}</h1>
+            <p className="mt-2 max-w-[520px] text-[17px] leading-[1.75]">{meta.tagline_th}</p>
+            <p className="mt-4 text-[15px] font-semibold">{chapters.length} บท</p>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/art/${LEVEL_ART[level] ?? 'sprout-book'}.webp`} alt="" className="mx-auto h-[190px] w-full object-contain object-bottom pb-5 md:h-[320px] md:pt-6" />
         </div>
+      </header>
 
-        <h1 className={`text-5xl font-bold mb-4 text-[#00143C] leading-tight`}>
-          {meta.label_th}
-        </h1>
-
-        <p className={`text-lg text-[#00143C]/80 leading-relaxed mb-6`}>
-          {meta.tagline_th}
+      <div className="mx-auto mt-10 max-w-[868px] px-4 md:mt-12 md:px-6">
+        <p className="mb-6 text-[16px] leading-[1.8] text-fg-2">
+          {prev ? (
+            <>
+              เนื้อหาต่อจากระดับก่อนหน้า แนะนำให้อ่าน{' '}
+              <Link href={`/${prev}`}>{LEVEL_META[prev].label_th}</Link> มาก่อน
+            </>
+          ) : (
+            'ไม่ต้องมีพื้นฐานมาก่อน ระดับนี้คือจุดเริ่มต้นสำหรับทุกคน'
+          )}
         </p>
 
-        <div className={`flex items-center gap-4 text-sm text-[#6c7a78] mb-8`}>
-          <span className="flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-sm" style={{ color: hex }}>menu_book</span>
-            {chapters.length} บทเรียน
-          </span>
-        </div>
+        <ChapterRows chapters={chapters} color={meta.color} />
 
-        {/* Thin level-colored rule */}
-        <hr className="border-0 h-px w-full" style={{ background: hex, opacity: 0.3 }} />
-      </section>
+        {gated.length > 0 && (
+          <div className="mt-2.5 space-y-2.5">
+            {gated.map(a => <GatedArticleCard key={a.slug} article={a} />)}
+          </div>
+        )}
 
-      {/* 3. Prerequisite note */}
-      <div className="bg-white border border-[#E8E2D4] p-6 rounded-lg mb-12 flex gap-4 items-start">
-        <span
-          className="material-symbols-outlined mt-0.5"
-          style={{ color: '#14B5AB', fontVariationSettings: "'FILL' 1" }}
-        >
-          info
-        </span>
-        <div>
-          <h4 className={`font-bold text-sm text-[#00143C] mb-1`}>ก่อนเริ่มระดับนี้ ควรรู้</h4>
+        <nav aria-label="ระดับอื่น" className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
           {prev ? (
-            <p className={`text-sm text-[#6c7a78]`}>
-              เนื้อหาในส่วนนี้ต่อเนื่องจากระดับก่อนหน้า แนะนำให้ผ่านเนื้อหา{' '}
-              <Link href={`/${prev}`} className="text-[#14B5AB] hover:underline underline-offset-4">
-                {LEVEL_META[prev].label_th}
-              </Link>{' '}
-              มาก่อน
-            </p>
-          ) : (
-            <p className={`text-sm text-[#6c7a78]`}>
-              ไม่ต้องมีพื้นฐานมาก่อน — ระดับนี้คือจุดเริ่มต้นสำหรับทุกคนที่สนใจ
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* 4. Chapter list */}
-      <div className="space-y-4 mb-20">
-        {chapters.length === 0 && (
-          <p className={`text-sm text-[#6c7a78] italic py-4`}>เร็วๆ นี้</p>
-        )}
-        {chapters.map((c, i) => {
-          const ready = isReady(c.status);
-          return ready ? (
-            <Link
-              key={c.slug}
-              href={`/${c.level}/${c.slug}`}
-              className={`chapter-row group no-underline bg-white border border-[#E8E2D4] border-l-[3px] p-6 flex justify-between items-center transition-all hover:shadow-[0_4px_20px_rgba(0,20,60,0.03)] block`}
-              style={{ borderLeftColor: hex, textDecoration: 'none' }}
-            >
-              <div className="flex items-center gap-6">
-                <div
-                  className={`chapter-number w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg transition-transform duration-300 text-white flex-shrink-0`}
-                  style={{ background: hex }}
-                >
-                  {i + 1}
-                </div>
-                <div>
-                  <h3
-                    className={`font-semibold text-lg text-[#00143C] transition-colors`}
-                    style={{ ['--hover-color' as string]: hex }}
-                  >
-                    <span className="group-hover:opacity-80 transition-opacity">{c.title}</span>
-                  </h3>
-                </div>
-              </div>
-              <span className="material-symbols-outlined text-[#6c7a78] group-hover:translate-x-1 transition-transform flex-shrink-0">
-                arrow_forward
-              </span>
+            <Link href={`/${prev}`} className="inline-flex items-center gap-2.5 text-[16px] font-semibold text-fg-2 no-underline transition-colors hover:text-fg">
+              <ArrowLeft size={19} aria-hidden />
+              {LEVEL_META[prev].label_th}
             </Link>
-          ) : (
-            <div
-              key={c.slug}
-              className={`chapter-row bg-[#F5F3EE]/50 border border-[#E8E2D4] border-l-[3px] p-6 flex justify-between items-center opacity-80`}
-              style={{ borderLeftColor: hex }}
+          ) : <span />}
+          {next && (
+            <Link
+              href={`/${next}`}
+              className="inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-[16px] font-semibold text-ink no-underline transition-opacity hover:opacity-85"
+              style={{ background: LEVEL_META[next].color }}
             >
-              <div className="flex items-center gap-6">
-                <div
-                  className={`w-10 h-10 rounded-full border-2 flex items-center justify-center font-bold text-lg flex-shrink-0`}
-                  style={{ borderColor: hex, color: hex }}
-                >
-                  {i + 1}
-                </div>
-                <div>
-                  <h3 className={`font-semibold text-lg text-[#00143C]`}>{c.title}</h3>
-                  <div className="flex items-center gap-3 mt-1">
-                    <span className={`text-xs text-[#6c7a78] italic flex items-center gap-1`}>
-                      <span className="material-symbols-outlined text-[14px]">lock</span>
-                      เร็วๆ นี้
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          );
-        })}
+              ระดับ {LEVEL_META[next].order}: {LEVEL_META[next].label_th}
+              <ArrowRight size={19} aria-hidden />
+            </Link>
+          )}
+        </nav>
       </div>
-
-      {gated.length > 0 && (
-        <div className="mt-8 space-y-3">
-          {gated.map(a => (
-            <GatedArticleCard key={a.slug} article={a} />
-          ))}
-        </div>
-      )}
-
-      {/* 5. Prev / next level navigation */}
-      <div
-        className={`flex ${prev && next ? 'justify-between' : prev ? 'justify-start' : 'justify-end'} pt-12 border-t border-[#E8E2D4] gap-4`}
-      >
-        {prev && (
-          <Link href={`/${prev}`} className={`group flex items-center gap-3 text-[#00143C] hover:text-[#14B5AB] transition-colors`}>
-            <span className="material-symbols-outlined text-lg group-hover:-translate-x-1 transition-transform">
-              arrow_back
-            </span>
-            <div>
-              <span className={`block text-[10px] uppercase tracking-widest font-bold text-[#6c7a78]`}>
-                ระดับก่อนหน้า
-              </span>
-              <span className={`font-semibold text-lg`}>{LEVEL_META[prev].label_th}</span>
-            </div>
-          </Link>
-        )}
-        {next && (
-          <Link href={`/${next}`} className={`group flex items-center gap-3 text-white px-8 py-4 rounded-lg shadow-sm transition-all hover:-translate-y-0.5`} style={{ background: hex }}>
-            <div className="text-right">
-              <p className={`text-[12px] opacity-80 uppercase tracking-widest font-bold`}>ระดับถัดไป</p>
-              <h4 className={`text-[20px]`}>Level {LEVEL_META[next].order} · {LEVEL_META[next].label_th}</h4>
-            </div>
-            <span className="material-symbols-outlined text-[32px] group-hover:translate-x-1 transition-transform">
-              arrow_forward
-            </span>
-          </Link>
-        )}
-      </div>
-
     </div>
   );
 }

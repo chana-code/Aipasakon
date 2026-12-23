@@ -56,12 +56,12 @@ export function CompleteButton({ chapterSlug }: CompleteButtonProps) {
         alignItems: 'center',
         gap: 6,
         padding: '5px 14px',
-        background: '#F0FDF4',
-        border: '1px solid #86EFAC',
+        background: 'var(--ok-bg)',
+        border: '1px solid var(--ok)',
         borderRadius: 6,
         fontFamily: 'var(--font-thai)',
         fontSize: 13.5,
-        color: '#16A34A',
+        color: 'var(--ok)',
         fontWeight: 500,
       }}>
         ✓ อ่านจบแล้ว
@@ -75,7 +75,7 @@ export function CompleteButton({ chapterSlug }: CompleteButtonProps) {
       disabled={loading}
       style={{
         padding: '5px 14px',
-        background: '#fff',
+        background: 'var(--bg-card)',
         border: '1px solid var(--line)',
         borderRadius: 6,
         fontFamily: 'var(--font-thai)',

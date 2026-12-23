@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReduced } from './useReduced';
 
 /**
  * Paper plane that slowly orbits the avatar. Place INSIDE the avatar's relative container so the
@@ -20,7 +21,7 @@ for (let i = 0; i <= STEPS; i++) {
 }
 
 export function PlaneFlyby() {
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   if (reduce) return null;
 
   return (

@@ -3,12 +3,15 @@ import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import Link from 'next/link';
+import { ArrowLeft, ArrowRight, ChevronDown, Clock, FlaskConical, Star } from 'lucide-react';
 import { loadAllChapters, loadChapter } from '@/lib/content/chapters';
+import { formatPostDate } from '@/lib/content/blog';
 import { isCoreLevel, LEVEL_META } from '@/lib/content/levels';
 import { labsForChapter } from '@/lib/lab/registry';
 import { SITE, metaDescription, ogImageUrl } from '@/lib/seo/site';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { chapterLd, breadcrumbLd, faqLd } from '@/lib/seo/jsonld';
+import { Crumbs } from '@/components/chrome/Crumbs';
 import { CurriculumSpine } from '@/components/reader/CurriculumSpine';
 import { MobileCurriculumDrawer } from '@/components/reader/MobileCurriculumDrawer';
 import { TableOfContents } from '@/components/reader/TableOfContents';
@@ -94,8 +97,11 @@ export default async function ChapterPage({
   const path = `/${chapter.level}/${chapter.slug}`;
   const description = metaDescription(chapter.description ?? chapter.tldr);
 
+  // Some chapters open with their own "# title"; the page header already shows it.
+  const body = chapter.body.replace(/^\s*#\s+[^\n]*\n/, '');
+
   return (
-    <div className="max-w-[1440px] mx-auto flex gap-8 px-6 pt-8">
+    <div className="mx-auto flex max-w-[1440px] gap-8 px-4 pt-6 md:px-6 md:pt-8">
       <JsonLd
         data={[
           chapterLd({
@@ -125,14 +131,9 @@ export default async function ChapterPage({
 
       {/* CENTER: Article column (max 720px) */}
       <article id={ARTICLE_ID} className="flex-1 max-w-[720px] mx-auto min-w-0 pb-24">
-        {/* Breadcrumb */}
-        <nav className="flex flex-wrap gap-2 text-sm text-[#00143C]/60 mb-8">
-          <Link href="/curriculum" className="hover:text-[#14B5AB] transition-colors">หลักสูตร</Link>
-          <span>/</span>
-          <Link href={`/${chapter.level}`} className="hover:text-[#14B5AB] transition-colors">{m.label_th}</Link>
-          <span>/</span>
-          <span className="text-[#00143C]">{chapter.title}</span>
-        </nav>
+        <div className="mb-6 md:mb-8">
+          <Crumbs items={[{ label: 'บทเรียน', href: '/curriculum' }, { label: m.label_th, href: `/${chapter.level}` }]} />
+        </div>
 
         {/* Mobile curriculum drawer */}
         <MobileCurriculumDrawer>
@@ -143,18 +144,18 @@ export default async function ChapterPage({
         <div className="mb-10">
           <div className="flex items-center gap-4 mb-4 flex-wrap">
             <span
-              className="px-3 py-1 rounded text-xs font-bold"
-              style={{ background: 'rgba(20,181,171,0.10)', color: 'var(--teal-600)' }}
+              className="rounded-full px-3 py-1 text-[13px] font-semibold text-ink"
+              style={{ background: m.color }}
             >
-              Level {m.order} · {m.label_th}
+              ระดับ {m.order} · บทที่ {idx + 1}
             </span>
-            <span className="text-[#00143C]/60 text-xs flex items-center gap-1">
-              <span className="material-symbols-outlined text-base">schedule</span>
+            <span className="text-fg-3 text-xs flex items-center gap-1">
+              <Clock size={14} aria-hidden />
               อ่าน {readMin} นาที
             </span>
             {chapter.last_reviewed && (
-              <span className="text-[#00143C]/50 text-xs hidden sm:inline">
-                ทบทวนล่าสุด {chapter.last_reviewed}
+              <span className="text-fg-3 text-xs hidden sm:inline">
+                ทบทวนล่าสุด {formatPostDate(chapter.last_reviewed)}
               </span>
             )}
             {/* Bookmark + Complete actions (auth-gated; render only when signed in) */}
@@ -163,7 +164,7 @@ export default async function ChapterPage({
               <CompleteButton chapterSlug={chapter.slug} />
             </span>
           </div>
-          <h1 className={`text-[32px] md:text-[40px] leading-[1.2] font-bold mb-3 text-[#00143C]`}>
+          <h1 className={`text-[32px] md:text-[40px] leading-[1.35] font-bold mb-3 text-fg`}>
             {chapter.title}
           </h1>
         </div>
@@ -182,11 +183,11 @@ export default async function ChapterPage({
               className="flex items-center gap-2 mb-3 font-bold uppercase tracking-wider text-sm"
               style={{ color: 'var(--mark)' }}
             >
-              <span className="material-symbols-outlined">stars</span>
+              <Star size={17} fill="currentColor" aria-hidden />
               <span>TL;DR</span>
             </div>
             <div
-              className="font-['IBM_Plex_Sans_Thai_Looped',sans-serif] text-[#00143C]"
+              className="text-fg"
               style={{ fontSize: 16.5, lineHeight: 1.8 }}
             >
               <MDXRemote source={chapter.tldr} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
@@ -196,17 +197,17 @@ export default async function ChapterPage({
 
         {/* Article body (MDX) */}
         <div
-          className="prose-chapter font-['IBM_Plex_Sans_Thai_Looped',sans-serif] text-[#00143C]"
-          style={{ fontSize: 16.5, lineHeight: 1.85 }}
+          className="prose-chapter text-fg-2"
+          style={{ fontSize: 17, lineHeight: 1.85 }}
         >
-          <MDXRemote source={chapter.body} components={{ DissectionLab, Embed, Lab }} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+          <MDXRemote source={body} components={{ DissectionLab, Embed, Lab }} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </div>
 
         {/* AI Lab cross-link — shown only for chapters that have a related lab */}
         {relatedLabs.length > 0 && (
-          <section className="mt-12 p-6 rounded-r-lg" style={{ background: 'rgba(20,181,171,0.06)', borderLeft: '3px solid #14B5AB' }}>
-            <div className="flex items-center gap-2 mb-3 font-bold text-sm uppercase tracking-wider" style={{ color: '#0f8a82' }}>
-              <span className="material-symbols-outlined">science</span>
+          <section className="mt-12 p-6 rounded-r-lg" style={{ background: 'var(--accent-wash)', borderLeft: '3px solid var(--accent)' }}>
+            <div className="flex items-center gap-2 mb-3 font-bold text-sm uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+              <FlaskConical size={18} aria-hidden />
               <span>ลองเล่นใน AI Lab</span>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -214,10 +215,10 @@ export default async function ChapterPage({
                 <Link
                   key={lab.id}
                   href={`/lab/${lab.id}`}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-[#E8E2D4] rounded-full text-sm font-semibold text-[#14B5AB] hover:bg-[#14B5AB] hover:text-white transition-all no-underline"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-card border border-line rounded-full text-sm font-semibold text-accent hover:bg-accent hover:text-on-accent transition-all no-underline"
                 >
                   {lab.title_th}
-                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                  <ArrowRight size={16} aria-hidden />
                 </Link>
               ))}
             </div>
@@ -226,22 +227,20 @@ export default async function ChapterPage({
 
         {/* FAQ — visible Q&A, also emitted as FAQPage structured data above */}
         {chapter.faq && chapter.faq.length > 0 && (
-          <section className="mt-16 pt-10 border-t border-[#E8E2D4]">
-            <h2 className="text-2xl font-bold text-[#00143C] mb-6">คำถามที่พบบ่อย</h2>
+          <section className="mt-16 pt-10 border-t border-line">
+            <h2 className="text-2xl font-bold text-fg mb-6">คำถามที่พบบ่อย</h2>
             <div className="flex flex-col gap-3">
               {chapter.faq.map((f, i) => (
                 <details
                   key={i}
-                  className="group bg-white border border-[#E8E2D4] rounded-lg px-5 py-4 [&_summary]:cursor-pointer"
+                  className="group bg-card border border-line rounded-lg px-5 py-4 [&_summary]:cursor-pointer"
                 >
-                  <summary className="flex items-center justify-between gap-4 font-semibold text-[#00143C] list-none">
+                  <summary className="flex items-center justify-between gap-4 font-semibold text-fg list-none">
                     <span>{f.q}</span>
-                    <span className="material-symbols-outlined text-[#14B5AB] transition-transform group-open:rotate-180 shrink-0">
-                      expand_more
-                    </span>
+                    <ChevronDown size={20} aria-hidden className="shrink-0 text-accent transition-transform group-open:rotate-180" />
                   </summary>
                   <p
-                    className="mt-3 text-[#00143C]/80 font-['IBM_Plex_Sans_Thai_Looped',sans-serif]"
+                    className="mt-3 text-fg-2"
                     style={{ fontSize: 16, lineHeight: 1.8 }}
                   >
                     {f.a}
@@ -255,7 +254,7 @@ export default async function ChapterPage({
         {/* Related links (from prerequisites) */}
         {prereqItems.length > 0 && (
           <section className="mt-12">
-            <h4 className="font-bold text-sm text-[#00143C]/60 uppercase mb-4 tracking-widest">
+            <h4 className="font-bold text-sm text-fg-3 uppercase mb-4 tracking-widest">
               ลิงก์ที่เกี่ยวข้อง
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -263,7 +262,7 @@ export default async function ChapterPage({
                 <Link
                   key={p.slug}
                   href={`/${p.level}/${p.slug}`}
-                  className="px-4 py-2 bg-[#eae8e3] rounded-full text-sm text-[#00143C] hover:bg-[#14B5AB] hover:text-white transition-all"
+                  className="px-4 py-2 bg-sunk rounded-full text-sm text-fg hover:bg-accent hover:text-on-accent transition-all"
                 >
                   {p.title}
                 </Link>
@@ -274,13 +273,13 @@ export default async function ChapterPage({
 
         {/* Prev / next navigation */}
         {(prev || next) && (
-          <nav className="flex justify-between items-center mt-16 pt-8 border-t border-[#E8E2D4] gap-4">
+          <nav className="flex justify-between items-center mt-16 pt-8 border-t border-line gap-4">
             {prev ? (
               <Link
                 href={`/${prev.level}/${prev.slug}`}
-                className="flex items-center gap-2 text-[#00143C]/70 hover:text-[#14B5AB] transition-colors group min-w-0"
+                className="flex items-center gap-2 text-fg-2 hover:text-accent transition-colors group min-w-0"
               >
-                <span className="material-symbols-outlined group-hover:-translate-x-1 transition-transform shrink-0">arrow_back</span>
+                <ArrowLeft size={20} aria-hidden className="shrink-0" />
                 <span className="min-w-0">
                   <span className="block text-xs uppercase opacity-60">ก่อนหน้า</span>
                   <span className="block font-bold truncate">{prev.title}</span>
@@ -290,13 +289,13 @@ export default async function ChapterPage({
             {next ? (
               <Link
                 href={`/${next.level}/${next.slug}`}
-                className="flex items-center gap-2 text-right text-[#00143C]/70 hover:text-[#14B5AB] transition-colors group min-w-0"
+                className="flex items-center gap-2 text-right text-fg-2 hover:text-accent transition-colors group min-w-0"
               >
                 <span className="min-w-0">
                   <span className="block text-xs uppercase opacity-60">ถัดไป</span>
                   <span className="block font-bold truncate">{next.title}</span>
                 </span>
-                <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform shrink-0">arrow_forward</span>
+                <ArrowRight size={20} aria-hidden className="shrink-0" />
               </Link>
             ) : <span />}
           </nav>
@@ -304,8 +303,8 @@ export default async function ChapterPage({
       </article>
 
       {/* RIGHT: Table of contents (xl only) */}
-      <aside className="sticky top-[5rem] w-[220px] h-fit hidden xl:block shrink-0">
-        <h4 className="font-bold text-xs text-[#00143C]/60 uppercase mb-4 tracking-widest border-b border-[#E8E2D4] pb-2">
+      <aside className="sticky top-[96px] w-[220px] h-fit hidden xl:block shrink-0">
+        <h4 className="font-bold text-xs text-fg-3 uppercase mb-4 tracking-widest border-b border-line pb-2">
           สารบัญ
         </h4>
         <TableOfContents articleId={ARTICLE_ID} />

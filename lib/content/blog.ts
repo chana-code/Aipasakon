@@ -8,19 +8,29 @@ export const BlogFrontmatter = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   summary: z.string().default(''),
   tags: z.array(z.string()).default([]),
+  /** A real photo or image for the cover. When absent, the cover is drawn from `cover_text`. */
   cover: z.string().optional(),
+  /** Short poster headline, lines separated by "|". Example: "แชตกับ AI|กลายเป็นโฆษณา" */
+  cover_text: z.string().optional(),
 });
-export type BlogPost = z.infer<typeof BlogFrontmatter> & { slug: string; body: string };
+export type BlogPost = z.infer<typeof BlogFrontmatter> & {
+  slug: string;
+  body: string;
+  /** Position counted from the oldest post (0). Adding a newer post never shifts it. */
+  seq: number;
+  readMinutes: number;
+};
 
 const ROOT = path.resolve(process.cwd(), 'content/blog');
 
-function parsePost(slug: string, raw: string): BlogPost {
+function parsePost(slug: string, raw: string): Omit<BlogPost, 'seq'> {
   const { data, content } = matter(raw);
   if (data.date instanceof Date) data.date = data.date.toISOString().slice(0, 10);
   const fm = BlogFrontmatter.parse(data);
   // Strip HTML comments MDX cannot parse (same rule as chapters).
   const body = content.replace(/<!--[\s\S]*?-->/g, '');
-  return { ...fm, slug, body };
+  // Thai has no spaces between words, so reading time is estimated from characters.
+  return { ...fm, slug, body, readMinutes: Math.max(1, Math.round(body.length / 900)) };
 }
 
 export async function loadAllPosts(): Promise<BlogPost[]> {
@@ -32,10 +42,22 @@ export async function loadAllPosts(): Promise<BlogPost[]> {
       return parsePost(slug, await readFile(path.join(ROOT, f), 'utf-8'));
     })
   );
-  return posts.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  return posts
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug < b.slug ? -1 : 1))
+    .map((p, i) => ({ ...p, seq: posts.length - 1 - i }));
 }
 
 export async function loadPost(slug: string): Promise<BlogPost> {
-  const raw = await readFile(path.join(ROOT, `${slug}.mdx`), 'utf-8');
-  return parsePost(slug, raw);
+  const post = (await loadAllPosts()).find(p => p.slug === slug);
+  if (!post) throw new Error(`No blog post "${slug}"`);
+  return post;
+}
+
+const DATE_FMT = new Intl.DateTimeFormat('th-TH-u-ca-gregory', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+});
+
+/** "2026-12-23" → "23 ธ.ค. 2026" (the articles themselves use the Western year). */
+export function formatPostDate(date: string): string {
+  return DATE_FMT.format(new Date(`${date}T00:00:00Z`));
 }

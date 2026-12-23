@@ -1,9 +1,22 @@
 import type { Metadata } from 'next';
-import { Hero } from '@/components/landing/Hero';
-import { SpecialtyBand } from '@/components/landing/SpecialtyBand';
-import { ContentCards } from '@/components/landing/ContentCards';
-import { VisualRow } from '@/components/landing/VisualRow';
-import { AboutScene } from '@/components/landing/AboutScene';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
+import { formatPostDate, loadAllPosts, type BlogPost } from '@/lib/content/blog';
+import { getTopic, postLabel, postsInTopic, topicHref } from '@/lib/content/topics';
+import { loadAllChapters } from '@/lib/content/chapters';
+import { CORE_LEVELS } from '@/lib/content/levels';
+import { loadSkills } from '@/lib/content/skills';
+import { repoPath, snapshotStars } from '@/lib/content/github-stars';
+import { LABS } from '@/lib/lab/registry';
+import { HeroCarousel } from '@/components/news/HeroCarousel';
+import { PostCover } from '@/components/news/Cover';
+import { LeadAndRows, ShelfCard, TileCard } from '@/components/news/PostCards';
+import { SectionHead } from '@/components/news/SectionHead';
+import { Shelf } from '@/components/news/Shelf';
+import { TopicStrip } from '@/components/news/TopicStrip';
+import { LevelPosters } from '@/components/portal/LevelPosters';
+import { LabPoster } from '@/components/portal/LabPosters';
+import { SkillRanking } from '@/components/portal/SkillRanking';
 import { SITE } from '@/lib/seo/site';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { courseLd, faqLd } from '@/lib/seo/jsonld';
@@ -12,7 +25,36 @@ export const metadata: Metadata = {
   alternates: { canonical: '/', languages: { 'th-TH': '/' } },
 };
 
-export default function HomePage() {
+/** Hands out posts section by section so the same story never appears twice on the page. */
+function dealer() {
+  const used = new Set<string>();
+  return (from: BlogPost[], count: number) => {
+    const picked = from.filter(p => !used.has(p.slug)).slice(0, count);
+    picked.forEach(p => used.add(p.slug));
+    return picked;
+  };
+}
+
+export default async function HomePage() {
+  const [posts, chapters, skills] = await Promise.all([loadAllPosts(), loadAllChapters(), loadSkills()]);
+
+  const agent = getTopic('agent')!;
+  const safety = getTopic('safety')!;
+  const business = getTopic('business')!;
+
+  const deal = dealer();
+  const top = deal(posts, 5);
+  const latest = deal(posts, 4);
+  const agentPosts = deal(postsInTopic(posts, agent), 4);
+  const safetyPosts = deal(postsInTopic(posts, safety), 8);
+  const businessPosts = deal(postsInTopic(posts, business), 6);
+
+  const counts = Object.fromEntries(CORE_LEVELS.map(l => [l, chapters.filter(c => c.level === l).length]));
+  const topSkills = skills
+    .map(skill => ({ skill, stars: snapshotStars(repoPath(skill.repo) ?? skill.repo) ?? 0 }))
+    .sort((a, b) => b.stars - a.stars)
+    .slice(0, 6);
+
   return (
     <>
       <JsonLd
@@ -51,11 +93,85 @@ export default function HomePage() {
           ]),
         ]}
       />
-      <Hero />
-      <SpecialtyBand />
-      <ContentCards />
-      <VisualRow />
-      <AboutScene />
+      <div className="shell pt-4 md:pt-6">
+        <h1 className="mb-4 text-[17px] leading-[1.6] font-semibold text-fg-2 md:text-[19px]">
+          ข่าวและบทเรียน AI ที่คนไม่ได้เรียนคอมก็อ่านรู้เรื่อง
+        </h1>
+        <HeroCarousel
+          slides={top.map(p => ({
+            href: `/blog/${p.slug}`,
+            title: p.title,
+            category: postLabel(p),
+            date: p.date,
+            dateLabel: formatPostDate(p.date),
+            cover: <PostCover post={p} />,
+            thumb: <PostCover post={p} />,
+          }))}
+        />
+        <div className="mt-8"><TopicStrip /></div>
+      </div>
+
+      <div className="shell mt-12 flex flex-col gap-16 md:mt-16 md:gap-20">
+        <section>
+          <SectionHead title="ข่าวล่าสุด" href="/blog" />
+          <LeadAndRows posts={latest} />
+        </section>
+
+        <section>
+          <SectionHead title="เรียน AI จากศูนย์" href="/curriculum" note="ห้าระดับ เริ่มจากไม่รู้อะไรเลย จนสร้างแอปของตัวเองได้ อ่านฟรี" />
+          <LevelPosters counts={counts} />
+        </section>
+
+        <section>
+          <SectionHead title={agent.label} href={topicHref(agent)} note={agent.blurb} />
+          <LeadAndRows posts={agentPosts} />
+        </section>
+
+        <section>
+          <SectionHead title="Skill ยอดนิยม" href="/skills" note="เครื่องมือเสริมให้ AI เก่งขึ้น เรียงตามจำนวนดาวบน GitHub" />
+          <SkillRanking skills={topSkills} />
+        </section>
+
+        <section>
+          <SectionHead title={safety.label} href={topicHref(safety)} note={safety.blurb} />
+          <Shelf label={`ข่าวหมวด${safety.label}`}>
+            {safetyPosts.map(p => <ShelfCard key={p.slug} post={p} />)}
+          </Shelf>
+        </section>
+
+        <section>
+          <SectionHead title="AI Lab" href="/lab" note="บางเรื่องอ่านแล้วงง แต่พอได้ลองกดเล่นเองก็เข้าใจ" />
+          <div className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {LABS.filter(l => l.status !== 'soon').slice(0, 4).map(l => <LabPoster key={l.id} lab={l} />)}
+          </div>
+        </section>
+
+        <section>
+          <SectionHead title={business.label} href={topicHref(business)} note={business.blurb} />
+          <div className="grid gap-4 lg:grid-cols-2 lg:gap-5">
+            {businessPosts.map(p => <TileCard key={p.slug} post={p} />)}
+          </div>
+        </section>
+
+        <section className="grid items-end overflow-hidden rounded-[24px] bg-[var(--poster-sun)] text-ink md:grid-cols-[1.1fr_1fr]">
+          <div className="self-center p-7 md:p-12">
+            <h2 className="text-[26px] leading-[1.35] font-bold md:text-[34px]">ทำไมผมถึงทำเว็บนี้</h2>
+            <p className="mt-3 max-w-[480px] text-[16px] leading-[1.8]">
+              ผมชื่ออ๋อง ทำงานสายธุรกิจมาตลอด ไม่ใช่โปรแกรมเมอร์ เลยเข้าใจดีว่าการเริ่มต้นกับ AI จากศูนย์มันงงแค่ไหน
+              เว็บนี้คือสิ่งที่ผมอยากให้มีตอนที่ผมเริ่มเรียนเอง
+            </p>
+            <Link
+              href="/about"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-[15px] font-semibold text-white no-underline transition-colors hover:bg-[#0B2A66]"
+            >
+              รู้จักอ๋อง
+              <ArrowRight size={17} aria-hidden />
+            </Link>
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/art/ong-couch.webp" alt="ภาพวาดอ๋องนั่งจิบกาแฟบนโซฟา มีโน้ตบุ๊กบนโต๊ะและสุนัขนอนข้าง ๆ" loading="lazy" className="w-full px-6 pb-6 md:px-8 md:pt-8" />
+        </section>
+      </div>
     </>
   );
 }

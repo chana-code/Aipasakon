@@ -1,10 +1,28 @@
 # AI ภาษาคน — Website
 
-Public reader for the AI ภาษาคน curriculum. Thai-first textbook, four levels.
+Thai AI news site with a free five-level course behind it. Design rules are in `DESIGN.md`.
 
 - **Stack:** Next.js 15, TypeScript, Tailwind CSS, MDX
 - **Content:** lives in `/content/` as MDX (chapters) and JSON (videos, glossary)
 - **Spec:** `../docs/superpowers/specs/2026-05-21-ai-pasa-kon-website-design.md`
+
+## Add a news post
+
+Create `content/blog/<slug>.mdx`:
+
+    ---
+    title: ชื่อข่าวเต็ม
+    date: 2026-12-23
+    summary: สรุปหนึ่งถึงสองประโยค
+    tags:            # the first tag that belongs to a topic becomes the badge
+      - ข่าว AI
+      - Google
+      - ความปลอดภัย
+    cover_text: "บรรทัดแรก|บรรทัดสอง"   # optional, short words for the cover
+    cover: /covers/photo.jpg             # optional, a real photo replaces the drawn cover
+    ---
+
+Home, topic pages, page numbers, related stories, sitemap and the share image update on the next build.
 
 ## Develop
 

@@ -6,9 +6,9 @@ const shots = [
   { url: '/signup', name: 'signup' },
   { url: '/auth/reset', name: 'reset-password' },
   { url: '/learn', name: 'learn-redirect' },
-  { url: '/foundations/what-is-ai', name: 'chapter-what-is-ai' },
-  { url: '/foundations', name: 'foundations-index' },
-  { url: '/using-ai', name: 'using-ai-index' },
+  { url: '/what-is-ai/history', name: 'chapter-history' },
+  { url: '/what-is-ai', name: 'what-is-ai-index' },
+  { url: '/blog', name: 'blog-index' },
 ];
 
 for (const s of shots) {

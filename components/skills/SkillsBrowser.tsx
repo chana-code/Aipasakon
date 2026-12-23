@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { ArrowRight, ExternalLink, Search, Star, Terminal } from 'lucide-react';
 import type { SkillType } from '@/lib/content/skills';
 
 export type SkillCard = {
@@ -30,10 +31,10 @@ function StarBadge({ stars }: { stars: number | null }) {
   if (stars == null) return null;
   return (
     <span
-      className="inline-flex items-center gap-1 rounded-full bg-[#F4F1E9] px-2.5 py-0.5 text-[13px] font-semibold text-[#00143C] tabular-nums"
+      className="inline-flex items-center gap-1 rounded-full bg-sunk px-2.5 py-0.5 text-[13px] font-semibold text-fg tabular-nums"
       title={`${stars.toLocaleString()} stars บน GitHub`}
     >
-      <span className="text-[#14B5AB] leading-none">★</span>
+      <Star size={13} fill="currentColor" className="text-mark" aria-hidden />
       {formatStars(stars)}
     </span>
   );
@@ -41,24 +42,24 @@ function StarBadge({ stars }: { stars: number | null }) {
 
 function Card({ s }: { s: SkillCard }) {
   return (
-    <div className="flex flex-col bg-white rounded-lg border border-[#E8E2D4] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <div className="flex flex-col rounded-[18px] bg-card p-5 md:p-6">
       <div className="flex items-start justify-between gap-3 mb-2">
-        <h3 className="text-[20px] leading-[1.3] font-semibold text-[#00143C]">{s.name}</h3>
+        <h3 className="text-[20px] leading-[1.3] font-semibold text-fg">{s.name}</h3>
         <StarBadge stars={s.stars} />
       </div>
-      <p className="text-[15px] leading-[1.7] text-[#00143C]/80 mb-4">{s.tagline}</p>
+      <p className="text-[15px] leading-[1.7] text-fg-2 mb-4">{s.tagline}</p>
 
       <div className="flex flex-wrap items-center gap-2 mb-5">
         {s.commandCount > 0 && (
-          <span className="inline-flex items-center gap-1 text-[12px] px-2.5 py-0.5 rounded-full bg-[#00143C]/[0.06] text-[#00143C]/70 font-medium">
-            <span className="material-symbols-outlined text-[14px]">terminal</span>
+          <span className="inline-flex items-center gap-1 text-[12px] px-2.5 py-0.5 rounded-full bg-sunk text-fg-2 font-medium">
+            <Terminal size={13} aria-hidden />
             {s.commandCount} คำสั่ง
           </span>
         )}
         {s.tags.map(t => (
           <span
             key={t}
-            className="text-[13px] px-3 py-0.5 rounded-full bg-[#14B5AB1a] text-[#0f8a82]"
+            className="text-[13px] px-3 py-0.5 rounded-full bg-accent-wash text-accent"
           >
             #{t}
           </span>
@@ -68,19 +69,19 @@ function Card({ s }: { s: SkillCard }) {
       <div className="mt-auto flex items-center gap-4">
         <Link
           href={`/skills/${s.slug}`}
-          className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#14B5AB] hover:text-[#006B7A] no-underline transition-colors"
+          className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-accent hover:text-accent-hover no-underline transition-colors"
         >
           อ่านวิธีใช้
-          <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+          <ArrowRight size={16} aria-hidden />
         </Link>
         <a
           href={s.repo}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[13px] text-[#00143C]/50 hover:text-[#00143C] no-underline transition-colors"
+          className="inline-flex items-center gap-1 text-[13px] text-fg-3 hover:text-fg no-underline transition-colors"
         >
           GitHub
-          <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+          <ExternalLink size={14} aria-hidden />
         </a>
       </div>
     </div>
@@ -122,31 +123,29 @@ export default function SkillsBrowser({
   return (
     <div>
       {/* Control bar */}
-      <div className="sticky top-[48px] z-10 -mx-4 md:-mx-8 px-4 md:px-8 py-4 bg-[#fbf9f4]/90 backdrop-blur border-b border-[#E8E2D4] mb-10">
+      <div className="z-10 mb-10 border-b border-line bg-page pb-5 md:sticky md:top-16 md:pt-4 lg:top-[72px]">
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <div className="relative flex-1 min-w-[220px]">
-              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[20px] text-[#00143C]/40">
-                search
-              </span>
+              <Search size={18} aria-hidden className="absolute top-1/2 left-4 -translate-y-1/2 text-fg-3" />
               <input
                 type="text"
                 value={query}
                 onChange={e => setQuery(e.target.value)}
                 placeholder="ค้นหาเครื่องมือ…"
                 aria-label="ค้นหาเครื่องมือ"
-                className="w-full rounded-lg border border-[#E8E2D4] bg-white pl-10 pr-3 py-2 text-[15px] text-[#00143C] placeholder:text-[#00143C]/40 outline-none focus:border-[#14B5AB] transition-colors"
+                className="w-full rounded-full border border-line-strong bg-transparent py-2.5 pr-4 pl-11 text-[15px] text-fg placeholder:text-fg-3 outline-none focus:border-accent transition-colors"
               />
             </div>
-            <div className="inline-flex rounded-lg border border-[#E8E2D4] bg-white p-0.5 text-[13px]">
+            <div className="inline-flex rounded-full bg-card p-1 text-[13px]">
               {(['stars', 'name'] as SortKey[]).map(k => (
                 <button
                   key={k}
                   onClick={() => setSort(k)}
-                  className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+                  className={`cursor-pointer rounded-full px-3.5 py-1.5 font-medium transition-colors ${
                     sort === k
-                      ? 'bg-[#14B5AB] text-white'
-                      : 'text-[#00143C]/60 hover:text-[#00143C]'
+                      ? 'bg-accent text-on-accent'
+                      : 'text-fg-3 hover:text-fg'
                   }`}
                 >
                   {k === 'stars' ? 'ยอดนิยม' : 'ตามชื่อ'}
@@ -157,7 +156,7 @@ export default function SkillsBrowser({
 
           <div className="flex flex-wrap gap-2">
             <Chip active={activeType === 'all'} onClick={() => setActiveType('all')}>
-              ทั้งหมด <span className="opacity-60">{items.length}</span>
+              ทั้งหมด <span className="opacity-85">{items.length}</span>
             </Chip>
             {types.map(t => {
               const count = items.filter(s => s.type === t.key).length;
@@ -167,7 +166,7 @@ export default function SkillsBrowser({
                   active={activeType === t.key}
                   onClick={() => setActiveType(t.key)}
                 >
-                  {t.label} <span className="opacity-60">{count}</span>
+                  {t.label} <span className="opacity-85">{count}</span>
                 </Chip>
               );
             })}
@@ -177,10 +176,10 @@ export default function SkillsBrowser({
 
       {/* Results */}
       {filtered.length === 0 ? (
-        <p className="text-[#00143C]/50 italic py-8">ไม่พบเครื่องมือที่ตรงกับการค้นหา</p>
+        <p className="text-fg-3 italic py-8">ไม่พบเครื่องมือที่ตรงกับการค้นหา</p>
       ) : flat ? (
         <>
-          <p className="text-[14px] text-[#00143C]/50 mb-5">พบ {filtered.length} เครื่องมือ</p>
+          <p className="text-[14px] text-fg-3 mb-5">พบ {filtered.length} เครื่องมือ</p>
           <div className="grid md:grid-cols-2 gap-5">
             {sortItems(filtered).map(s => (
               <Card key={s.slug} s={s} />
@@ -193,10 +192,10 @@ export default function SkillsBrowser({
           if (group.length === 0) return null;
           return (
             <section key={t.key} className="mb-14">
-              <h2 className="text-[24px] leading-[1.3] font-bold text-[#00143C] mb-1">
-                {t.label} <span className="text-[#00143C]/40 font-medium">{group.length}</span>
+              <h2 className="mb-1 text-[22px] leading-[1.35] font-bold text-accent md:text-[26px]">
+                {t.label} <span className="text-fg-3 font-medium">{group.length}</span>
               </h2>
-              <p className="text-[15px] leading-[1.7] text-[#00143C]/60 mb-6">{t.blurb}</p>
+              <p className="mb-6 border-b border-accent pb-3 text-[15px] leading-[1.7] text-fg-2">{t.blurb}</p>
               <div className="grid md:grid-cols-2 gap-5">
                 {group.map(s => (
                   <Card key={s.slug} s={s} />
@@ -222,10 +221,10 @@ function Chip({
   return (
     <button
       onClick={onClick}
-      className={`text-[14px] px-4 py-1.5 rounded-full border font-medium transition-colors ${
+      className={`cursor-pointer text-[14px] px-4 py-1.5 rounded-full border font-medium transition-colors ${
         active
-          ? 'bg-[#00143C] text-white border-[#00143C]'
-          : 'bg-white text-[#00143C]/70 border-[#E8E2D4] hover:border-[#00143C]/30'
+          ? 'bg-accent text-on-accent border-accent'
+          : 'bg-card text-fg-2 border-card hover:bg-sunk hover:text-fg'
       }`}
     >
       {children}

@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { useReduced } from './useReduced';
 import type { CSSProperties } from 'react';
 
 /** Floating hand-drawn decoration — real art from public/landing/doodles/*.png. */
@@ -30,7 +31,7 @@ export function Doodle({
   className?: string;
   style?: CSSProperties;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   return (
     <motion.div
       aria-hidden

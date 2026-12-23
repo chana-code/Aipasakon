@@ -1,93 +1,90 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Menu, Search, X } from 'lucide-react';
 import { AuthButton } from '@/components/auth/AuthButton';
-
-const LINKS = [
-  { href: '/curriculum', label: 'บทเรียน', match: ['/curriculum', '/what-is-ai', '/products', '/pro-usage', '/in-practice'] },
-  { href: '/videos', label: 'วีดีโอการสอน', match: ['/videos'] },
-  { href: '/glossary', label: 'สารานุกรม', match: ['/glossary'] },
-  { href: '/skills', label: 'รวม Skill ที่น่าสนใจ', match: ['/skills'] },
-  { href: '/lab', label: 'AI Lab', match: ['/lab'] },
-  { href: '/blog', label: 'บทความ', match: ['/blog'] },
-  { href: '/about', label: 'เกี่ยวกับเรา', match: ['/about'] },
-];
+import { NAV, isActive } from './nav';
+import { Wordmark } from './Wordmark';
 
 export function TopNav() {
   const pathname = usePathname() || '/';
   const [open, setOpen] = useState(false);
-  const isActive = (m: string[]) => m.some(x => pathname === x || pathname.startsWith(x + '/'));
+  useEffect(() => setOpen(false), [pathname]);
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-[#FAF8F3] border-b border-[#EBE6DD]">
-      <div className="flex justify-between items-center px-6 h-16">
-        <div className="flex items-center gap-7">
-          <Link href="/" className="flex items-center no-underline" aria-label="AI ภาษาคน — หน้าแรก">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/logo-circular-full.png" alt="AI ภาษาคน" className="h-12 w-12 shrink-0 object-contain" />
-          </Link>
-          <div className="hidden md:flex gap-5">
-            {LINKS.map(l => {
-              const active = isActive(l.match);
-              return (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  className={
-                    active
-                      ? "text-base font-semibold text-[#B85C38] border-b-2 border-[#B85C38] pb-1 no-underline transition-all whitespace-nowrap"
-                      : "text-base font-semibold text-[#6B6660] hover:text-[#1C1A17] pb-1 no-underline transition-all whitespace-nowrap"
-                  }
-                >
-                  {l.label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="hidden md:block">
-            <AuthButton />
-          </div>
-          <button
-            type="button"
-            aria-label="เมนู"
-            aria-expanded={open}
-            onClick={() => setOpen(v => !v)}
-            className="md:hidden flex items-center justify-center w-10 h-10 rounded-md text-[#1C1A17] hover:bg-[#EBE6DD] transition-colors"
-          >
-            <span className="material-symbols-outlined">{open ? 'close' : 'menu'}</span>
-          </button>
-        </div>
-      </div>
+    <header className="sticky top-0 z-50 bg-page">
+      <div className="shell flex h-16 items-center gap-3 lg:h-[72px] lg:gap-6">
+        <Link href="/" aria-label="AI ภาษาคน หน้าแรก" className="flex shrink-0 no-underline">
+          <Wordmark />
+        </Link>
 
-      {/* Mobile drawer */}
-      {open && (
-        <div className="md:hidden border-t border-[#EBE6DD] bg-[#FAF8F3] px-6 py-4 flex flex-col gap-3">
-          {LINKS.map(l => {
-            const active = isActive(l.match);
+        <form action="/search" role="search" className="relative ml-auto min-w-0 flex-1 lg:mx-auto lg:max-w-[300px]">
+          <input
+            type="search"
+            name="q"
+            aria-label="ค้นหาในเว็บ"
+            placeholder="ค้นหา"
+            className="h-10 w-full rounded-full border border-line-strong bg-transparent pr-11 pl-4 text-[15px] text-fg placeholder:text-fg-3 focus:border-accent focus:outline-none"
+          />
+          <button
+            type="submit"
+            aria-label="ค้นหา"
+            className="absolute top-0 right-0 flex h-10 w-11 cursor-pointer items-center justify-center rounded-full text-fg-2 transition-colors hover:text-accent"
+          >
+            <Search size={18} aria-hidden />
+          </button>
+        </form>
+
+        <nav aria-label="เมนูหลัก" className="hidden items-center gap-5 lg:flex xl:gap-6">
+          {NAV.map(item => {
+            const on = isActive(item, pathname);
             return (
               <Link
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className={
-                  active
-                    ? "text-lg font-semibold text-[#B85C38] no-underline"
-                    : "text-lg font-semibold text-[#6B6660] hover:text-[#1C1A17] no-underline"
-                }
+                key={item.href}
+                href={item.href}
+                aria-current={on ? 'page' : undefined}
+                className={`border-b-2 pt-0.5 text-[15px] leading-[1.7] font-medium whitespace-nowrap no-underline transition-colors ${
+                  on ? 'border-accent text-fg' : 'border-transparent text-fg-3 hover:text-fg'
+                }`}
               >
-                {l.label}
+                {item.label}
               </Link>
             );
           })}
-          <div className="pt-2">
-            <AuthButton />
+          <AuthButton />
+        </nav>
+
+        <button
+          type="button"
+          aria-label={open ? 'ปิดเมนู' : 'เปิดเมนู'}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen(v => !v)}
+          className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[10px] bg-card text-accent lg:hidden"
+        >
+          {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+        </button>
+      </div>
+
+      {open && (
+        <nav id="mobile-menu" aria-label="เมนู" className="absolute inset-x-0 top-full border-t border-line bg-page pb-6 lg:hidden">
+          <div className="shell flex flex-col">
+            {[...NAV, { href: '/videos', label: 'วิดีโอ', match: ['/videos'] }, { href: '/about', label: 'เกี่ยวกับเรา', match: ['/about'] }].map(item => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="border-b border-line py-3.5 text-[17px] font-medium text-fg no-underline"
+              >
+                {item.label}
+              </Link>
+            ))}
+            <div className="pt-5"><AuthButton /></div>
           </div>
-        </div>
+        </nav>
       )}
-    </nav>
+    </header>
   );
 }

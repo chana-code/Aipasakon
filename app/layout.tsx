@@ -2,6 +2,7 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import { TopNav } from '@/components/chrome/TopNav';
 import { Footer } from '@/components/chrome/Footer';
+import { TabBar } from '@/components/chrome/TabBar';
 import { SITE, ogImageUrl } from '@/lib/seo/site';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { organizationLd, webSiteLd } from '@/lib/seo/jsonld';
@@ -9,7 +10,7 @@ import { organizationLd, webSiteLd } from '@/lib/seo/jsonld';
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#14B5AB',
+  themeColor: '#060E24',
 };
 
 export const metadata: Metadata = {
@@ -57,11 +58,19 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang={SITE.lang}>
-      <body className="min-h-screen flex flex-col">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- root layout, so this loads on every page */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" />
+      </head>
+      <body className="flex min-h-screen flex-col">
         <JsonLd data={[organizationLd(), webSiteLd()]} />
         <TopNav />
-        <main className="flex-1 pt-16">{children}</main>
+        {/* Search indexes this element only, so menus and footers never show up as results. */}
+        <main className="flex-1" data-pagefind-body>{children}</main>
         <Footer />
+        <TabBar />
       </body>
     </html>
   );

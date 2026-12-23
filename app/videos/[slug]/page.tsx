@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { loadAllVideos, loadVideo } from '@/lib/content/videos';
 import { loadAllChapters } from '@/lib/content/chapters';
 import { YouTubeEmbed } from '@/components/video/YouTubeEmbed';
-import { LevelChip } from '@/components/chrome/LevelChip';
+import { Crumbs } from '@/components/chrome/Crumbs';
+import { LEVEL_META } from '@/lib/content/levels';
 import { metaDescription } from '@/lib/seo/site';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { videoLd, breadcrumbLd } from '@/lib/seo/jsonld';
@@ -53,7 +54,7 @@ export default async function VideoPage({ params }: { params: Promise<{ slug: st
     .filter((c): c is NonNullable<typeof c> => c !== undefined);
 
   return (
-    <div className="mx-auto max-w-prose px-6 py-12">
+    <div className="mx-auto max-w-[948px] px-4 pt-6 md:px-6 md:pt-8">
       <JsonLd
         data={[
           videoLd({
@@ -68,8 +69,8 @@ export default async function VideoPage({ params }: { params: Promise<{ slug: st
           ]),
         ]}
       />
-      <div className="mb-4"><LevelChip level={video.level} /></div>
-      <h1 className="font-thai text-3xl font-semibold mb-6">{video.title}</h1>
+      <div className="mb-5"><Crumbs items={[{ label: 'วิดีโอ', href: '/videos' }, { label: LEVEL_META[video.level].label_th, href: `/${video.level}` }]} /></div>
+      <h1 className="mb-6 text-[28px] leading-[1.35] font-bold md:text-[38px]">{video.title}</h1>
       <YouTubeEmbed id={video.youtube_id} title={video.title} />
       {video.description && <p className="mt-6 text-fg-2 leading-relaxed">{video.description}</p>}
 
@@ -79,7 +80,7 @@ export default async function VideoPage({ params }: { params: Promise<{ slug: st
           <ul className="space-y-2">
             {linked.map(c => (
               <li key={c.slug}>
-                <Link href={`/${c.level}/${c.slug}`} className="text-teal-600 hover:text-teal-700">
+                <Link href={`/${c.level}/${c.slug}`} className="text-accent hover:text-accent-hover">
                   {c.title}
                 </Link>
               </li>

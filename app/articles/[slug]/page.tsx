@@ -37,7 +37,7 @@ export default async function GatedArticlePage({
   // Logged in → render the body.
   return (
     <main className="max-w-[720px] mx-auto px-6 py-8">
-      <h1 className="text-2xl font-bold text-[#00143C] mb-6">{article.title}</h1>
+      <h1 className="text-2xl font-bold text-fg mb-6">{article.title}</h1>
       {article.type === 'iframe' ? (
         <Embed src={`/api/gated/${article.slug}`} title={article.title} height={640} />
       ) : (

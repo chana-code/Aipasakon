@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import { motion, type Variants } from 'framer-motion';
+import { useReduced } from './useReduced';
 import { Doodle } from './Doodle';
 import { AvatarMedia } from './AvatarMedia';
 import { PlaneFlyby } from './PlaneFlyby';
@@ -13,9 +15,9 @@ const COPY = {
   greeting: 'สวัสดีครับ ผมอ๋อง',
   headline: 'ผมทำให้ AI เข้าใจง่าย เป็นภาษาคน',
   sub: 'เรียนรู้ AI ตั้งแต่ศูนย์ จนใช้งานได้จริง — เล่าโดยคนทำธุรกิจ ไม่ใช่โปรแกรมเมอร์',
-  ctaPrimary: 'เริ่มอ่าน',
+  ctaPrimary: 'เริ่มเรียนจากศูนย์',
   ctaPrimaryHref: '/what-is-ai',
-  ctaSecondary: 'ดูหลักสูตรทั้งหมด',
+  ctaSecondary: 'ดูบทเรียนทั้งหมด',
   ctaSecondaryHref: '/curriculum',
   nowPlaying: 'Lo-Fi เพื่อสมาธิ',
 };
@@ -32,41 +34,31 @@ const item: Variants = {
 };
 
 export function Hero() {
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   const initial = reduce ? 'show' : 'hidden';
 
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{
-        background:
-          'linear-gradient(135deg, #FBF9F4 0%, #EAF8F6 48%, #FDF6E0 100%)',
-      }}
-    >
-      {/* soft glow accents */}
-      <div className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[#14B5AB]/10 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 left-1/4 h-72 w-72 rounded-full bg-[#E8C547]/10 blur-3xl" />
-
-      <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 px-6 py-20 md:grid-cols-2 md:py-28">
+    <section className="relative overflow-hidden bg-[var(--poster-sun)] text-ink">
+      <div className="relative mx-auto grid max-w-[1200px] items-center gap-10 px-6 py-14 md:grid-cols-2 md:py-20">
         {/* ---- Left: copy ---- */}
         <motion.div variants={container} initial={initial} animate="show">
           <motion.p
             variants={item}
-            className={`mb-3 text-[20px] font-medium text-[#14B5AB] md:text-[22px]`}
+            className={`mb-3 text-[20px] font-semibold md:text-[22px]`}
           >
             {COPY.greeting}
           </motion.p>
 
           <motion.h1
             variants={item}
-            className={`mb-6 text-[40px] font-bold leading-[1.18] text-[#00143C] md:text-[54px]`}
+            className={`mb-6 text-[40px] font-extrabold leading-[1.28] md:text-[54px]`}
           >
             {COPY.headline}
           </motion.h1>
 
           <motion.p
             variants={item}
-            className="mb-9 max-w-[480px] text-[17px] leading-[1.85] text-[#00143C]/75"
+            className="mb-9 max-w-[480px] text-[17px] leading-[1.85]"
           >
             {COPY.sub}
           </motion.p>
@@ -74,16 +66,14 @@ export function Hero() {
           <motion.div variants={item} className="flex flex-wrap items-center gap-4">
             <Link
               href={COPY.ctaPrimaryHref}
-              className="group flex items-center gap-2 rounded-full bg-[#00143C] px-7 py-3.5 text-[15px] font-medium text-white no-underline transition-all hover:-translate-y-0.5 hover:bg-[#14B5AB] hover:shadow-lg"
+              className="group flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-[15px] font-semibold text-white no-underline transition-colors hover:bg-[#0B2A66]"
             >
               {COPY.ctaPrimary}
-              <span className="material-symbols-outlined text-base transition-transform group-hover:translate-x-1">
-                arrow_forward
-              </span>
+              <ArrowRight size={17} aria-hidden />
             </Link>
             <Link
               href={COPY.ctaSecondaryHref}
-              className="rounded-full border border-[#00143C]/20 px-7 py-3.5 text-[15px] font-medium text-[#00143C] no-underline transition-all hover:border-[#00143C]/40 hover:bg-white/50"
+              className="rounded-full border-2 border-ink px-7 py-3 text-[15px] font-semibold text-ink no-underline transition-colors hover:bg-ink hover:text-white"
             >
               {COPY.ctaSecondary}
             </Link>

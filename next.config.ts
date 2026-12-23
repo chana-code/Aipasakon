@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   // runtime. Bundling it breaks server page-data collection (ENOENT default-stylesheet.css),
   // so keep it external and require it from node_modules instead.
   serverExternalPackages: ['isomorphic-dompurify', 'jsdom'],
+  // /og reads its drawings from disk at request time, so ship them with that function.
+  outputFileTracingIncludes: { '/og': ['./public/art/og/*.png'] },
 };
 
 export default nextConfig;

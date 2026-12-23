@@ -16,7 +16,7 @@ export const SITE = {
   tagline: 'AI ไม่ยาก ถ้าพูดภาษาคน',
   /** Default meta description (home + fallback). */
   description:
-    'หลักสูตร AI ภาษาไทยที่อธิบายตั้งแต่ AI คืออะไร ทำงานยังไง ไปจนถึงการใช้งานจริง ' +
+    'ข่าว AI และบทเรียน AI ภาษาไทย อธิบายตั้งแต่ AI คืออะไร ทำงานยังไง ไปจนถึงการใช้งานจริง ' +
     'เขียนให้คนทั่วไปเข้าใจได้โดยไม่ต้องมีพื้นฐานเทคนิค',
   /** BCP-47 language + OG locale. */
   lang: 'th',
@@ -26,6 +26,7 @@ export const SITE = {
   /** Topical keywords — used sparingly; modern engines ignore the meta keywords
    *  tag, but a few are kept for legacy crawlers and internal reference. */
   keywords: [
+    'ข่าว AI',
     'AI ภาษาไทย',
     'เรียน AI',
     'AI สำหรับมือใหม่',
@@ -80,10 +81,12 @@ export function metaDescription(source: string | undefined, fallback = SITE.desc
   return text ? truncate(text) : fallback;
 }
 
-/** Build the absolute URL to the dynamic OG image for a given page. */
-export function ogImageUrl(opts: { title: string; tag?: string; kicker?: string }): string {
+/** Build the absolute URL to the dynamic OG image for a given page. With `art`, line breaks in `title` are kept. */
+export function ogImageUrl(opts: { title: string; tag?: string; kicker?: string; color?: string; art?: string }): string {
   const params = new URLSearchParams({ title: opts.title });
   if (opts.tag) params.set('tag', opts.tag);
   if (opts.kicker) params.set('kicker', opts.kicker);
+  if (opts.color) params.set('color', opts.color);
+  if (opts.art) params.set('art', opts.art);
   return absoluteUrl(`/og?${params.toString()}`);
 }

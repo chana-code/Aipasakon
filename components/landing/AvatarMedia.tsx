@@ -1,6 +1,6 @@
 'use client';
 
-import { useReducedMotion } from 'framer-motion';
+import { useReduced } from './useReduced';
 import { useState } from 'react';
 
 /**
@@ -28,7 +28,7 @@ export function AvatarMedia({
    *  face inside a circular avatar. Parent must clip (overflow-hidden + rounded). */
   cover?: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   const [posterFailed, setPosterFailed] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
