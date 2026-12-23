@@ -107,11 +107,11 @@ export default async function SkillDetailPage({
             </h2>
             <ul className="flex flex-col gap-3">
               {skill.commands.map(c => (
-                <li key={c.cmd} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
-                  <code className="shrink-0 rounded bg-sunk px-2 py-0.5 text-[13.5px] font-[var(--font-mono)] text-fg whitespace-pre-wrap break-words">
+                <li key={c.cmd} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <code className="max-w-full rounded bg-sunk px-2 py-0.5 text-[13.5px] font-[var(--font-mono)] text-fg whitespace-pre-wrap break-words">
                     {c.cmd}
                   </code>
-                  <span className="text-[15px] leading-[1.6] text-fg-2">{c.desc}</span>
+                  <span className="flex-1 basis-[300px] text-[15px] leading-[1.6] text-fg-2">{c.desc}</span>
                 </li>
               ))}
             </ul>
