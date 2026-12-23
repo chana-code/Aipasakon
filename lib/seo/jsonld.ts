@@ -10,6 +10,7 @@ import { SITE, absoluteUrl } from './site';
 
 const ORG_ID = `${SITE.url}/#organization`;
 const SITE_ID = `${SITE.url}/#website`;
+const AUTHOR_ID = `${SITE.url}/about#ong`;
 
 /** Stable Organization node, referenced by @id from every other node. */
 export function organizationLd() {
@@ -25,8 +26,23 @@ export function organizationLd() {
       '@type': 'ImageObject',
       url: absoluteUrl('/icon.png'),
     },
-    founder: { '@type': 'Person', name: SITE.author },
+    founder: { '@id': AUTHOR_ID },
+    publishingPrinciples: absoluteUrl('/about#how-we-work'),
     knowsAbout: ['Artificial Intelligence', 'Large Language Models', 'Prompt Engineering', 'ChatGPT', 'Claude'],
+  };
+}
+
+/** Ong, the person behind the site. Facts here are the ones shown on /about. */
+export function authorLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': AUTHOR_ID,
+    name: SITE.author,
+    url: absoluteUrl('/about'),
+    jobTitle: 'ผู้ก่อตั้งและเรียบเรียงเนื้อหา AI ภาษาคน',
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'มหาวิทยาลัยธรรมศาสตร์' },
+    worksFor: { '@id': ORG_ID },
   };
 }
 
@@ -103,7 +119,43 @@ export function chapterLd(opts: {
   };
 }
 
-/** A blog post / article. */
+/** A guide: one question, one sourced answer. */
+export function guideLd(opts: {
+  title: string;
+  description: string;
+  answer: string;
+  name: string;
+  path: string;
+  datePublished: string;
+  dateModified: string;
+  section: string;
+  image: string;
+  sources: { title: string; url: string }[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${absoluteUrl(opts.path)}#article`,
+    headline: opts.title,
+    description: opts.description,
+    abstract: opts.answer,
+    url: absoluteUrl(opts.path),
+    image: opts.image,
+    inLanguage: SITE.lang,
+    isAccessibleForFree: true,
+    articleSection: opts.section,
+    about: { '@type': 'Thing', name: opts.name },
+    datePublished: opts.datePublished,
+    dateModified: opts.dateModified,
+    citation: opts.sources.map(s => ({ '@type': 'WebPage', name: s.title, url: s.url })),
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    isPartOf: { '@id': SITE_ID },
+    mainEntityOfPage: absoluteUrl(opts.path),
+  };
+}
+
+/** A news story. */
 export function articleLd(opts: {
   title: string;
   description: string;
@@ -115,7 +167,7 @@ export function articleLd(opts: {
 }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'NewsArticle',
     '@id': `${absoluteUrl(opts.path)}#article`,
     headline: opts.title,
     description: opts.description,
@@ -124,9 +176,9 @@ export function articleLd(opts: {
     inLanguage: SITE.lang,
     isAccessibleForFree: true,
     ...(opts.datePublished ? { datePublished: opts.datePublished } : {}),
-    ...(opts.dateModified ? { dateModified: opts.dateModified ?? opts.datePublished } : {}),
+    ...(opts.dateModified ?? opts.datePublished ? { dateModified: opts.dateModified ?? opts.datePublished } : {}),
     ...(opts.tags && opts.tags.length ? { keywords: opts.tags.join(', ') } : {}),
-    author: { '@id': ORG_ID },
+    author: { '@type': 'Person', '@id': AUTHOR_ID, name: SITE.author, url: absoluteUrl('/about') },
     publisher: { '@id': ORG_ID },
     isPartOf: { '@id': SITE_ID },
     mainEntityOfPage: absoluteUrl(opts.path),
@@ -194,7 +246,46 @@ export function faqLd(items: FaqItem[]) {
   };
 }
 
-/** A list of items (glossary, skills, blog index) as a CollectionPage. */
+/** One tool in the skills catalog. */
+export function skillLd(opts: { name: string; description: string; path: string; repo: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    '@id': `${absoluteUrl(opts.path)}#article`,
+    headline: `${opts.name} คืออะไร วิธีใช้`,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    inLanguage: SITE.lang,
+    isAccessibleForFree: true,
+    about: { '@type': 'SoftwareSourceCode', name: opts.name, codeRepository: opts.repo },
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    isPartOf: { '@id': SITE_ID },
+    mainEntityOfPage: absoluteUrl(opts.path),
+  };
+}
+
+/** The glossary as a set of defined terms, so an engine can lift one definition on its own. */
+export function glossaryLd(opts: { name: string; description: string; path: string; terms: { name: string; alternateName?: string; description: string }[] }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    '@id': `${absoluteUrl(opts.path)}#terms`,
+    name: opts.name,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    inLanguage: SITE.lang,
+    publisher: { '@id': ORG_ID },
+    hasDefinedTerm: opts.terms.map(t => ({
+      '@type': 'DefinedTerm',
+      name: t.name,
+      ...(t.alternateName ? { alternateName: t.alternateName } : {}),
+      description: t.description,
+    })),
+  };
+}
+
+/** A list of items (skills, blog index, guides) as a CollectionPage. */
 export function collectionLd(opts: {
   name: string;
   description: string;

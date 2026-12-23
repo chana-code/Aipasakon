@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useReduced } from './useReduced';
 import type { CSSProperties } from 'react';
 
-/** Floating hand-drawn decoration — real art from public/landing/doodles/*.png. */
+/** Floating hand-drawn decoration — real art from public/art/*.webp. */
 
 type DoodleName =
   | 'plane' | 'flower' | 'star' | 'rainbow' | 'note' | 'squares' | 'squiggle';
@@ -42,7 +42,7 @@ export function Doodle({
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`/landing/doodles/${name}.png`}
+        src={`/art/${name}.webp`}
         alt=""
         className="h-full w-full object-contain"
         loading="lazy"

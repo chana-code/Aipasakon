@@ -5,6 +5,8 @@ import remarkGfm from 'remark-gfm';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ChevronDown, Clock, FlaskConical, Star } from 'lucide-react';
 import { loadAllChapters, loadChapter } from '@/lib/content/chapters';
+import { guidesForPost, loadAllGuides } from '@/lib/content/guides';
+import { GuideLinks } from '@/components/guide/GuideCards';
 import { formatPostDate } from '@/lib/content/blog';
 import { isCoreLevel, LEVEL_META } from '@/lib/content/levels';
 import { labsForChapter } from '@/lib/lab/registry';
@@ -41,7 +43,7 @@ export async function generateMetadata({
   try { chapter = await loadChapter(level, topic); } catch { return {}; }
 
   const m = LEVEL_META[chapter.level];
-  const description = metaDescription(chapter.description ?? chapter.tldr);
+  const description = metaDescription(chapter.description ?? chapter.answer ?? chapter.tldr);
   const path = `/${chapter.level}/${chapter.slug}`;
   const image = ogImageUrl({ title: chapter.title, tag: m.label_th, kicker: SITE.name });
 
@@ -95,10 +97,14 @@ export default async function ChapterPage({
     .map(c => ({ slug: c!.slug, title: c!.title, level: c!.level }));
 
   const path = `/${chapter.level}/${chapter.slug}`;
-  const description = metaDescription(chapter.description ?? chapter.tldr);
+  const description = metaDescription(chapter.description ?? chapter.answer ?? chapter.tldr);
 
-  // Some chapters open with their own "# title"; the page header already shows it.
-  const body = chapter.body.replace(/^\s*#\s+[^\n]*\n/, '');
+  // The page header already shows the title, so drop a "# title" at the top of the body.
+  // One further down (after an opening picture) is a section heading. Code blocks are left alone.
+  const [opening = '', ...rest] = chapter.body.replace(/^\s*#\s+[^\n]*\n/, '').split('```');
+  const body = [opening.replace(/^# /m, '## '), ...rest].join('```');
+
+  const guides = guidesForPost({ title: chapter.title, tags: [] }, await loadAllGuides(), 3);
 
   return (
     <div className="mx-auto flex max-w-[1440px] gap-8 px-4 pt-6 md:px-6 md:pt-8">
@@ -186,6 +192,9 @@ export default async function ChapterPage({
               <Star size={17} fill="currentColor" aria-hidden />
               <span>TL;DR</span>
             </div>
+            {chapter.answer && (
+              <p className="mb-4 text-[17px] leading-[1.8] font-medium text-fg">{chapter.answer}</p>
+            )}
             <div
               className="text-fg"
               style={{ fontSize: 16.5, lineHeight: 1.8 }}
@@ -251,12 +260,14 @@ export default async function ChapterPage({
           </section>
         )}
 
+        <GuideLinks guides={guides} title="คู่มือที่เกี่ยวข้อง" />
+
         {/* Related links (from prerequisites) */}
         {prereqItems.length > 0 && (
           <section className="mt-12">
-            <h4 className="font-bold text-sm text-fg-3 uppercase mb-4 tracking-widest">
+            <h2 className="mb-4 text-[15px] font-bold text-fg-3">
               ลิงก์ที่เกี่ยวข้อง
-            </h4>
+            </h2>
             <div className="flex flex-wrap gap-2">
               {prereqItems.map(p => (
                 <Link
@@ -304,9 +315,9 @@ export default async function ChapterPage({
 
       {/* RIGHT: Table of contents (xl only) */}
       <aside className="sticky top-[96px] w-[220px] h-fit hidden xl:block shrink-0">
-        <h4 className="font-bold text-xs text-fg-3 uppercase mb-4 tracking-widest border-b border-line pb-2">
+        <p className="mb-4 border-b border-line pb-2 text-[13px] font-bold text-fg-3">
           สารบัญ
-        </h4>
+        </p>
         <TableOfContents articleId={ARTICLE_ID} />
       </aside>
     </div>

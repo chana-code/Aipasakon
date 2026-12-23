@@ -9,12 +9,14 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   { title: 'บริษัท', links: COMPANIES.map(t => ({ href: topicHref(t), label: t.label })) },
   { title: 'บทเรียน', links: CORE_LEVELS.map(l => ({ href: `/${l}`, label: LEVEL_META[l].label_th })) },
   {
-    title: 'เครื่องมือ',
+    title: 'คู่มือและเครื่องมือ',
     links: [
+      { href: '/guide', label: 'คู่มือ AI' },
+      { href: '/guide/ai-price', label: 'ราคา AI' },
+      { href: '/guide/ai-free', label: 'AI ฟรี' },
       { href: '/skills', label: 'รวม Skill' },
       { href: '/lab', label: 'AI Lab' },
       { href: '/glossary', label: 'คำศัพท์ AI' },
-      { href: '/videos', label: 'วิดีโอ' },
       { href: '/about', label: 'เกี่ยวกับเรา' },
     ],
   },
@@ -27,7 +29,7 @@ export function Footer() {
         <div>
           <Wordmark />
           <p className="mt-4 max-w-[300px] text-[15px] leading-[1.75] text-fg-2">
-            {SITE.tagline} ข่าวและบทเรียน AI ฟรี เขียนโดยคนทำธุรกิจ ไม่ใช่โปรแกรมเมอร์
+            {SITE.tagline} ข่าว คู่มือ และบทเรียน AI ภาษาไทย ทำโดยคนทำธุรกิจ ไม่ใช่โปรแกรมเมอร์
           </p>
         </div>
         <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-4">

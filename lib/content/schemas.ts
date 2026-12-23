@@ -16,6 +16,8 @@ export const ChapterFrontmatter = z.object({
   /** First-published date. When absent, falls back to last_reviewed for schema dates. */
   published: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   tldr: z.string().optional(),
+  /** One-paragraph definition for lessons people reach by looking up a word. Plain text. */
+  answer: z.string().optional(),
   /** Optional hand-written meta description. When absent, derived from tldr. */
   description: z.string().optional(),
   /** Optional FAQ — rendered as a visible section AND emitted as FAQPage JSON-LD. */

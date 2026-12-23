@@ -38,7 +38,7 @@ export function TopNav() {
         </form>
 
         <nav aria-label="เมนูหลัก" className="hidden items-center gap-5 lg:flex xl:gap-6">
-          {NAV.map(item => {
+          {NAV.filter(n => !n.menuOnly).map(item => {
             const on = isActive(item, pathname);
             return (
               <Link

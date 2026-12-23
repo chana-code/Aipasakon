@@ -79,4 +79,23 @@
 .prose-chapter table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 15px; }
 .prose-chapter th,
 .prose-chapter td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+/* Columns stay at least one word wide, so wide tables scroll sideways on a phone instead of cutting words in half. */
+.prose-chapter :is(th, td) { overflow-wrap: break-word; min-width: 7rem; }
 .prose-chapter th { background: var(--bg-sunk); font-weight: 600; }
+
+/* Prompts are Thai sentences meant to be read and pasted, not code. */
+.copy-block pre { margin: 0; border: 0; background: transparent; padding: 16px 16px 4px; white-space: pre-wrap; overflow-wrap: break-word; }
+.copy-block pre,
+.copy-block pre code { font-family: var(--font-thai); font-size: 15px; line-height: 1.75; color: var(--fg-1); }
+
+/* Price table. On a phone each plan becomes name and price on one line, what you get under it. */
+.prose-chapter .price-table { margin: 0; }
+.prose-chapter .price-group th { background: transparent; padding-top: 18px; font-size: 17px; font-weight: 700; color: var(--accent); }
+@media (width < 640px) {
+  .prose-chapter .price-table,
+  .prose-chapter .price-table tbody { display: block; }
+  .prose-chapter .price-table thead { display: none; }
+  .prose-chapter .price-table tr { display: grid; grid-template-columns: 1fr auto; column-gap: 16px; border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .prose-chapter .price-table :is(td, th) { border: 0; padding: 0; min-width: 0; }
+  .prose-chapter .price-table td:nth-child(3) { grid-column: 1 / -1; margin-top: 2px; }
+}

@@ -26,7 +26,7 @@ export function PlaneFlyby() {
 
   return (
     <motion.img
-      src="/landing/doodles/plane.png"
+      src="/art/plane.webp"
       alt=""
       aria-hidden
       className="pointer-events-none absolute left-1/2 top-1/2 z-30 -ml-7 -mt-7 w-12 md:w-14"

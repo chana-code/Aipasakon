@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
@@ -6,6 +7,11 @@ import { ExternalLink, Star, Terminal } from 'lucide-react';
 import { Crumbs } from '@/components/chrome/Crumbs';
 import { loadSkills, loadSkill, TYPE_META } from '@/lib/content/skills';
 import { fetchStars, formatStars } from '@/lib/content/github-stars';
+import { guidesForPost, loadAllGuides } from '@/lib/content/guides';
+import { GuideLinks } from '@/components/guide/GuideCards';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { breadcrumbLd, skillLd } from '@/lib/seo/jsonld';
+import { pageMetadata } from '@/lib/seo/page-metadata';
 
 export const dynamicParams = false;
 export const revalidate = 3600;
@@ -23,11 +29,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const skill = await loadSkill(slug);
   if (!skill) return {};
-  return {
-    title: `${skill.name} — รวม Skill ที่น่าสนใจ`,
-    description: skill.tagline,
-    alternates: { canonical: `/skills/${skill.slug}` },
-  };
+  const commands = skill.commands.length > 0 ? `และ ${skill.commands.length} คำสั่งที่ใช้ได้` : 'และลิงก์ GitHub';
+  return pageMetadata({
+    title: `${skill.name} คืออะไร วิธีติดตั้งและใช้งาน`,
+    description: `${skill.name}: ${skill.tagline} พร้อมวิธีติดตั้งทีละขั้น ตัวอย่าง prompt ข้อควรระวัง ${commands} เป็นภาษาไทย`,
+    path: `/skills/${skill.slug}`,
+    tag: 'รวม Skill',
+  });
 }
 
 export default async function SkillDetailPage({
@@ -41,9 +49,22 @@ export default async function SkillDetailPage({
 
   const typeMeta = TYPE_META[skill.type];
   const stars = await fetchStars(skill.repo);
+  const path = `/skills/${skill.slug}`;
+
+  // Neighbours in the same group, starting after this one, so every tool is linked from several others.
+  const group = (await loadSkills()).filter(s => s.type === skill.type);
+  const at = group.findIndex(s => s.slug === skill.slug);
+  const similar = [...group.slice(at + 1), ...group.slice(0, at)].slice(0, 6);
+  const guides = guidesForPost({ title: skill.name, tags: [...skill.tags, 'Skill', ...(skill.type === 'mcp' ? ['MCP'] : [])] }, await loadAllGuides(), 3);
 
   return (
     <div>
+      <JsonLd
+        data={[
+          skillLd({ name: skill.name, description: skill.tagline, path, repo: skill.repo }),
+          breadcrumbLd([{ name: 'รวม Skill', path: '/skills' }, { name: skill.name, path }]),
+        ]}
+      />
       <article className="mx-auto max-w-[792px] px-4 pt-6 md:px-6 md:pt-8">
         <div className="mb-6">
           <Crumbs items={[{ label: 'รวม Skill', href: '/skills' }, { label: typeMeta.label, href: '/skills' }]} />
@@ -98,6 +119,24 @@ export default async function SkillDetailPage({
         <div className="prose-chapter text-fg-2" style={{ fontSize: 17, lineHeight: 1.85 }}>
           <MDXRemote source={skill.body} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </div>
+
+        <GuideLinks guides={guides} />
+
+        {similar.length > 0 && (
+          <section data-pagefind-ignore className="mt-12">
+            <h2 className="text-[20px] font-bold text-fg">{typeMeta.label} ตัวอื่นที่น่าดู</h2>
+            <ul className="mt-3 divide-y divide-line border-t border-line">
+              {similar.map(s => (
+                <li key={s.slug}>
+                  <Link href={`/skills/${s.slug}`} className="group block py-4 no-underline">
+                    <span className="text-[17px] font-semibold text-fg transition-colors group-hover:text-accent">{s.name}</span>
+                    <span className="mt-0.5 block text-[15px] leading-[1.65] text-fg-2">{s.tagline}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </article>
     </div>
   );

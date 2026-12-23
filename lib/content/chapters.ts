@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { ChapterFrontmatter } from './schemas';
+import { CHAPTER_OVERLAYS } from './chapter-titles';
 import { CORE_LEVELS, LEVEL_META, type Level } from './levels';
 
 const CONTENT_ROOT = path.resolve(process.cwd(), 'content/chapters');
@@ -23,7 +24,7 @@ async function readChapterFile(level: Level, file: string): Promise<Chapter> {
   // cannot parse (it expects JSX). Strip them before handing the body to MDXRemote.
   // They remain in the source files as image-generation placeholders.
   const body = content.replace(/<!--[\s\S]*?-->/g, '');
-  return { ...fm, body };
+  return { ...fm, ...CHAPTER_OVERLAYS[`${level}/${fm.slug}`], body };
 }
 
 export async function loadAllChapters(): Promise<Chapter[]> {

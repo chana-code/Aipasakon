@@ -6,7 +6,7 @@ const TOOLS = [
   { name: 'Claude Code', src: '/landing/tools/claude.svg' },
   { name: 'Codex', src: '/landing/tools/openai.svg' },
   { name: 'NotebookLM', src: '/landing/tools/notebooklm.svg' },
-  { name: 'Stitch', src: '/landing/tools/stitch.png' },
+  { name: 'Stitch', src: '/art/stitch.webp' },
   { name: 'Higgsfield', src: '/landing/tools/higgsfield.png' },
   { name: 'HeyGen', src: '/landing/tools/heygen.svg' },
 ];

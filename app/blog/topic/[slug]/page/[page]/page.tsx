@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import { loadAllPosts } from '@/lib/content/blog';
 import { TOPICS, getTopic, postsInTopic, topicHref } from '@/lib/content/topics';
-import { NewsIndex } from '@/components/news/NewsIndex';
+import { NewsIndex, topicDescription } from '@/components/news/NewsIndex';
 import { pageCount } from '@/components/news/PostListing';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props) {
   if (!topic) return {};
   return pageMetadata({
     title: `ข่าว ${topic.label} หน้า ${page}`,
-    description: topic.blurb,
+    description: `หน้า ${page} ${topicDescription(topic)}`,
     path: `${topicHref(topic)}/page/${page}`,
     tag: 'ข่าว AI',
   });

@@ -6,6 +6,8 @@ import { z } from 'zod';
 export const BlogFrontmatter = z.object({
   title: z.string().min(1),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  /** Set when the facts in an old story are corrected or updated. Say what changed at the top of the body. */
+  updated: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   summary: z.string().default(''),
   tags: z.array(z.string()).default([]),
   /** A real photo or image for the cover. When absent, the cover is drawn from `cover_text`. */
@@ -25,7 +27,7 @@ const ROOT = path.resolve(process.cwd(), 'content/blog');
 
 function parsePost(slug: string, raw: string): Omit<BlogPost, 'seq'> {
   const { data, content } = matter(raw);
-  if (data.date instanceof Date) data.date = data.date.toISOString().slice(0, 10);
+  for (const key of ['date', 'updated']) if (data[key] instanceof Date) data[key] = data[key].toISOString().slice(0, 10);
   const fm = BlogFrontmatter.parse(data);
   // Strip HTML comments MDX cannot parse (same rule as chapters).
   const body = content.replace(/<!--[\s\S]*?-->/g, '');

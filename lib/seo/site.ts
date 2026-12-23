@@ -16,8 +16,8 @@ export const SITE = {
   tagline: 'AI ไม่ยาก ถ้าพูดภาษาคน',
   /** Default meta description (home + fallback). */
   description:
-    'ข่าว AI และบทเรียน AI ภาษาไทย อธิบายตั้งแต่ AI คืออะไร ทำงานยังไง ไปจนถึงการใช้งานจริง ' +
-    'เขียนให้คนทั่วไปเข้าใจได้โดยไม่ต้องมีพื้นฐานเทคนิค',
+    'ข่าว AI คู่มือใช้ ChatGPT Claude Gemini พร้อมราคาเป็นเงินบาท และบทเรียน AI ภาษาไทย ' +
+    'เขียนให้คนที่ไม่ได้เรียนคอมอ่านรู้เรื่อง อ่านฟรี',
   /** BCP-47 language + OG locale. */
   lang: 'th',
   locale: 'th_TH',

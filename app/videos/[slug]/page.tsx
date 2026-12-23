@@ -32,6 +32,7 @@ export async function generateMetadata({
     title: video.title,
     description,
     alternates: { canonical: path },
+    robots: { index: false },
     openGraph: {
       type: 'video.other',
       url: path,
@@ -64,7 +65,7 @@ export default async function VideoPage({ params }: { params: Promise<{ slug: st
             youtubeId: video.youtube_id,
           }),
           breadcrumbLd([
-            { name: 'วีดีโอการสอน', path: '/videos' },
+            { name: 'วิดีโอสอน AI', path: '/videos' },
             { name: video.title, path: `/videos/${video.slug}` },
           ]),
         ]}

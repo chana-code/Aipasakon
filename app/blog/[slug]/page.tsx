@@ -6,7 +6,9 @@ import Link from 'next/link';
 import { formatPostDate, loadAllPosts, loadPost } from '@/lib/content/blog';
 import { coverFor, postOgImage } from '@/lib/content/cover';
 import { primaryCategory, relatedPosts, topicForTag, topicHref } from '@/lib/content/topics';
+import { guidesForPost, loadAllGuides } from '@/lib/content/guides';
 import { Crumbs } from '@/components/chrome/Crumbs';
+import { GuideLinks } from '@/components/guide/GuideCards';
 import { PostMeta, ShelfCard } from '@/components/news/PostCards';
 import { PostCover, PosterArt } from '@/components/news/Cover';
 import { SectionHead } from '@/components/news/SectionHead';
@@ -36,7 +38,8 @@ export async function generateMetadata({
   const image = postOgImage(post);
 
   return {
-    title: post.title,
+    // Headlines are long; the site name after them would only be cut off in search results.
+    title: { absolute: post.title },
     description,
     alternates: { canonical: path },
     openGraph: {
@@ -45,6 +48,7 @@ export async function generateMetadata({
       title: post.title,
       description,
       publishedTime: post.date,
+      modifiedTime: post.updated,
       tags: post.tags,
       images: [{ url: image, width: 1200, height: 630, alt: post.title }],
     },
@@ -69,6 +73,7 @@ export default async function BlogPostPage({
   const highlights = all.filter(p => p.slug !== post.slug).slice(0, 4);
   const shown = new Set(highlights.map(p => p.slug));
   const related = relatedPosts(post, all.filter(p => !shown.has(p.slug)), 8);
+  const guides = guidesForPost(post, await loadAllGuides(), 3);
 
   return (
     <div>
@@ -79,6 +84,7 @@ export default async function BlogPostPage({
             description,
             path: `/blog/${post.slug}`,
             datePublished: post.date,
+            dateModified: post.updated,
             image: postOgImage(post),
             tags: post.tags,
           }),
@@ -108,6 +114,7 @@ export default async function BlogPostPage({
           <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] text-fg-3">
             <Link href="/about" className="font-semibold text-accent no-underline underline-offset-4 hover:underline">{SITE.author}</Link>
             <time dateTime={post.date} className="tabular-nums">{formatPostDate(post.date)}</time>
+            {post.updated && <span>อัปเดต <time dateTime={post.updated} className="tabular-nums">{formatPostDate(post.updated)}</time></span>}
             <span>อ่าน {post.readMinutes} นาที</span>
           </p>
 
@@ -116,6 +123,7 @@ export default async function BlogPostPage({
               <div className="prose-chapter max-w-[740px] text-[17px] leading-[1.85] text-fg-2">
                 <MDXRemote source={post.body} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
               </div>
+              <GuideLinks guides={guides} />
               {post.tags.length > 0 && (
                 <ul aria-label="แท็ก" className="mt-10 flex max-w-[740px] flex-wrap gap-2 border-t border-line pt-6">
                   {post.tags.map(t => {

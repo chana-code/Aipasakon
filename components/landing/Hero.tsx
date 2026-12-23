@@ -89,7 +89,7 @@ export function Hero() {
           <div className="relative">
             <AvatarMedia
               video="/landing/video/ong-hero.mp4"
-              poster="/landing/avatar/ong-hero.png"
+              poster="/art/ong-hero.webp"
               className="mx-auto w-full"
             />
           </div>

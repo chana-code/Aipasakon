@@ -67,7 +67,7 @@ export function NowPlaying() {
 
   return (
     <div ref={wrapRef} className="fixed right-4 bottom-[76px] lg:bottom-4 z-50 w-[88px] md:w-[104px]">
-      <audio ref={audioRef} src="/landing/audio/lofi.mp3" loop preload="auto" />
+      <audio ref={audioRef} src="/landing/audio/lofi.mp3" loop preload="none" />
       <motion.button
         type="button"
         onClick={toggle}
@@ -81,7 +81,7 @@ export function NowPlaying() {
         whileTap={{ scale: 0.94 }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/landing/widgets/nowplaying.png" alt="Lo-Fi เพื่อสมาธิ" className="h-auto w-full" />
+        <img src="/art/nowplaying.webp" alt="Lo-Fi เพื่อสมาธิ" className="h-auto w-full" />
       </motion.button>
     </div>
   );

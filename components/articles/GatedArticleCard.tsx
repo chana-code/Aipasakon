@@ -13,7 +13,7 @@ export function GatedArticleCard({ article }: { article: GatedArticle }) {
           <Lock size={18} />
         </span>
         <div className="min-w-0">
-          <h3 className="font-semibold text-fg">{article.title}</h3>
+          <p className="font-semibold text-fg">{article.title}</p>
           {article.summary && (
             <p className="text-sm text-fg-2 mt-1">{article.summary}</p>
           )}

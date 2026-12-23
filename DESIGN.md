@@ -1,7 +1,7 @@
 # Design System — AI ภาษาคน
 
 ## Product Context
-- **What this is:** A Thai AI news site with a free course behind it. News brings people in every day; lessons, skills, labs and the glossary are what they stay for.
+- **What this is:** A Thai AI news site with sourced guides and a free course behind it. Guides bring people in from search, news brings them back; lessons, skills, labs and the glossary are what they stay for.
 - **Who it's for:** Thai working professionals who want to understand AI without hype or jargon
 - **Reference:** [beartai.com](https://www.beartai.com/) for structure and density (founder decision, 2026-12-23). We follow its layout ideas, never its logo, images or copy.
 - **Memorable thing:** "คนนี้อธิบาย AI แบบที่อ่านรู้เรื่อง". Ong and the sprout appear on the covers, so every page still feels like a person made it.
@@ -58,11 +58,12 @@ Color and drawing are chosen in `lib/content/cover.ts` from the post's place in 
 
 ## Layout
 - **Page width:** 1200px (`shell` utility), 740px article column, 680px intro text
-- **Header:** 72px (64 phone), sticky, solid. Logo, search, six links, sign in.
-- **Phone:** bottom tab bar with five destinations, plus the full menu behind the button
+- **Header:** 72px (64 phone), sticky, solid. Logo, search, six links (home, news, guides, lessons, skills, lab), sign in. Glossary lives in the footer, the phone menu and the guide index.
+- **Phone:** bottom tab bar with five destinations (home, news, guides, lessons, skills), plus the full menu behind the button
 - **Section head:** accent title, "ดูทั้งหมด" pill, accent rule. Every section opens this way.
 - **News blocks:** lead card + three rows; sideways shelf of white cards; two-column grid of dark tiles. Alternate them down the page and never show one story twice on the home page.
 - **Article:** full-width cover band, title, author and date, body with a sticky "ข่าวเด่น" panel, related shelf
+- **Guide:** title and date checked, answer panel on `--mark-bg` (18px), facts box, body, open questions and answers, numbered sources, then related guides and news. Sticky contents list beside it on desktop. The answer must be on the first screen of a phone. Prompts sit in a wrapping block with a copy button.
 - **Radius:** 20 lead cards and panels, 14–18 cards and covers, pill for controls
 
 ## Topics
@@ -85,3 +86,6 @@ News topics are sets of existing tags in `lib/content/topics.ts`. A post joins t
 | 2026-12-23 | Drawn covers instead of stock or AI images | 89 posts had no image. Covers from our own drawings cost nothing per post and look like nobody else. |
 | 2026-12-23 | Ong's landing page moved to /about | Keeps the personal introduction without putting it between readers and the news. |
 | 2026-12-23 | Kept every existing URL | Search traffic and past Facebook links keep working. |
+| 2026-12-24 | Content rebuilt around search questions (SEO, AEO, GEO) | Founder decision: complete the content of the whole site, the earlier content framework need not be kept. Added `/guide`, one page per question, answer first, sources shown. |
+| 2026-12-24 | Lesson titles rewritten in the words people search | The old titles were evocative but matched no search. Lesson bodies are unchanged. |
+| 2026-12-24 | Subscription prices kept in one file | Prices change often. One edit in `content/ai-prices.json` updates every page. |
