@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 367,
+  "rotationIndex": 368,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3939,6 +3939,18 @@
       "postId": "122132611581259159",
       "card": "automation/runs/2026-12-24-tools-0800-superpowers-verify/card.png",
       "angle": "มุมใหม่ (ต่างจาก 14 ส.ค. = ลำดับ 6 ช่วง; 3 พ.ย. = systematic-debugging) = สกิล verification-before-completion: Iron Law 'NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE', Gate Function 5 ขั้น (IDENTIFY/RUN/READ/VERIFY/ONLY THEN), ตาราง Common Failures (tests pass = 0 failures ไม่ใช่ should pass; bug fixed = test original symptom; agent completed = VCS diff ไม่ใช่ agent report), Red Flags (should/probably/seems to, Done! ก่อนตรวจ). กราวด์: skills/verification-before-completion/SKILL.md บน main ดึง 2026-12-22 (แก้ล่าสุด 5 ก.ค. 2026), README (skills trigger automatically, รองรับหลาย harness เช่น Claude Code/Codex), คำสั่งติดตั้ง /plugin install superpowers@claude-plugins-official จาก README (catalog ยังมี @superpowers-marketplace ซึ่งต้อง marketplace add ก่อน จึงใช้ของ official). ล่าสุด v7.1.0 (12 ธ.ค. 2026). prompt 'รันคำสั่งไหนพิสูจน์' = ของเรา. เลือกเพราะ superpowers มี angle น้อย (2) และ youtube-clipper repo นิ่ง; browser-use ใช้ล่าสุด 19 พ.ย."
+    },
+    {
+      "date": "2026-12-23",
+      "track": "news",
+      "subject": "google-cloud-far-fewer-clicks-ai-search-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-24T11:00:00.000Z",
+      "sourceUrl": "https://techcrunch.com/2026/12/21/google-blames-editorial-lapse-for-deleted-blog-post-on-ai-search-and-traffic-declines/",
+      "blogUrl": "https://aipasakon.com/blog/google-cloud-far-fewer-clicks-ai-search-2026",
+      "postId": "122132719377259159",
+      "card": "automation/runs/2026-12-24-news-1800-google-far-fewer-clicks/card.png",
+      "angle": "TechCrunch (Perez 21 ธ.ค. 20:14Z) + The Verge (Weatherbed 22 ธ.ค., RSS 17:33Z) + SER 20 ธ.ค. + ต้นฉบับ Google Cloud 15 ธ.ค. จาก Wayback (curl ได้หมด). มุม = เจ้าของเว็บ/SME: อะไรที่ Google พูดจริง vs ยังเถียงกัน + เช็ก Search Console + คู่มือ Search Central (Business Profile, non-commodity content, llms.txt ไม่ใช้) + สวิตช์ Search generative AI (ทั่วโลก 31 ส.ค. 2026). ความซื่อตรง: โพสต์พูดถึง AI answer engines โดยรวม ไม่มีตัวเลข เป็นโพสต์ขายคลาวด์ Google ถอนแล้ว; Pew = สหรัฐฯ มี.ค. 2025 Google ไม่ยอมรับ. อุปมาแผงหนังสือ/ตัวอย่างช่างแอร์/วิธีอ่าน impressions-clicks/คำแนะนำเปิดสวิตช์ไว้ = ของเรา. ความสด ณ slot ~42 ชม. จาก RSS ของ The Verge, ~63 ชม. จาก TechCrunch"
     }
   ]
 }
