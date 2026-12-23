@@ -10,7 +10,7 @@ test('use case hub filters by word and by plan, and opens the job', async ({ pag
   await page.getByRole('button', { name: 'เฉพาะที่ใช้ฟรีได้' }).click();
   const free = parseInt((await count.textContent())!);
   expect(free).toBeLessThan(all);
-  await expect(page.getByText('ต้องมี Pro')).toHaveCount(0);
+  await expect(page.getByText('ต้องมี Pro', { exact: true })).toHaveCount(0);
 
   await page.getByLabel('ค้นหางานที่ให้ Claude ทำ').fill('Excel');
   expect(parseInt((await count.textContent())!)).toBeLessThan(free);

@@ -6,7 +6,7 @@ import { getTopic, postLabel, postsInTopic, topicHref } from '@/lib/content/topi
 import { loadAllChapters } from '@/lib/content/chapters';
 import { CORE_LEVELS } from '@/lib/content/levels';
 import { loadSkills } from '@/lib/content/skills';
-import { fetchStarsForRepos, repoPath } from '@/lib/content/github-stars';
+import { fetchStarsForRepos } from '@/lib/content/github-stars';
 import { LABS } from '@/lib/lab/registry';
 import { HeroCarousel } from '@/components/news/HeroCarousel';
 import { PostCover } from '@/components/news/Cover';
@@ -69,7 +69,7 @@ export default async function HomePage() {
 
   const counts = Object.fromEntries(CORE_LEVELS.map(l => [l, chapters.filter(c => c.level === l).length]));
   const topSkills = skills
-    .map(skill => ({ skill, stars: starsByRepo[repoPath(skill.repo) ?? skill.repo] ?? 0 }))
+    .map(skill => ({ skill, stars: starsByRepo[skill.repo] ?? 0 }))
     .sort((a, b) => b.stars - a.stars)
     .slice(0, 6);
 

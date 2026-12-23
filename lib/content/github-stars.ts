@@ -63,24 +63,22 @@ async function fetchLiveStars(slug: string): Promise<number | null> {
   }
 }
 
+/** One skill inside a bigger repo (".../tree/main/skills/pdf"). The stars belong to the whole repo, not to it. */
+export const isSubfolder = (repoUrl: string) => /github\.com\/[^/]+\/[^/]+\/tree\//i.test(repoUrl);
+
 /** Current star count: live when available, else the committed snapshot, else null. */
 export async function fetchStars(repoUrl: string): Promise<number | null> {
   const slug = repoPath(repoUrl);
-  if (!slug) return null;
+  if (!slug || isSubfolder(repoUrl)) return null;
   const live = await fetchLiveStars(slug);
   return live ?? snapshotStars(slug);
 }
 
-/** Fetch stars for many repos in parallel. Returns a slug-keyed map (repoPath -> stars|null). */
+/** Fetch stars for many repos in parallel. Returns a map keyed by the URL given. */
 export async function fetchStarsForRepos(
   repoUrls: string[],
 ): Promise<Record<string, number | null>> {
-  const entries = await Promise.all(
-    repoUrls.map(async url => {
-      const key = repoPath(url) ?? url;
-      return [key, await fetchStars(url)] as const;
-    }),
-  );
+  const entries = await Promise.all(repoUrls.map(async url => [url, await fetchStars(url)] as const));
   return Object.fromEntries(entries);
 }
 

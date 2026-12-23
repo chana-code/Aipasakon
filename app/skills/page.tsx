@@ -6,7 +6,7 @@ import { SectionHead } from '@/components/news/SectionHead';
 import { STARTERS, loadSkills, groupByType, TYPE_META, TYPE_ORDER } from '@/lib/content/skills';
 import { THAI_SKILLS } from '@/lib/content/thai-skills';
 import { loadJobs } from '@/lib/content/use-cases';
-import { fetchStarsForRepos, repoPath } from '@/lib/content/github-stars';
+import { fetchStarsForRepos } from '@/lib/content/github-stars';
 import { PageHead } from '@/components/chrome/PageHead';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { collectionLd, faqLd } from '@/lib/seo/jsonld';
@@ -58,7 +58,7 @@ export default async function SkillsPage() {
     tagline: s.tagline,
     tags: s.tags,
     commandCount: s.commands.length,
-    stars: starsByRepo[repoPath(s.repo) ?? s.repo] ?? null,
+    stars: starsByRepo[s.repo] ?? null,
   }));
 
   // Only show type chips/sections that actually have tools, in canonical order.

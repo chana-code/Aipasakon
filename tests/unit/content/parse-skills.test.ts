@@ -28,9 +28,9 @@ commands:
 `;
 
 describe('TYPE_META', () => {
-  it('defines exactly the 4 tool types with Thai labels + blurbs', () => {
-    expect(Object.keys(TYPE_META)).toEqual(['cli', 'mcp', 'skill', 'resource']);
-    expect(TYPE_ORDER).toEqual(['cli', 'mcp', 'skill', 'resource']);
+  it('defines exactly the 5 tool types with Thai labels + blurbs', () => {
+    expect(Object.keys(TYPE_META).sort()).toEqual([...TYPE_ORDER].sort());
+    expect(TYPE_ORDER).toEqual(['skill', 'plugin', 'mcp', 'cli', 'resource']);
     for (const t of Object.values(TYPE_META)) {
       expect(t.label.length).toBeGreaterThan(0);
       expect(t.blurb.length).toBeGreaterThan(0);
