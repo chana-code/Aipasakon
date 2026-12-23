@@ -26,6 +26,13 @@ Create `content/blog/<slug>.mdx`:
 Home, topic pages, page numbers, related stories, sitemap and the share image update on the next build.
 A post also links itself to the guides it is about, through its title and tags (`match` in each guide).
 
+## Add or update a Claude use case
+
+`/claude` is the hub and `/claude/<slug>` is one line of work, written in `content/use-cases/<slug>.mdx`. Rules: `docs/USE-CASE-WRITING.md`. The same checker covers them.
+
+- **Anthropic changed a plan or feature:** edit `lib/content/claude-features.ts` once and move `FEATURES_CHECKED`. Every page takes its plan badge from there.
+- **Our own Thai skills** live in `content/thai-skills/<slug>/SKILL.md`, listed in `lib/content/thai-skills.ts`. `/skills/thai` serves each one as a ZIP built from that file, so an edit is live on the next deploy. Instructions only: no scripts, no links.
+
 ## Add or update a guide
 
 A guide answers one search question at `/guide/<slug>`. Rules and frontmatter: `docs/GUIDE-WRITING.md`.

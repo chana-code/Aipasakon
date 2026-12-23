@@ -10,7 +10,7 @@ Thai working professionals (25-45) who want to understand AI but are overwhelmed
 
 ## Product Purpose
 
-A Thai AI news site with sourced guides and a free course behind it. Search and AI assistants bring people to a guide that answers their question; news is the daily reason to come back; lessons, skills, labs and the glossary are the reason to stay. Structure follows beartai.com (founder decision, 2026-12-23); the voice, drawings and colors are our own. Success looks like a first-time visitor from Facebook finishing the story they came for, then opening a second page because it "feels made for me, not for engineers".
+A Thai AI news site with sourced guides and a free course behind it. Search and AI assistants bring people to a guide that answers their question; news is the daily reason to come back; Claude use cases, skills, lessons, labs and the glossary are the reason to stay. Structure follows beartai.com (founder decision, 2026-12-23); the voice, drawings and colors are our own. Success looks like a first-time visitor from Facebook finishing the story they came for, then opening a second page because it "feels made for me, not for engineers".
 
 ## Brand Personality
 

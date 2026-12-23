@@ -7,6 +7,7 @@ import { CORE_LEVELS } from '@/lib/content/levels';
 import { LABS } from '@/lib/lab/registry';
 import { TOPICS, topicHref } from '@/lib/content/topics';
 import { loadSkills } from '@/lib/content/skills';
+import { jobHref, loadJobs } from '@/lib/content/use-cases';
 
 export const dynamic = 'force-static';
 
@@ -22,7 +23,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/guide', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/curriculum', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/glossary', priority: 0.7, changeFrequency: 'monthly' },
-    { path: '/skills', priority: 0.7, changeFrequency: 'weekly' },
+    { path: '/skills', priority: 0.9, changeFrequency: 'weekly' },
+    { path: '/skills/thai', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/claude', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/blog', priority: 0.8, changeFrequency: 'daily' },
     { path: '/lab', priority: 0.7, changeFrequency: 'weekly' },
     { path: '/about', priority: 0.5, changeFrequency: 'monthly' },
@@ -82,6 +85,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.9,
     });
+  }
+
+  // What to use Claude for, by line of work
+  for (const job of await loadJobs()) {
+    entries.push({ url: absoluteUrl(jobHref(job)), lastModified: new Date(job.updated), changeFrequency: 'weekly', priority: 0.8 });
   }
 
   // Skill catalog detail pages — the site's main source of Google traffic

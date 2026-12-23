@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { Skills, TYPE_ORDER, groupByType } from '@/lib/content/skills';
+import { STARTERS, Skills, TYPE_ORDER, groupByType } from '@/lib/content/skills';
 
 const json = JSON.parse(
   readFileSync(path.resolve(process.cwd(), 'content/skills.json'), 'utf-8'),
@@ -24,9 +24,14 @@ describe('content/skills.json', () => {
     }
   });
 
-  it('covers at least 3 of the 4 tool types', () => {
+  it('has something in every type', () => {
     const used = new Set(json.map((s: { type: string }) => s.type));
-    expect(used.size).toBeGreaterThanOrEqual(3);
+    expect([...used].sort()).toEqual([...TYPE_ORDER].sort());
+  });
+
+  it('starter picks exist', () => {
+    const slugs = json.map((s: { slug: string }) => s.slug);
+    for (const s of STARTERS) expect(slugs).toContain(s.slug);
   });
 });
 

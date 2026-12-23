@@ -8,6 +8,7 @@ import { KIND_META, guideHref, loadAllGuides, loadGuide, postsForGuide } from '@
 import { bodyHeadings, headingId } from '@/lib/content/headings';
 import { Crumbs } from '@/components/chrome/Crumbs';
 import { CopyBlock } from '@/components/guide/CopyBlock';
+import { Faq, Sources } from '@/components/guide/Faq';
 import { GuideGrid } from '@/components/guide/GuideCards';
 import { PriceTable } from '@/components/guide/PriceTable';
 import { ShelfCard } from '@/components/news/PostCards';
@@ -132,33 +133,8 @@ export default async function GuidePage({ params }: Props) {
               <MDXRemote source={guide.body} components={components} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
             </div>
 
-            {guide.faq.length > 0 && (
-              <section className="mt-14">
-                <h2 id="faq" className="scroll-mt-[96px] text-[24px] font-bold text-fg md:text-[28px]">คำถามที่พบบ่อย</h2>
-                <div className="mt-3 divide-y divide-line">
-                  {guide.faq.map(f => (
-                    <div key={f.q} className="py-5">
-                      <h3 className="text-[18px] leading-[1.5] font-semibold text-fg">{f.q}</h3>
-                      <p className="mt-1.5 text-[16px] leading-[1.8] text-fg-2">{f.a}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {guide.sources.length > 0 && (
-              <section className="mt-12 border-t border-line pt-7">
-                <h2 className="text-[18px] font-bold text-fg">แหล่งอ้างอิง</h2>
-                <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] leading-[1.7] text-fg-3">
-                  {guide.sources.map(s => (
-                    <li key={s.url}>
-                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-fg-2 underline underline-offset-4 hover:text-accent">{s.title}</a>
-                      {' '}<span className="text-[13px]">{new URL(s.url).hostname.replace(/^www\./, '')}</span>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
+            <Faq items={guide.faq} />
+            <Sources items={guide.sources} />
           </div>
 
           <aside data-pagefind-ignore className="hidden h-fit lg:sticky lg:top-[96px] lg:block">

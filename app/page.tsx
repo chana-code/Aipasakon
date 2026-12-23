@@ -22,6 +22,9 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { collectionLd } from '@/lib/seo/jsonld';
 import { guideHref, loadAllGuides } from '@/lib/content/guides';
 import { GuideGrid } from '@/components/guide/GuideCards';
+import { JobPosters } from '@/components/claude/JobPosters';
+import { THAI_SKILLS } from '@/lib/content/thai-skills';
+import { loadJobs } from '@/lib/content/use-cases';
 
 export const metadata: Metadata = {
   title: { absolute: `${SITE.name}: ข่าว AI คู่มือ และบทเรียน AI ภาษาไทย` },
@@ -45,7 +48,7 @@ function dealer() {
 }
 
 export default async function HomePage() {
-  const [posts, chapters, skills, guides] = await Promise.all([loadAllPosts(), loadAllChapters(), loadSkills(), loadAllGuides()]);
+  const [posts, chapters, skills, guides, jobs] = await Promise.all([loadAllPosts(), loadAllChapters(), loadSkills(), loadAllGuides(), loadJobs()]);
   const topGuides = HOME_GUIDES.map(s => guides.find(g => g.slug === s)).filter(g => g !== undefined);
 
   // This page is rebuilt hourly on the server. If the posts cannot be read, fail so the
@@ -125,6 +128,11 @@ export default async function HomePage() {
         <section>
           <SectionHead title="Skill ยอดนิยม" href="/skills" note="เครื่องมือเสริมให้ AI เก่งขึ้น เรียงตามจำนวนดาวบน GitHub" />
           <SkillRanking skills={topSkills} />
+        </section>
+
+        <section>
+          <SectionHead title="ใช้ Claude ทำงาน" href="/claude" note="prompt ภาษาไทยแยกตามสายงาน ก๊อปไปใช้ได้วันนี้" />
+          <JobPosters jobs={jobs} extra={{ href: '/skills/thai', title: 'แจก Skill ไทย', note: `${THAI_SKILLS.length} ตัว ฟรี` }} />
         </section>
 
         <section>
