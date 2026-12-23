@@ -1,0 +1,86 @@
+{
+  "rate": { "thb": 34.06, "date": "2026-12-23", "source": "https://tradingeconomics.com/thailand/currency" },
+  "vendors": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "source": "https://chatgpt.com/th-TH/pricing/",
+      "checked": "2026-12-24",
+      "plans": [
+        { "name": "Free", "usd": 0, "thb": 0, "note": "", "gets": "แชตข้อความไม่จำกัด ส่วนไฟล์ รูป เสียง และการค้นคว้าเชิงลึกมีจำกัด" },
+        { "name": "Go", "usd": 8, "thb": 259, "note": "ราคาบาทจาก App Store ไทย อาจมีโฆษณา", "gets": "ส่งไฟล์ สร้างรูป และคุยเสียงได้มากกว่าแบบฟรี" },
+        { "name": "Plus", "usd": 20, "thb": 699, "note": "ราคาบาทจาก App Store ไทย", "gets": "โมเดลคิดลึกอย่าง GPT-6.3 ผู้ช่วย dot งาน agent ข้ามแอป และ Codex มากขึ้น" },
+        { "name": "Pro 100", "usd": 100, "thb": 3350, "note": "ราคาบาทจาก App Store ไทย", "gets": "โควตารายสัปดาห์มากกว่า Plus โมเดล Pro และ Skydive" },
+        { "name": "Pro 200", "usd": 200, "thb": 6990, "note": "ราคาบาทจาก App Store ไทย", "gets": "เหมือน Pro 100 แต่โควตามากขึ้น" },
+        { "name": "Pro 500", "usd": 500, "thb": 16490, "note": "ราคาบาทจาก App Store ไทย", "gets": "โควตามากที่สุดในแพ็กเกจส่วนตัว" },
+        { "name": "Business", "usd": 25, "thb": null, "note": "ต่อคน แบบ Standard ถ้าจ่ายรายปีตกเดือนละ $20", "gets": "พื้นที่ทำงานของทีม จัดการสมาชิกและบิลรวมที่เดียว" }
+      ]
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "source": "https://claude.com/pricing",
+      "checked": "2026-12-24",
+      "plans": [
+        { "name": "Free", "usd": 0, "thb": 0, "note": "", "gets": "แชต ค้นเว็บ ทำเอกสารและสไลด์ โควตาจำกัดทุก 5 ชั่วโมงและทุกสัปดาห์" },
+        { "name": "Pro", "usd": 20, "thb": null, "note": "ยังไม่รวมภาษี จ่ายรายปี $200 สมัครในแอป iPhone ฿699", "gets": "โควตามากขึ้น โมเดล Opus, Claude Code และ Claude Duet" },
+        { "name": "Max", "usd": 100, "thb": null, "note": "ยังไม่รวมภาษี สมัครในแอป iPhone ฿4,990", "gets": "โควตา 5 เท่าของ Pro และใช้โมเดล Fable ได้" },
+        { "name": "Ultra", "usd": 200, "thb": null, "note": "ยังไม่รวมภาษี สมัครในแอป iPhone ฿9,990", "gets": "โควตารายสัปดาห์ 10 เท่าของ Pro บัญชีที่ยืนยันแล้วไม่มีเพดาน 5 ชั่วโมง" },
+        { "name": "Team", "usd": 25, "thb": null, "note": "ต่อคน แบบ Standard เริ่ม 2 คน ยังไม่รวมภาษี ถ้าจ่ายรายปีตกเดือนละ $20", "gets": "โควตาต่อคนมากกว่า Pro บิลรวม และไม่เอาข้อมูลไปฝึกโมเดลเป็นค่าเริ่มต้น" }
+      ]
+    },
+    {
+      "id": "gemini",
+      "name": "Google",
+      "source": "https://gemini.google/th/subscriptions/?hl=th",
+      "checked": "2026-12-24",
+      "plans": [
+        { "name": "Gemini ฟรี", "usd": 0, "thb": 0, "note": "พื้นที่เก็บข้อมูล 15 GB", "gets": "แชต สร้างรูป Deep Research และ Canvas ระบบเลือกโมเดลให้" },
+        { "name": "AI Plus", "usd": null, "thb": 189, "note": "พื้นที่เก็บข้อมูล 400 GB", "gets": "โควตา 2 เท่าของแบบฟรี เลือกโมเดล Helium ได้ และสร้างวิดีโอได้" },
+        { "name": "AI Pro", "usd": null, "thb": 750, "note": "พื้นที่เก็บข้อมูล 5 TB", "gets": "โควตา 4 เท่าของแบบฟรี โมเดล Neon และ Gemini ในเอกสาร ชีต สไลด์" },
+        { "name": "AI Ultra 5x", "usd": null, "thb": 3500, "note": "พื้นที่เก็บข้อมูล 20 TB", "gets": "โควตา 5 เท่าของ AI Pro และโมเดล Carbon" },
+        { "name": "AI Ultra 20x", "usd": null, "thb": 7500, "note": "พื้นที่เก็บข้อมูล 30 TB", "gets": "โควตา 20 เท่าของ AI Pro และโมเดล Carbon" },
+        { "name": "Workspace Business Standard", "usd": 16.8, "thb": null, "note": "ต่อคน แบบยืดหยุ่น ยังไม่รวมภาษี สัญญารายปีตกเดือนละ $14 ดูราคาที่ workspace.google.com", "gets": "อีเมลโดเมนบริษัท พร้อม Gemini ใน Gmail เอกสาร และ Meet" }
+      ]
+    },
+    {
+      "id": "copilot",
+      "name": "Microsoft",
+      "source": "https://www.microsoft.com/th-th/microsoft-365-copilot/pricing/individuals",
+      "checked": "2026-12-24",
+      "plans": [
+        { "name": "Copilot ฟรี", "usd": 0, "thb": 0, "note": "", "gets": "แชตกับ Copilot ได้ในโควตาจำกัด" },
+        { "name": "365 Personal", "usd": null, "thb": 299, "note": "จ่ายรายปี ฿2,999", "gets": "Word, Excel, PowerPoint, Outlook ที่มี Copilot และพื้นที่ 1 TB สำหรับ 1 คน" },
+        { "name": "365 Family", "usd": null, "thb": 369, "note": "จ่ายรายปี ฿3,699 ใช้ร่วมได้ 6 คน แต่สิทธิ์ AI เป็นของเจ้าของแพ็กเกจคนเดียว", "gets": "ชุดแอป Office สำหรับทั้งบ้าน" },
+        { "name": "365 Premium", "usd": null, "thb": 749, "note": "จ่ายรายปี ฿7,499 สิทธิ์ AI เป็นของเจ้าของแพ็กเกจคนเดียว", "gets": "ใช้ Copilot ได้มากกว่า Personal และมี agent สำหรับค้นคว้าและวิเคราะห์" },
+        { "name": "365 Pro", "usd": null, "thb": 3699, "note": "จ่ายรายเดือนเท่านั้น", "gets": "โควตา Copilot สูงสุดในแพ็กเกจส่วนตัว และพื้นที่รวม 5 TB" },
+        { "name": "365 Copilot Business", "usd": 25.2, "thb": null, "note": "ต่อคน ยังไม่รวมภาษี สัญญารายปีตกเดือนละ $21 (ปีแรกลดเหลือ $18 ถึง 31 ธ.ค. 2026)", "gets": "Copilot สำหรับธุรกิจ ไม่รวมตัวแอป Word และ Excel" }
+      ]
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "source": "https://www.perplexity.ai/hub/pricing",
+      "checked": "2026-12-24",
+      "plans": [
+        { "name": "Free", "usd": 0, "thb": 0, "note": "", "gets": "ค้นแบบพื้นฐานแทบไม่จำกัด Pro Search วันละ 3 ครั้ง" },
+        { "name": "Pro", "usd": 20, "thb": null, "note": "จ่ายรายปี $200", "gets": "Pro Search มากขึ้น เลือกโมเดลขั้นสูง สร้างรูปและไฟล์ได้" },
+        { "name": "Max", "usd": 200, "thb": null, "note": "จ่ายรายปี $2,000 เฉพาะบนเว็บ", "gets": "โควตาค้นคว้าและสร้างไฟล์สูงสุดในแพ็กเกจส่วนตัว" },
+        { "name": "Enterprise Pro", "usd": 40, "thb": null, "note": "ต่อคน จ่ายรายปี $400", "gets": "จัดการสมาชิก ค้นไฟล์ภายในทีม และไม่เอาข้อมูลไปฝึกโมเดล" }
+      ]
+    },
+    {
+      "id": "grok",
+      "name": "Grok",
+      "source": "https://grok.com/plans",
+      "checked": "2026-12-24",
+      "plans": [
+        { "name": "Free", "usd": 0, "thb": 0, "note": "", "gets": "ใช้ได้ในโควตาจำกัด" },
+        { "name": "Plus", "usd": 8, "thb": null, "note": "ยังไม่รวมภาษี จ่ายรายปี $80", "gets": "แชต เสียง และสร้างภาพ พร้อมเครื่องหมายยืนยันบน X" },
+        { "name": "Premium", "usd": 30, "thb": null, "note": "ยังไม่รวมภาษี จ่ายรายปี $300", "gets": "โควตา 4 เท่าของ Plus โมเดลรุ่นล่าสุด และหน้าฟีดบน X ส่วนใหญ่ไม่มีโฆษณา" },
+        { "name": "Super", "usd": 100, "thb": null, "note": "ยังไม่รวมภาษี จ่ายรายปี $1,000", "gets": "โควตา 15 เท่าของ Plus" },
+        { "name": "Ultra", "usd": 200, "thb": null, "note": "ยังไม่รวมภาษี จ่ายรายปี $2,000", "gets": "โควตา 50 เท่าของ Plus และโมเดลแชตที่แรงที่สุด" }
+      ]
+    }
+  ]
+}
