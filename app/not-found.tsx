@@ -19,10 +19,13 @@ export default async function NotFound() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/art/ong-think.webp" alt="" className="mx-auto max-h-[340px] w-full object-contain object-bottom" />
       </section>
-      <section className="mt-14 md:mt-16">
-        <SectionHead title="ข่าวล่าสุด" href="/blog" />
-        <LeadAndRows posts={latest} />
-      </section>
+      {/* Pages rendered on request may not have the post files beside them. */}
+      {latest.length > 0 && (
+        <section className="mt-14 md:mt-16">
+          <SectionHead title="ข่าวล่าสุด" href="/blog" />
+          <LeadAndRows posts={latest} />
+        </section>
+      )}
     </div>
   );
 }
