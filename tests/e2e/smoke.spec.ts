@@ -25,6 +25,20 @@ test('carousel dots change the story on stage', async ({ page }) => {
   await expect(stage).not.toHaveText(before ?? '');
 });
 
+test('skill star counts on home match the skills page', async ({ page }) => {
+  await page.goto('/');
+  const ranked = await page.locator('main ol a[href^="/skills/"]').evaluateAll(as =>
+    as.map(a => ({ href: a.getAttribute('href')!, stars: a.textContent!.match(/([\d.]+k?)ดาวบน GitHub/)![1] })),
+  );
+  expect(ranked).toHaveLength(6);
+  await page.goto('/skills');
+  for (const { href, stars } of ranked) {
+    // The card is the nearest ancestor of its link that also carries the star badge.
+    const card = page.locator('main div', { has: page.locator(`a[href="${href}"]`) }).filter({ has: page.locator('[title$="stars บน GitHub"]') }).last();
+    await expect(card.locator('[title$="stars บน GitHub"]').first(), href).toHaveText(stars!);
+  }
+});
+
 test('news index pages through every story', async ({ page }) => {
   await page.goto('/blog');
   await expect(page.locator('h1')).toHaveText('ข่าว AI');

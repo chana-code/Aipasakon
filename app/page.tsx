@@ -6,7 +6,7 @@ import { getTopic, postLabel, postsInTopic, topicHref } from '@/lib/content/topi
 import { loadAllChapters } from '@/lib/content/chapters';
 import { CORE_LEVELS } from '@/lib/content/levels';
 import { loadSkills } from '@/lib/content/skills';
-import { repoPath, snapshotStars } from '@/lib/content/github-stars';
+import { fetchStarsForRepos, repoPath } from '@/lib/content/github-stars';
 import { LABS } from '@/lib/lab/registry';
 import { HeroCarousel } from '@/components/news/HeroCarousel';
 import { PostCover } from '@/components/news/Cover';
@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/', languages: { 'th-TH': '/' } },
 };
 
+// Star counts come from the same hourly source as /skills, so the two pages agree.
+export const revalidate = 3600;
+
 /** Hands out posts section by section so the same story never appears twice on the page. */
 function dealer() {
   const used = new Set<string>();
@@ -37,6 +40,11 @@ function dealer() {
 
 export default async function HomePage() {
   const [posts, chapters, skills] = await Promise.all([loadAllPosts(), loadAllChapters(), loadSkills()]);
+
+  // This page is rebuilt hourly on the server. If the posts cannot be read, fail so the
+  // last good version stays up instead of being replaced by a home page with no news.
+  if (posts.length === 0) throw new Error('Home page: no posts found in content/blog');
+  const starsByRepo = await fetchStarsForRepos(skills.map(s => s.repo));
 
   const agent = getTopic('agent')!;
   const safety = getTopic('safety')!;
@@ -51,7 +59,7 @@ export default async function HomePage() {
 
   const counts = Object.fromEntries(CORE_LEVELS.map(l => [l, chapters.filter(c => c.level === l).length]));
   const topSkills = skills
-    .map(skill => ({ skill, stars: snapshotStars(repoPath(skill.repo) ?? skill.repo) ?? 0 }))
+    .map(skill => ({ skill, stars: starsByRepo[repoPath(skill.repo) ?? skill.repo] ?? 0 }))
     .sort((a, b) => b.stars - a.stars)
     .slice(0, 6);
 
