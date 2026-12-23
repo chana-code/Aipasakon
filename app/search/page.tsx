@@ -1,6 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 import { PageHead } from '@/components/chrome/PageHead';
+import { cleanResultUrl } from '@/lib/search/result-url';
 
 type PagefindUI = { triggerSearch: (term: string) => void };
 
@@ -19,6 +20,7 @@ export default function SearchPage() {
         element: '#search',
         showImages: false,
         showSubResults: false,
+        processResult: (result: { url: string }) => ({ ...result, url: cleanResultUrl(result.url) }),
         translations: {
           placeholder: 'พิมพ์คำที่อยากหา',
           clear_search: 'ล้าง',

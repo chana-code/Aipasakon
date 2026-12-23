@@ -90,6 +90,20 @@ test('header search carries the words to the search page', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText('ค้นหา');
 });
 
+test('search results open real pages', async ({ page, request }) => {
+  // The index is a build product; `npm run dev` on a fresh clone does not have one.
+  const index = await request.get('/pagefind/pagefind-ui.js');
+  test.skip(index.status() !== 200, 'run `npm run build` first to create the search index');
+  await page.goto('/search?q=Gemini');
+  const links = page.locator('.pagefind-ui__result-link');
+  await expect(links.first()).toBeVisible();
+  for (const href of await links.evaluateAll(as => as.map(a => a.getAttribute('href')!))) {
+    expect((await request.get(href)).status(), href).toBe(200);
+  }
+  await links.first().click();
+  await expect(page.locator('h1')).toContainText('Gemini');
+});
+
 test('share card renders for a news cover', async ({ request }) => {
   const res = await request.get(`/og?art=ong-think&color=coral&title=${encodeURIComponent('แชตกับ AI\nกลายเป็นโฆษณา')}`);
   expect(res.status()).toBe(200);
