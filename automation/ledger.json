@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 368,
+  "rotationIndex": 369,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3951,6 +3951,17 @@
       "postId": "122132719377259159",
       "card": "automation/runs/2026-12-24-news-1800-google-far-fewer-clicks/card.png",
       "angle": "TechCrunch (Perez 21 ธ.ค. 20:14Z) + The Verge (Weatherbed 22 ธ.ค., RSS 17:33Z) + SER 20 ธ.ค. + ต้นฉบับ Google Cloud 15 ธ.ค. จาก Wayback (curl ได้หมด). มุม = เจ้าของเว็บ/SME: อะไรที่ Google พูดจริง vs ยังเถียงกัน + เช็ก Search Console + คู่มือ Search Central (Business Profile, non-commodity content, llms.txt ไม่ใช้) + สวิตช์ Search generative AI (ทั่วโลก 31 ส.ค. 2026). ความซื่อตรง: โพสต์พูดถึง AI answer engines โดยรวม ไม่มีตัวเลข เป็นโพสต์ขายคลาวด์ Google ถอนแล้ว; Pew = สหรัฐฯ มี.ค. 2025 Google ไม่ยอมรับ. อุปมาแผงหนังสือ/ตัวอย่างช่างแอร์/วิธีอ่าน impressions-clicks/คำแนะนำเปิดสวิตช์ไว้ = ของเรา. ความสด ณ slot ~42 ชม. จาก RSS ของ The Verge, ~63 ชม. จาก TechCrunch"
+    },
+    {
+      "date": "2026-12-23",
+      "track": "knowledge",
+      "subject": "reading-your-data",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-25T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/reading-your-data",
+      "postId": "122132719431259159",
+      "card": "automation/runs/2026-12-25-knowledge-0800-login-vs-row-rules/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 27 ก.ย. = โครงร่างข้อมูล 4 ส่วน + ฟีเจอร์คือการกระทำบนข้อมูล + วาดบนกระดาษ; และข่าว 26 ก.ย. = UpGuard ฐานข้อมูล Supabase หลุด) = ล็อกอินไม่เท่ากับแยกข้อมูล: 'ของฉัน' คือการหยิบเฉพาะแถวที่เป็นของฉัน, กรองบนหน้าจอ vs กฎที่ฐานข้อมูล (RLS), อุปมาตู้เอกสารที่รู้ว่าใครยืนอยู่ = จากบท. ตัวอย่างร้านรับออเดอร์ + ทดสอบสองบัญชี + prompt ขอดูกฎจริง = ของเรา; กลไก RLS ตรวจกับ Supabase docs 2026-12-23. เลือกเพราะบทใช้ครั้งเดียวตั้งแต่ ก.ย."
     }
   ]
 }
