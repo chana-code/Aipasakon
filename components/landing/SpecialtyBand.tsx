@@ -1,6 +1,7 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useReduced } from './useReduced';
 import { useEffect, useState } from 'react';
 
 const LABEL = 'ผมถนัด';
@@ -12,7 +13,7 @@ const PHRASES = [
 ];
 
 export function SpecialtyBand() {
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -30,7 +31,7 @@ export function SpecialtyBand() {
   };
 
   return (
-    <section className="border-y border-[#E8E2D4] bg-[#FBF9F4]">
+    <section className="border-b border-line">
       <div
         data-rotating-band
         data-paused={paused ? 'true' : 'false'}
@@ -41,14 +42,14 @@ export function SpecialtyBand() {
         onMouseLeave={resume}
         onFocus={pause}
         onBlur={handleBlur}
-        className="mx-auto flex max-w-[1200px] flex-col items-start gap-2 px-6 py-12 outline-none focus-visible:ring-2 focus-visible:ring-[#14B5AB] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FBF9F4] md:flex-row md:items-baseline md:gap-6 md:py-16"
+        className="mx-auto flex max-w-[1200px] flex-col items-start gap-2 px-6 py-10 outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-page md:flex-row md:items-baseline md:gap-6 md:py-12"
       >
-        <span className="text-[15px] font-medium uppercase tracking-[0.2em] text-[#00143C]/45">
+        <span className="text-[17px] font-medium text-fg-2">
           {LABEL}
         </span>
         <div className="relative h-[44px] overflow-hidden md:h-[60px]">
           {reduce ? (
-            <span data-phrase className="block text-[30px] font-bold text-[#14B5AB] md:text-[44px]">
+            <span data-phrase className="block text-[30px] font-bold text-accent md:text-[44px]">
               {PHRASES[0]}
             </span>
           ) : (
@@ -56,7 +57,7 @@ export function SpecialtyBand() {
               <motion.span
                 key={i}
                 data-phrase
-                className="block text-[30px] font-bold text-[#14B5AB] md:text-[44px]"
+                className="block text-[30px] font-bold text-accent md:text-[44px]"
                 initial={{ y: 40, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -40, opacity: 0 }}

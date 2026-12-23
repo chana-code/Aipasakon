@@ -6,7 +6,7 @@ export function MobileCurriculumDrawer({ children }: { children: React.ReactNode
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="lg:hidden" style={{ marginBottom: open ? 16 : 0 }}>
+    <div className="lg:hidden" style={{ marginBottom: 20 }}>
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
@@ -17,9 +17,9 @@ export function MobileCurriculumDrawer({ children }: { children: React.ReactNode
           gap: 8,
           padding: "10px 16px",
           width: "100%",
-          background: "var(--card)",
+          background: "var(--bg-card)",
           border: "1px solid var(--line)",
-          borderRadius: 6,
+          borderRadius: 12,
           cursor: "pointer",
           fontFamily: "var(--font-thai)",
           fontSize: 14,
@@ -28,8 +28,7 @@ export function MobileCurriculumDrawer({ children }: { children: React.ReactNode
           transition: "background 140ms",
         }}
       >
-        <span style={{ fontSize: 16 }}>📖</span>
-        <span style={{ flex: 1, textAlign: "left" }}>สารบัญ (Curriculum)</span>
+        <span style={{ flex: 1, textAlign: "left" }}>บทเรียนทั้งหมด</span>
         <svg
           width="16"
           height="16"
@@ -48,12 +47,12 @@ export function MobileCurriculumDrawer({ children }: { children: React.ReactNode
         <div
           id="mobile-curriculum-panel"
           role="navigation"
-          aria-label="Curriculum navigation"
+          aria-label="บทเรียนทั้งหมด"
           style={{
             marginTop: 8,
             border: "1px solid var(--line)",
-            borderRadius: 6,
-            background: "var(--paper)",
+            borderRadius: 12,
+            background: "var(--bg-page)",
             maxHeight: "60vh",
             overflowY: "auto",
             WebkitOverflowScrolling: "touch",

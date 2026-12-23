@@ -5,6 +5,7 @@ import { loadAllPosts } from '@/lib/content/blog';
 import { loadAllVideos } from '@/lib/content/videos';
 import { CORE_LEVELS } from '@/lib/content/levels';
 import { LABS } from '@/lib/lab/registry';
+import { TOPICS, topicHref } from '@/lib/content/topics';
 import { loadSkills } from '@/lib/content/skills';
 
 export const dynamic = 'force-static';
@@ -17,11 +18,11 @@ export const dynamic = 'force-static';
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
-    { path: '/', priority: 1.0, changeFrequency: 'weekly' },
+    { path: '/', priority: 1.0, changeFrequency: 'daily' },
     { path: '/curriculum', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/glossary', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/skills', priority: 0.7, changeFrequency: 'weekly' },
-    { path: '/blog', priority: 0.7, changeFrequency: 'weekly' },
+    { path: '/blog', priority: 0.8, changeFrequency: 'daily' },
     { path: '/lab', priority: 0.7, changeFrequency: 'weekly' },
     { path: '/videos', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/about', priority: 0.5, changeFrequency: 'monthly' },
@@ -54,6 +55,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
   } catch { /* content may be absent in some build contexts */ }
+
+  // News topics
+  for (const topic of TOPICS) {
+    entries.push({ url: absoluteUrl(topicHref(topic)), changeFrequency: 'weekly', priority: 0.6 });
+  }
 
   // Blog posts
   try {

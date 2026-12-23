@@ -27,7 +27,7 @@ test.describe('auth pages', () => {
 
   test('signup page has link to login', async ({ page }) => {
     await page.goto('/signup');
-    const loginLink = page.locator('a[href*="/login"]');
+    const loginLink = page.locator('main a[href*="/login"]');
     await expect(loginLink).toBeVisible();
   });
 

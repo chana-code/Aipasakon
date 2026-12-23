@@ -14,7 +14,7 @@ const TOOLS = [
 export function ToolStrip() {
   return (
     <div className="relative z-10 mt-9">
-      <p className="mb-3 text-center text-[12px] font-medium text-[#00143C]/50">
+      <p className="mb-3 text-center text-[14px] font-medium text-ink">
         เครื่องมือที่ผมใช้
       </p>
       <div className="flex flex-wrap items-center justify-center gap-2.5">
@@ -22,7 +22,7 @@ export function ToolStrip() {
           <div
             key={tool.name}
             title={tool.name}
-            className="flex h-[52px] w-[52px] items-center justify-center rounded-[10px] border border-[#00143C]/10 bg-white p-2.5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#00143C]/20 hover:shadow-md"
+            className="flex h-[52px] w-[52px] items-center justify-center rounded-[10px] bg-white p-2.5"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

@@ -62,7 +62,7 @@ export function BookmarkButton({ chapterSlug }: BookmarkButtonProps) {
         cursor: loading ? 'not-allowed' : 'pointer',
         fontSize: 18,
         lineHeight: 1,
-        color: isBookmarked ? 'var(--teal-600)' : 'var(--fg-3)',
+        color: isBookmarked ? 'var(--accent)' : 'var(--fg-3)',
         opacity: loading ? 0.6 : 1,
         transition: 'color 0.15s, border-color 0.15s',
       }}

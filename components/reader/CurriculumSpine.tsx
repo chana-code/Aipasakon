@@ -3,10 +3,10 @@ import type { Chapter } from '@/lib/content/chapters';
 import { LEVELS, LEVEL_META, levelsInGroup } from '@/lib/content/levels';
 
 const STATUS_COLOR: Record<string, string> = {
-  stub:     '#94896E',
-  drafting: '#C18A2E',
-  reviewed: '#14B5AB',
-  stable:   '#2A7A3F',
+  stub:     '#A79C80',
+  drafting: 'var(--poster-sun)',
+  reviewed: 'var(--accent)',
+  stable:   'var(--ok)',
 };
 
 export function CurriculumSpine({
@@ -32,11 +32,11 @@ export function CurriculumSpine({
         width: 256,
         padding: "32px 18px 64px 4px",
         borderRight: "1px solid var(--line)",
-        background: "var(--paper)",
+        background: "var(--bg-page)",
         overflowY: "auto",
-        height: "calc(100vh - 4rem)",
+        height: "calc(100vh - 72px)",
         position: "sticky",
-        top: "4rem",
+        top: 72,
       }}
     >
       {!isMobile && (
@@ -46,8 +46,8 @@ export function CurriculumSpine({
             fontFamily: "var(--font-display)",
             fontSize: 18,
             fontWeight: 700,
-            color: "var(--teal-600)",
-          }}>หลักสูตร</h3>
+            color: "var(--accent)",
+          }}>บทเรียน</h3>
           <p style={{
             margin: "2px 0 0",
             fontFamily: "var(--font-latin)",
@@ -72,7 +72,7 @@ export function CurriculumSpine({
                 height: 18,
                 borderRadius: 4,
                 background: m.color,
-                color: "#fff",
+                color: "var(--ink)",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -87,7 +87,7 @@ export function CurriculumSpine({
                 letterSpacing: "0.04em",
                 textTransform: "uppercase",
                 color: "var(--fg-2)",
-              }}>{m.label}</span>
+              }}>{m.label_th}</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
               {items.map(c => {
@@ -102,10 +102,10 @@ export function CurriculumSpine({
                       gap: 8,
                       padding: isMobile ? "10px 12px 10px 14px" : "5px 10px 5px 12px",
                       minHeight: isMobile ? 44 : undefined,
-                      borderRadius: 4,
+                      borderRadius: 6,
                       borderLeft: on ? `2px solid ${m.color}` : "2px solid transparent",
                       marginLeft: -2,
-                      background: on ? "var(--teal-50)" : "transparent",
+                      background: on ? "var(--bg-sunk)" : "transparent",
                       color: on ? "var(--fg-1)" : "var(--fg-2)",
                       fontFamily: "var(--font-thai)",
                       fontSize: 13.5,

@@ -1,98 +1,67 @@
 /* ──────────────────────────────────────────────────────────────
    AI ภาษาคน — Design Tokens
-   Textbook-style reading interface · Thai-first
+   News-portal interface · dark navy · Thai-first
+   See DESIGN.md for the reasoning behind every value here.
    ────────────────────────────────────────────────────────────── */
 
-/* ── FONTS ─────────────────────────────────────────────────────
-   Prompt           — universal typeface (Thai + Latin), all text:
-                      display/hero headings, body, UI labels, data.
-                      Geometric Thai-first sans by Cadson Demak.
-   JetBrains Mono   — code blocks, inline code, file paths (monospace
-                      kept for code alignment).
-   All loaded from Google Fonts CDN. If offline copies are needed,
-   drop .woff2 files into fonts/ and override @font-face.
-   ────────────────────────────────────────────────────────────── */
 :root {
+  color-scheme: dark;
 
-  /* ── COLOR · BRAND ──────────────────────────────────────────
-     Sampled from the circular logo. Navy is the textbook ink;
-     teal is the single accent (links, level markers, the
-     Surface/Deeper/Formal toggle). Use teal sparingly — calm
-     credibility is the point.
+  /* ── COLOR · INK ────────────────────────────────────────────
+     The brand navy from the logo. On this dark site it is the ink
+     that sits ON TOP of accent, poster and paper surfaces.
      ────────────────────────────────────────────────────────── */
-  --navy-900:  #00143C;   /* primary ink — body text, headings */
-  --navy-800:  #0A2150;   /* slightly lifted ink */
-  --navy-700:  #1E3463;   /* secondary text on light bg */
-  --navy-600:  #5B6577;   /* tertiary text, captions — warmer muted */
-  --navy-500:  #6376A0;   /* muted/disabled */
+  --ink:        #00143C;
 
-  --teal-700:  #006B7A;   /* link hover, pressed state */
-  --teal-600:  #00958F;   /* link, active state */
-  --teal-500:  #14B5AB;   /* primary accent — buttons, level markers */
-  --teal-400:  #4BC9C0;   /* accent on dark, decorative */
-  --teal-100:  #D6F3F0;   /* tinted callout backgrounds */
-  --teal-50:   #EAF8F6;   /* subtle wash, hover background */
+  /* ── COLOR · SURFACES (navy, darkest to lightest) ─────────── */
+  --bg-page:    #060E24;   /* page */
+  --bg-card:    #0F1B3B;   /* cards, panels, inputs */
+  --bg-sunk:    #182852;   /* raised chips, hover, code */
+  --line:       #24345F;   /* hairlines */
+  --line-2:     #3A4D80;   /* stronger borders, input outline */
 
-  /* ── COLOR · NEUTRAL (warm gray, for reading) ───────────────
-     Page bg is a warm off-white — easier on the eye for long
-     prose than pure #FFF. Card bg is true white so reading
-     surfaces "lift" slightly off the page.
+  /* ── COLOR · TEXT ─────────────────────────────────────────── */
+  --fg-1:       #F3F6FC;   /* headings, primary text */
+  --fg-2:       #C6CFE3;   /* body copy, summaries */
+  --fg-3:       #94A1C0;   /* dates, captions */
+
+  /* ── COLOR · ACCENT (teal, brightened for dark) ───────────── */
+  --accent:       #2FD6C9;
+  --accent-hover: #83EEE5;
+  --accent-wash:  #0E2F45; /* active row, selected chip */
+  --on-accent:    var(--ink);
+  --fg-link:       var(--accent);
+  --fg-link-hover: var(--accent-hover);
+
+  /* ── COLOR · POSTER ─────────────────────────────────────────
+     Flat fields behind cover art. Always paired with --ink text.
      ────────────────────────────────────────────────────────── */
-  --paper:     #FBF9F4;   /* page background — warm off-white */
-  --paper-2:   #F4F1E9;   /* sunken / sidebar */
-  --card:      #FFFFFF;   /* card / reading surface */
-  --line:      #E8E2D4;   /* hairline borders */
-  --line-2:    #D6CFBE;   /* stronger borders, dividers */
-  --line-ink:  #00143C18; /* navy hairline at 9% — fine rules */
+  --poster-teal:  #2FD6C9;
+  --poster-sun:   #FFCF4A;
+  --poster-coral: #FF8466;
+  --poster-sky:   #86BCFF;
+  --poster-leaf:  #95DE8C;
+  --poster-blush: #FFB6C8;
+  --poster-paper: #F4EEE0;
 
-  /* ── COLOR · LEVEL TAGS ─────────────────────────────────────
-     Each curriculum level has a subtle color so a reader always
-     knows where they are. Used as a 3px left-edge or a chip
-     tint — never as a full background.
-     ────────────────────────────────────────────────────────── */
-  --level-1:   #14B5AB;   /* Foundations  — teal */
-  --level-2:   #2D7CD6;   /* Using AI     — blue */
-  --level-3:   #B45A1A;   /* Building     — burnt orange */
-  --level-4:   #7A3FA0;   /* Advanced     — plum */
+  /* ── COLOR · LEVEL TAGS (same hues as the posters) ────────── */
+  --level-1:   var(--poster-teal);
+  --level-2:   var(--poster-sky);
+  --level-3:   var(--poster-coral);
+  --level-4:   var(--poster-blush);
+  --level-5:   var(--poster-leaf);
 
-  /* ── COLOR · STATUS BADGES ──────────────────────────────────
-     Note maturity: stub → drafting → reviewed → stable.
-     Honesty about maturity is on-brand.
-     ────────────────────────────────────────────────────────── */
-  --status-stub:      #94896E;   /* dust */
-  --status-drafting:  #C18A2E;   /* amber */
-  --status-reviewed:  #14B5AB;   /* brand teal */
-  --status-stable:    #2A7A3F;   /* forest */
+  /* ── COLOR · FEEDBACK ─────────────────────────────────────── */
+  --ok:        #95DE8C;
+  --ok-bg:     #12302E;
+  --danger:    #FF9C85;
+  --danger-bg: #35172A;
 
   /* ── COLOR · MARK (teacher's yellow) ────────────────────────
-     Yellow highlight for TL;DR boxes, key-term underlines, and
-     important callouts. A reading aid, not a UI color.
+     TL;DR boxes and quotes only. A reading aid, not a UI color.
      ────────────────────────────────────────────────────────── */
-  --mark:        #E8C547;   /* border accent */
-  --mark-bg:     #FDF6E0;   /* box fill */
-  --mark-border: #E8D9A0;   /* subtle border */
-
-  /* ── COLOR · SEMANTIC ───────────────────────────────────────
-     Everyday tokens. Prefer these over raw scale values in
-     component code.
-     ────────────────────────────────────────────────────────── */
-  --fg-1:      var(--navy-900);  /* primary text */
-  --fg-2:      var(--navy-700);  /* secondary text */
-  --fg-3:      var(--navy-600);  /* meta, captions */
-  --fg-muted:  var(--navy-500);  /* disabled, placeholders */
-  --fg-link:   var(--teal-600);
-  --fg-link-hover: var(--teal-700);
-  --fg-on-accent: #FFFFFF;
-
-  --bg-page:   var(--paper);
-  --bg-sunk:   var(--paper-2);
-  --bg-card:   var(--card);
-  --bg-tint:   var(--teal-50);
-
-  --border:    var(--line);
-  --border-strong: var(--line-2);
-  --accent:    var(--teal-500);
-  --accent-ink:var(--teal-700);
+  --mark:        #FFCF4A;
+  --mark-bg:     #1E2033;
 
   /* ── TYPOGRAPHY · FAMILIES ──────────────────────────────────
      Prompt is a single Thai-first geometric sans covering both
@@ -111,7 +80,7 @@
      Thai readability — non-negotiable.
      ────────────────────────────────────────────────────────── */
   --t-display: 52px;  --lh-display: 1.15;
-  --t-h1:      40px;  --lh-h1:      1.2;
+  --t-h1:      40px;  --lh-h1:      1.3;
   --t-h2:      28px;  --lh-h2:      1.3;
   --t-h3:      21px;  --lh-h3:      1.4;
   --t-h4:      17px;  --lh-h4:      1.5;
@@ -145,20 +114,17 @@
   --col-page:   1200px;    /* page max */
 
   /* ── RADIUS ─────────────────────────────────────────────────
-     Restrained. Textbook chrome doesn't bubble. Pills only for
-     status badges and chips.
+     Media-site rounding: covers and cards 14px, controls pill.
      ────────────────────────────────────────────────────────── */
-  --r-1: 4px;
-  --r-2: 6px;
-  --r-3: 10px;
+  --r-1: 6px;
+  --r-2: 10px;
+  --r-3: 14px;
   --r-pill: 999px;
 
-  /* ── SHADOW ─────────────────────────────────────────────────
-     One quiet shadow for popovers (glossary hover, ToC fly-out).
-     Cards use border, not shadow.
+  /* ── FOCUS ──────────────────────────────────────────────────
+     No drop shadows: on navy, lift comes from a lighter surface.
      ────────────────────────────────────────────────────────── */
-  --shadow-pop:  0 1px 2px rgba(0,20,60,0.04), 0 8px 24px rgba(0,20,60,0.08);
-  --shadow-focus:0 0 0 3px rgba(20,181,171,0.32);
+  --focus: var(--accent-hover);
 
   /* ── MOTION ─────────────────────────────────────────────────
      Calm. No bounces. ~140ms for most state changes.
@@ -166,6 +132,36 @@
   --ease:      cubic-bezier(.2,.6,.2,1);
   --dur-fast:  120ms;
   --dur:       180ms;
+}
+
+/* ── PAPER SCOPE ──────────────────────────────────────────────
+   Flips every token to ink-on-white for the parts that sit on a
+   light surface: lead cards, and embedded light-themed tools.
+   ────────────────────────────────────────────────────────────── */
+.on-paper {
+  color-scheme: light;
+  --bg-page:   #FBF9F4;
+  --bg-card:   #FFFFFF;
+  --bg-sunk:   #F4F1E9;
+  --line:      #E8E2D4;
+  --line-2:    #D6CFBE;
+  --fg-1:      var(--ink);
+  --fg-2:      #2C3E66;
+  --fg-3:      #5B6577;
+  --accent:       #007A78;
+  --accent-hover: #00595C;
+  --accent-wash:  #EAF8F6;
+  --on-accent:    #FFFFFF;
+  --fg-link:       var(--accent);
+  --fg-link-hover: var(--accent-hover);
+  --focus:         var(--accent);
+  --mark-bg:   #FDF6E0;
+  --ok:        #1F7A3A;
+  --ok-bg:     #F0FDF4;
+  --danger:    #B42318;
+  --danger-bg: #FEF2F2;
+  background: var(--bg-card);
+  color: var(--fg-1);
 }
 
 /* ── RESPONSIVE · MOBILE ──────────────────────────────────── */
@@ -192,7 +188,12 @@
   }
 }
 
-/* ── BASE ──────────────────────────────────────────────────── */
+/* ── BASE + SEMANTIC TYPE ─────────────────────────────────────
+   Kept in the `base` layer so Tailwind utilities (text-*, leading-*)
+   can override them. Unlayered, `h2 { font-size }` silently beat
+   every utility class on the page.
+   ────────────────────────────────────────────────────────────── */
+@layer base {
 html, body {
   background: var(--bg-page);
   color: var(--fg-1);
@@ -203,38 +204,32 @@ html, body {
   text-rendering: optimizeLegibility;
 }
 
-/* ── SEMANTIC TYPE ─────────────────────────────────────────── */
 h1, .h1 {
   font-family: var(--font-display);
   font-size: var(--t-h1);
   line-height: var(--lh-h1);
   letter-spacing: var(--tracking-h1);
   font-weight: 600;
-  color: var(--fg-1);
 }
 h2, .h2 {
   font-family: var(--font-display);
   font-size: var(--t-h2);
   line-height: var(--lh-h2);
   font-weight: 600;
-  color: var(--fg-1);
 }
 h3, .h3 {
   font-size: var(--t-h3);
   line-height: var(--lh-h3);
   font-weight: 600;
-  color: var(--fg-1);
 }
 h4, .h4 {
   font-size: var(--t-h4);
   line-height: var(--lh-h4);
   font-weight: 600;
-  color: var(--fg-1);
 }
 p {
   font-size: var(--t-body);
   line-height: var(--lh-body);
-  color: var(--fg-1);
   text-wrap: pretty;
 }
 .display {
@@ -243,6 +238,7 @@ p {
   line-height: var(--lh-display);
   letter-spacing: var(--tracking-display);
   font-weight: 600;
+}
 }
 .meta, .small {
   font-size: var(--t-small);
@@ -262,6 +258,7 @@ p {
    forced underlines onto nav links, buttons, and cards. In-article
    links (no utility) still get the underline below. */
 @layer base {
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
   a {
     color: var(--fg-link);
     text-decoration: underline;
@@ -281,7 +278,7 @@ code, kbd, samp, .mono {
 }
 code:not(pre code) {
   background: var(--bg-sunk);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   padding: 0.05em 0.4em;
   border-radius: var(--r-1);
   color: var(--fg-1);
@@ -294,14 +291,14 @@ pre {
   font-size: var(--t-mono);
   line-height: var(--lh-mono);
   background: var(--bg-sunk);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--r-3);
   padding: var(--s-4) var(--s-5);
   overflow-x: auto;
 }
 hr {
   border: 0;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
   margin: var(--s-6) 0;
 }
 
@@ -313,6 +310,16 @@ hr {
   /* Never let an unbreakable string (long URL, spaceless run) widen the page */
   overflow-wrap: break-word;
   word-break: break-word;
+}
+.prose-chapter :is(h2, h3, h4, strong, th) {
+  color: var(--fg-1);
+}
+.prose-chapter :is(p, li, td) {
+  font-size: inherit;
+  line-height: inherit;
+}
+.prose-chapter ::marker {
+  color: var(--accent);
 }
 .prose-chapter a {
   overflow-wrap: anywhere;
@@ -343,6 +350,8 @@ hr {
   margin: 0.75em 0 1.15em;
   padding-left: 1.5em;
 }
+.prose-chapter ul { list-style: disc; }
+.prose-chapter ol { list-style: decimal; }
 .prose-chapter li {
   margin-bottom: 0.4em;
 }
@@ -374,7 +383,7 @@ hr {
 .prose-chapter th,
 .prose-chapter td {
   padding: 0.5em 0.75em;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   text-align: left;
 }
 .prose-chapter th {

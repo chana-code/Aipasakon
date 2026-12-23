@@ -1,16 +1,9 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
+import { ArrowRight, CheckCircle2, ChevronRight } from 'lucide-react';
 import { createClient } from '@/lib/supabase/server';
 import { loadAllChapters } from '@/lib/content/chapters';
 import { CORE_LEVELS, LEVEL_META } from '@/lib/content/levels';
-
-// Per-level hex literals (from PORT-CONVENTIONS.md)
-const LEVEL_HEX: Record<string, string> = {
-  foundations:        '#14B5AB',
-  'using-ai':         '#2D7CD6',
-  'building-with-ai': '#B45A1A',
-  advanced:           '#7A3FA0',
-};
 
 export default async function LearnPage() {
   const supabase = await createClient();
@@ -61,16 +54,16 @@ export default async function LearnPage() {
 
       {/* Greeting Header */}
       <header className="mb-10">
-        <h1 className="text-[32px] leading-[1.2] font-bold text-[#00143C] mb-4">
+        <h1 className="text-[32px] leading-[1.2] font-bold text-fg mb-4">
           สวัสดี, {displayName} 👋
         </h1>
         <div className="flex flex-col gap-2">
-          <p className="text-[16px] leading-[1.6] text-[#00143C]/70">
+          <p className="text-[16px] leading-[1.6] text-fg-2">
             อ่านไปแล้ว {completedCount} บท จาก {totalChapters} บท
           </p>
-          <div className="w-full h-1.5 bg-[#f0eee9] rounded-full overflow-hidden">
+          <div className="w-full h-1.5 bg-sunk rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#14B5AB] rounded-full transition-all duration-1000 ease-out"
+              className="h-full bg-accent rounded-full transition-all duration-1000 ease-out"
               style={{ width: `${progressPct}%` }}
             />
           </div>
@@ -79,16 +72,15 @@ export default async function LearnPage() {
 
       {/* Curriculum Progress Strip */}
       <section className="mb-12">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           {levelStats.map(({ level, total, done }) => {
             const meta = LEVEL_META[level];
-            const hex = LEVEL_HEX[level];
-            const inactive = done === 0;
+            const hex = LEVEL_META[level].color;
             return (
               <Link
                 key={level}
                 href={`/${level}`}
-                className={`p-4 bg-white border border-[#E8E2D4] rounded-lg flex flex-col gap-1 no-underline transition-opacity hover:opacity-80${inactive ? ' opacity-60' : ''}`}
+                className={`p-4 bg-card rounded-[18px] flex flex-col gap-1 no-underline transition-colors hover:bg-sunk`}
               >
                 <span
                   className="text-[14px] font-bold uppercase tracking-wider"
@@ -96,7 +88,7 @@ export default async function LearnPage() {
                 >
                   {meta.label_th}
                 </span>
-                <span className="text-[16px] leading-[1.6] font-semibold text-[#00143C]">
+                <span className="text-[16px] leading-[1.6] font-semibold text-fg">
                   {done}/{total} บท
                 </span>
               </Link>
@@ -108,26 +100,26 @@ export default async function LearnPage() {
       {/* อ่านต่อ (Resume) Section */}
       {resumeChapter && (
         <section className="mb-12">
-          <h2 className="text-[28px] leading-[1.3] font-semibold text-[#00143C] mb-6">
+          <h2 className="text-[28px] leading-[1.3] font-semibold text-fg mb-6">
             อ่านต่อ
           </h2>
-          <div className="bg-white border border-[#E8E2D4] p-8 rounded-lg">
+          <div className="bg-card p-8 rounded-[18px]">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
               <div className="flex flex-col gap-3">
                 <span
                   className="inline-flex items-center px-3 py-1 text-[14px] font-bold rounded-full w-fit"
                   style={{
-                    background: `${LEVEL_HEX[resumeChapter.level]}1a`,
-                    color: LEVEL_HEX[resumeChapter.level],
+                    background: LEVEL_META[resumeChapter.level].color,
+                    color: 'var(--ink)',
                   }}
                 >
                   {LEVEL_META[resumeChapter.level].label_th}
                 </span>
-                <h3 className="text-[28px] leading-[1.3] font-semibold text-[#00143C]">
+                <h3 className="text-[28px] leading-[1.3] font-semibold text-fg">
                   {resumeChapter.title}
                 </h3>
                 {resumeChapter.tldr && (
-                  <p className="text-[16px] leading-[1.6] text-[#00143C]/70 max-w-md">
+                  <p className="text-[16px] leading-[1.6] text-fg-2 max-w-md">
                     {resumeChapter.tldr}
                   </p>
                 )}
@@ -136,9 +128,9 @@ export default async function LearnPage() {
             <div className="mt-4 flex justify-end">
               <Link
                 href={`/${resumeChapter.level}/${resumeChapter.slug}`}
-                className="bg-[#14B5AB] text-white text-[14px] font-bold px-8 py-3 rounded hover:bg-[#0e9a91] transition-all flex items-center gap-2 no-underline"
+                className="bg-accent text-on-accent text-[14px] font-bold px-8 py-3 rounded-full hover:bg-accent-hover transition-all flex items-center gap-2 no-underline"
               >
-                อ่านต่อ <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                อ่านต่อ <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
           </div>
@@ -149,37 +141,37 @@ export default async function LearnPage() {
       {bookmarkedChapters.length > 0 && (
         <section className="mb-12">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-[28px] leading-[1.3] font-semibold text-[#00143C]">
+            <h2 className="text-[28px] leading-[1.3] font-semibold text-fg">
               ที่คั่นไว้
             </h2>
             <Link
               href="/curriculum"
-              className="text-[#14B5AB] text-[14px] font-bold hover:underline no-underline"
+              className="text-accent text-[14px] font-bold hover:underline no-underline"
             >
               ดูทั้งหมด
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {bookmarkedChapters.map(c => {
-              const hex = LEVEL_HEX[c.level];
+              const hex = LEVEL_META[c.level].color;
               return (
                 <Link
                   key={c.slug}
                   href={`/${c.level}/${c.slug}`}
-                  className="group relative bg-white border border-[#E8E2D4] p-6 rounded-lg hover:border-[#14B5AB] transition-colors no-underline block"
+                  className="group relative bg-card p-6 rounded-[18px] hover:border-accent transition-colors no-underline block"
                 >
                   <div className="flex flex-col gap-3">
                     <span
                       className="inline-flex items-center px-3 py-1 text-[14px] font-bold rounded-full w-fit"
-                      style={{ background: `${hex}1a`, color: hex }}
+                      style={{ background: hex, color: 'var(--ink)' }}
                     >
                       {LEVEL_META[c.level].label_th}
                     </span>
-                    <h3 className="text-[16px] leading-[1.6] font-bold text-[#00143C]">
+                    <h3 className="text-[16px] leading-[1.6] font-bold text-fg">
                       {c.title}
                     </h3>
                     {c.tldr && (
-                      <p className="text-[14px] font-medium text-[#6c7a78]">
+                      <p className="text-[14px] font-medium text-fg-3">
                         {c.tldr}
                       </p>
                     )}
@@ -194,32 +186,28 @@ export default async function LearnPage() {
       {/* อ่านจบแล้ว (Completed) Section */}
       {completedChapters.length > 0 && (
         <section>
-          <h2 className="text-[28px] leading-[1.3] font-semibold text-[#00143C] mb-6">
+          <h2 className="text-[28px] leading-[1.3] font-semibold text-fg mb-6">
             อ่านจบแล้ว
           </h2>
-          <div className="bg-white border border-[#E8E2D4] rounded-lg overflow-hidden divide-y divide-[#E8E2D4]">
+          <div className="bg-card rounded-[18px] overflow-hidden divide-y divide-line">
             {completedChapters.map(c => (
               <Link
                 key={c.slug}
                 href={`/${c.level}/${c.slug}`}
-                className="p-5 flex justify-between items-center group hover:bg-[#fbf9f4] transition-colors no-underline"
+                className="p-5 flex justify-between items-center group hover:bg-sunk transition-colors no-underline"
               >
                 <div className="flex items-center gap-4">
-                  <span className="material-symbols-outlined text-[#14B5AB]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                    check_circle
-                  </span>
+                  <CheckCircle2 size={20} className="shrink-0 text-accent" aria-hidden />
                   <div>
-                    <p className="text-[16px] leading-[1.6] font-medium text-[#00143C]">
+                    <p className="text-[16px] leading-[1.6] font-medium text-fg">
                       {c.title}
                     </p>
-                    <p className="text-[14px] font-medium text-[#6c7a78]">
+                    <p className="text-[14px] font-medium text-fg-3">
                       {LEVEL_META[c.level].label_th}
                     </p>
                   </div>
                 </div>
-                <span className="material-symbols-outlined text-[#6c7a78] opacity-0 group-hover:opacity-100 transition-opacity">
-                  chevron_right
-                </span>
+                <ChevronRight size={20} className="shrink-0 text-fg-3" aria-hidden />
               </Link>
             ))}
           </div>
@@ -229,12 +217,12 @@ export default async function LearnPage() {
       {/* Empty state when no activity yet */}
       {completedChapters.length === 0 && bookmarkedChapters.length === 0 && !resumeChapter && (
         <section className="text-center py-16">
-          <p className="text-[16px] leading-[1.6] text-[#6c7a78]">
+          <p className="text-[16px] leading-[1.6] text-fg-3">
             ยังไม่มีกิจกรรม — เริ่มต้นอ่านบทแรกได้เลย
           </p>
           <Link
             href="/curriculum"
-            className="inline-block mt-6 bg-[#14B5AB] text-white text-[14px] font-bold px-8 py-3 rounded hover:bg-[#0e9a91] transition-all no-underline"
+            className="inline-block mt-6 bg-accent text-on-accent text-[14px] font-bold px-8 py-3 rounded-full hover:bg-accent-hover transition-all no-underline"
           >
             ดูหลักสูตร
           </Link>

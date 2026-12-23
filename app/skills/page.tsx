@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { loadSkills, groupByType, TYPE_META, TYPE_ORDER } from '@/lib/content/skills';
 import { fetchStarsForRepos, repoPath } from '@/lib/content/github-stars';
+import { PageHead } from '@/components/chrome/PageHead';
 import SkillsBrowser, { type SkillCard, type TypeInfo } from '@/components/skills/SkillsBrowser';
 
 export const metadata: Metadata = {
@@ -38,25 +39,16 @@ export default async function SkillsPage() {
   }));
 
   return (
-    <div className="bg-[#fbf9f4] min-h-screen">
-      <div className="mx-auto max-w-5xl px-4 md:px-8 py-12 md:py-16">
-        <div className="mb-8">
-          <h1 className="text-[40px] leading-[1.2] font-bold text-[#00143C] mb-3">
-            รวม Skill ที่น่าสนใจ
-          </h1>
-          <p className="text-[18px] leading-[1.8] text-[#00143C]/70 max-w-[640px]">
-            เครื่องมือ AI ที่คัดมาแล้ว แบ่งตามประเภท เลือกได้ตามงานที่อยากทำ ตัวเลขคือจำนวนดาวบน
-            GitHub (ยิ่งมากยิ่งคนใช้เยอะ) แต่ละตัวลากไปวางใน Claude Code, Cowork หรือ Codex
-            แล้วสั่งงานได้เลย กดเข้าไปอ่านวิธีใช้และคำสั่งแบบละเอียดได้
-          </p>
-        </div>
-
-        {items.length === 0 ? (
-          <p className="text-[#6c7a78] italic">ยังไม่มี skill</p>
-        ) : (
-          <SkillsBrowser items={items} types={types} />
-        )}
-      </div>
+    <div className="shell">
+      <PageHead title="รวม Skill ที่น่าสนใจ">
+        เครื่องมือ AI ที่คัดมาแล้ว แบ่งตามประเภท เลือกได้ตามงานที่อยากทำ ตัวเลขคือจำนวนดาวบน GitHub
+        ยิ่งมากยิ่งคนใช้เยอะ กดเข้าไปอ่านวิธีใช้และคำสั่งแบบละเอียดได้
+      </PageHead>
+      {items.length === 0 ? (
+        <p className="text-fg-3">ยังไม่มี skill</p>
+      ) : (
+        <SkillsBrowser items={items} types={types} />
+      )}
     </div>
   );
 }

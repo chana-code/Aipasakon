@@ -26,7 +26,8 @@ try {
   SNAPSHOT = {};
 }
 
-function snapshotStars(slug: string): number | null {
+/** The committed count only. For static pages that must not depend on a live API. */
+export function snapshotStars(slug: string): number | null {
   if (slug in SNAPSHOT) return SNAPSHOT[slug] ?? null;
   const lower = slug.toLowerCase();
   for (const k of Object.keys(SNAPSHOT)) {

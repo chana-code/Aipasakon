@@ -24,7 +24,7 @@ export function LevelChip({ level, num, size = 'md' }: LevelChipProps) {
       gap: 7,
       padding: compact ? "2px 9px 2px 7px" : "3px 11px 3px 8px",
       borderRadius: 999,
-      background: "#fff",
+      background: "var(--bg-card)",
       border: "1px solid var(--line-2)",
       fontFamily: "var(--font-thai)",
       fontSize: compact ? 11 : 12,
@@ -35,7 +35,7 @@ export function LevelChip({ level, num, size = 'md' }: LevelChipProps) {
       <span style={{
         fontFamily: "var(--font-mono)",
         fontSize: compact ? 9.5 : 10,
-        color: "#fff",
+        color: "var(--ink)",
         background: m.color,
         padding: "1px 6px",
         borderRadius: 999,

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight, BadgeCheck, BriefcaseBusiness, Languages } from 'lucide-react';
 import { loadAllChapters } from '@/lib/content/chapters';
 import { CORE_LEVELS, LEVEL_META, type Level } from '@/lib/content/levels';
 
@@ -15,7 +16,11 @@ export const metadata: Metadata = {
 };
 
 
-const hexOf = (lvl: Level) => LEVEL_META[lvl].color;
+// The archived page keeps the light-theme level colors it was designed with.
+const LIGHT: Partial<Record<Level, string>> = {
+  'what-is-ai': '#14B5AB', 'products': '#2D7CD6', 'pro-usage': '#B45A1A', 'in-practice': '#7A3FA0', 'vibe-coding': '#2F9E44',
+};
+const hexOf = (lvl: Level) => LIGHT[lvl] ?? '#14B5AB';
 
 const SPINE_DESC: Partial<Record<Level, string>> = {
   'what-is-ai': 'รู้จัก AI ตั้งแต่ประวัติ การเทรน กลไกข้างใน ไปจนถึงสิ่งที่มันทำไม่ได้',
@@ -43,7 +48,7 @@ export default async function ClassicHomePage() {
   const count = (lvl: Level) => all.filter(c => c.level === lvl).length;
 
   return (
-    <>
+    <div className="on-paper">
       {/* Hero */}
       <section className="max-w-[1200px] mx-auto px-6 py-20 md:py-32 flex flex-col md:flex-row items-center gap-12">
         <div className="md:w-3/5">
@@ -55,7 +60,7 @@ export default async function ClassicHomePage() {
           </p>
           <div className="flex flex-wrap gap-4">
             <Link href="/what-is-ai" className="bg-[#14B5AB] text-white px-8 py-4 rounded-lg text-[14px] font-medium flex items-center gap-2 hover:shadow-lg hover:-translate-y-0.5 transition-all no-underline">
-              เริ่มตรงนี้ <span className="material-symbols-outlined text-sm">arrow_forward</span>
+              เริ่มตรงนี้ <ArrowRight size={16} aria-hidden />
             </Link>
             <Link href="/curriculum" className="border border-[#00143C]/20 text-[#00143C] px-8 py-4 rounded-lg text-[14px] font-medium hover:bg-[#f0eee9] transition-all no-underline">
               ดูหลักสูตรทั้งหมด
@@ -84,7 +89,7 @@ export default async function ClassicHomePage() {
                   <h3 className={`text-[22px] mb-4 text-[#00143C]`}>{d.title}</h3>
                   <p className="text-[#00143C]/70 mb-8">{d.desc}</p>
                   <Link href={`/${d.level}`} className="text-[14px] font-medium flex items-center gap-2 group-hover:gap-4 transition-all no-underline" style={{ color: hex }}>
-                    เริ่มอ่าน <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                    เริ่มอ่าน <ArrowRight size={16} aria-hidden />
                   </Link>
                 </div>
               );
@@ -123,9 +128,9 @@ export default async function ClassicHomePage() {
       {/* Trust Strip */}
       <section className="border-y border-[#E8E2D4] py-10 bg-[#e4e2dd]/30">
         <div className="max-w-[1200px] mx-auto px-6 flex flex-col md:flex-row justify-around items-center gap-8 text-center">
-          {[['language', 'ภาษาไทยล้วน'], ['verified', 'อ้างอิงได้จริง'], ['business_center', 'เขียนจากประสบการณ์ทำธุรกิจจริง']].map(([icon, label]) => (
-            <div key={icon} className="flex items-center gap-3">
-              <span className="material-symbols-outlined text-[#14B5AB]">{icon}</span>
+          {([[Languages, 'ภาษาไทยล้วน'], [BadgeCheck, 'อ้างอิงได้จริง'], [BriefcaseBusiness, 'เขียนจากประสบการณ์ทำธุรกิจจริง']] as const).map(([Icon, label]) => (
+            <div key={label} className="flex items-center gap-3">
+              <Icon size={22} className="text-[#14B5AB]" aria-hidden />
               <span className={`text-lg text-[#00143C]`}>{label}</span>
             </div>
           ))}
@@ -155,6 +160,6 @@ export default async function ClassicHomePage() {
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }

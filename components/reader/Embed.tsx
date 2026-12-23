@@ -34,8 +34,9 @@ export default function Embed({ src, title, height = 520 }: { src: string; title
       style={{
         width: '100%',
         height: `${autoHeight ?? height}px`,
-        border: '1px solid #E8E2D4',
-        borderRadius: 8,
+        border: '1px solid var(--line)',
+        borderRadius: 14,
+        background: '#FBF9F4',
         margin: '24px 0',
         display: 'block',
       }}

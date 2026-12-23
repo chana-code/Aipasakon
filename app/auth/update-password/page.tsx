@@ -41,7 +41,7 @@ export default function UpdatePasswordPage() {
     fontFamily: 'var(--font-thai)',
     fontSize: 15,
     color: 'var(--fg-1)',
-    background: '#fff',
+    background: 'var(--bg-card)',
     outline: 'none',
     boxSizing: 'border-box',
   };
@@ -66,12 +66,11 @@ export default function UpdatePasswordPage() {
       <div style={{
         width: '100%',
         maxWidth: 400,
-        background: '#fff',
+        background: 'var(--bg-card)',
         border: '1px solid var(--line)',
         borderRadius: 12,
         padding: '40px 36px',
-        boxShadow: '0 2px 16px rgba(0,0,0,0.06)',
-      }}>
+              }}>
         <h1 style={{
           margin: '0 0 8px',
           fontFamily: 'var(--font-thai)',
@@ -90,12 +89,12 @@ export default function UpdatePasswordPage() {
         {success ? (
           <div style={{
             padding: '16px',
-            background: '#F0FDF4',
-            border: '1px solid #86EFAC',
+            background: 'var(--ok-bg)',
+            border: '1px solid var(--ok)',
             borderRadius: 8,
             fontFamily: 'var(--font-thai)',
             fontSize: 14.5,
-            color: '#16A34A',
+            color: 'var(--ok)',
           }}>
             เปลี่ยนรหัสผ่านเรียบร้อยแล้ว กำลังพาคุณไปแดชบอร์ด…
           </div>
@@ -134,12 +133,12 @@ export default function UpdatePasswordPage() {
             {error && (
               <div style={{
                 padding: '10px 14px',
-                background: '#FEF2F2',
-                border: '1px solid #FCA5A5',
+                background: 'var(--danger-bg)',
+                border: '1px solid var(--danger)',
                 borderRadius: 8,
                 fontFamily: 'var(--font-thai)',
                 fontSize: 13.5,
-                color: '#DC2626',
+                color: 'var(--danger)',
               }}>
                 {error}
               </div>
@@ -151,8 +150,8 @@ export default function UpdatePasswordPage() {
               style={{
                 width: '100%',
                 padding: '11px 0',
-                background: 'var(--teal-600)',
-                color: '#fff',
+                background: 'var(--accent)',
+                color: 'var(--on-accent)',
                 border: 'none',
                 borderRadius: 8,
                 fontFamily: 'var(--font-thai)',

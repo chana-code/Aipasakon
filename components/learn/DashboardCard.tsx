@@ -23,8 +23,8 @@ export function DashboardCard({
   return (
     <div style={{
       position: 'relative',
-      background: isCompleted ? '#F0FDF4' : '#fff',
-      border: `1px solid ${isCompleted ? '#86EFAC' : 'var(--line)'}`,
+      background: isCompleted ? 'var(--ok-bg)' : 'var(--bg-card)',
+      border: `1px solid ${isCompleted ? 'var(--ok)' : 'var(--line)'}`,
       borderRadius: 10,
       padding: '16px 18px',
       transition: 'box-shadow 0.15s',
@@ -36,7 +36,7 @@ export function DashboardCard({
           top: 12,
           right: 14,
           fontSize: 16,
-          color: 'var(--teal-600)',
+          color: 'var(--accent)',
           lineHeight: 1,
         }}>
           ★
@@ -50,7 +50,7 @@ export function DashboardCard({
           top: 10,
           right: isBookmarked ? 36 : 14,
           fontSize: 13,
-          color: '#16A34A',
+          color: 'var(--ok)',
           fontFamily: 'var(--font-mono)',
           fontWeight: 600,
         }}>

@@ -105,8 +105,8 @@ export function TableOfContents({ articleId }: { articleId: string }) {
             className="block transition-all"
             style={{
               paddingLeft: item.level === 3 ? 22 : 12,
-              borderLeft: `2px solid ${on ? 'var(--teal-500)' : 'transparent'}`,
-              color: on ? 'var(--teal-600)' : 'var(--fg-3)',
+              borderLeft: `2px solid ${on ? 'var(--accent)' : 'transparent'}`,
+              color: on ? 'var(--accent)' : 'var(--fg-3)',
               fontWeight: on ? 700 : 400,
               fontFamily: 'var(--font-thai)',
               fontSize: item.level === 3 ? 12.5 : 13.5,

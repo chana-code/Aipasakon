@@ -13,7 +13,7 @@ export default function Lab({ id }: { id: string }) {
 
   if (!lab) {
     return (
-      <div className="my-6 rounded-lg border border-[#E8E2D4] bg-[#FBF9F4] p-4 text-sm text-[#7a6f63]">
+      <div className="my-6 rounded-lg border border-line bg-card p-4 text-sm text-fg-2">
         ไม่พบแล็บ: <code>{id}</code>
       </div>
     );
@@ -24,7 +24,7 @@ export default function Lab({ id }: { id: string }) {
     if (!Comp) {
       console.error(`Lab "${id}": no component mapped for source "${lab.source}". Add it to componentMap in components/lab/Lab.tsx.`);
       return (
-        <div className="my-6 rounded-lg border border-[#E8E2D4] bg-[#FBF9F4] p-4 text-sm text-[#7a6f63]">
+        <div className="my-6 rounded-lg border border-line bg-card p-4 text-sm text-fg-2">
           ไม่พบ component สำหรับแล็บ: <code>{id}</code>
         </div>
       );

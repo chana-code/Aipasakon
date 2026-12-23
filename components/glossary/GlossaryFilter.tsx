@@ -1,6 +1,7 @@
 'use client';
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
+import { ArrowRight, Search } from 'lucide-react';
 import type { GlossaryEntry } from '@/lib/content/schemas';
 
 export function GlossaryFilter({ entries }: { entries: GlossaryEntry[] }) {
@@ -29,104 +30,45 @@ export function GlossaryFilter({ entries }: { entries: GlossaryEntry[] }) {
 
   return (
     <>
-      {/* Sticky search bar */}
-      <div className="sticky top-[72px] z-10 mb-9">
-        <div className="flex items-center gap-3 bg-white border border-[#E8E2D4] rounded-full px-5 py-3 shadow-sm">
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#6c7a78"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
+      <div className="sticky top-16 z-10 -mx-4 bg-page px-4 py-3 md:mx-0 md:px-0 lg:top-[72px]">
+        <label className="flex h-12 items-center gap-3 rounded-full border border-line-strong px-5 focus-within:border-accent">
+          <Search size={18} aria-hidden className="shrink-0 text-fg-3" />
+          <span className="sr-only">ค้นหาคำศัพท์</span>
           <input
             value={q}
             onChange={e => setQ(e.target.value)}
-            placeholder="กรองคำศัพท์ · transformer, RAG, embedding…"
-            className="flex-1 bg-transparent border-0 outline-none text-[15px] text-[#00143C] placeholder:text-[#6c7a78]"
+            placeholder="ค้นหาคำศัพท์ เช่น token, agent, prompt"
+            className="min-w-0 flex-1 bg-transparent text-[16px] text-fg outline-none placeholder:text-fg-3"
           />
-          <span className="text-[13px] text-[#6c7a78] tabular-nums whitespace-nowrap">
-            {total} entries
-          </span>
-        </div>
+          <span className="text-[14px] whitespace-nowrap text-fg-3 tabular-nums" aria-live="polite">{total} คำ</span>
+        </label>
       </div>
 
-      {/* Grouped entries */}
-      <div className="flex flex-col gap-10">
+      <div className="mt-8 flex flex-col gap-12">
         {grouped.map(([letter, items]) => (
-          <section key={letter}>
-
-            {/* Letter heading */}
-            <div className="flex items-center gap-3 mb-4 pb-3 border-b border-[#E8E2D4]">
-              <span className="w-8 h-8 flex items-center justify-center rounded-md bg-[#f5f3ee] border border-[#E8E2D4] text-[14px] font-semibold text-[#00143C]">
-                {letter}
-              </span>
-              <span className="text-[13px] text-[#6c7a78]">
-                {items.length} {items.length === 1 ? 'term' : 'terms'}
-              </span>
-            </div>
-
-            {/* Term rows */}
-            <div className="flex flex-col rounded-xl border border-[#E8E2D4] bg-white overflow-hidden">
-              {items.map((e, idx) => (
-                <div
-                  key={e.term_en}
-                  className={`flex flex-col gap-1 md:grid md:grid-cols-[200px_1fr_auto] md:gap-6 md:items-baseline px-5 py-4${idx < items.length - 1 ? ' border-b border-[#E8E2D4]' : ''}`}
-                >
-                  {/* Term name */}
-                  <div>
-                    <div className="text-[15px] font-semibold text-[#00143C] leading-snug">
-                      {e.term_en}
-                    </div>
-                    {e.term_th && (
-                      <div className="text-[13px] text-[#6c7a78] mt-0.5">
-                        {e.term_th}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Definition */}
-                  <div className="text-[15px] leading-[1.75] text-[#00143C]">
+          <section key={letter} className="grid gap-4 md:grid-cols-[72px_1fr] md:gap-8">
+            <h2 className="h-fit text-[40px] leading-none font-extrabold text-accent md:sticky md:top-[156px] md:text-[52px]">{letter}</h2>
+            <dl className="divide-y divide-line border-t border-line">
+              {items.map(e => (
+                <div key={e.term_en} className="grid gap-1.5 py-5 lg:grid-cols-[220px_1fr] lg:gap-8">
+                  <dt>
+                    <span className="text-[18px] leading-[1.45] font-semibold text-fg">{e.term_en}</span>
+                    {e.term_th && <span className="ml-2 text-[15px] text-fg-3 lg:ml-0 lg:block">{e.term_th}</span>}
+                  </dt>
+                  <dd className="text-[16px] leading-[1.8] text-fg-2">
                     {e.definition_th}
                     {e.full_chapter && (
-                      <Link
-                        href={e.full_chapter}
-                        className="inline md:hidden ml-2 text-[13px] text-[#14B5AB] hover:text-[#006B7A] transition-colors whitespace-nowrap no-underline"
-                      >
-                        บทเต็ม →
+                      <Link href={e.full_chapter} className="mt-1.5 flex w-fit items-center gap-1.5 text-[15px] font-medium text-accent no-underline hover:underline">
+                        อ่านบทเต็ม <ArrowRight size={15} aria-hidden />
                       </Link>
                     )}
-                  </div>
-
-                  {/* บทเต็ม link (desktop) */}
-                  <div className="hidden md:flex items-center">
-                    {e.full_chapter && (
-                      <Link
-                        href={e.full_chapter}
-                        className="text-[13px] font-medium text-[#14B5AB] hover:text-[#006B7A] transition-colors whitespace-nowrap no-underline"
-                      >
-                        บทเต็ม →
-                      </Link>
-                    )}
-                  </div>
+                  </dd>
                 </div>
               ))}
-            </div>
-
+            </dl>
           </section>
         ))}
-
-        {grouped.length === 0 && (
-          <div className="text-center py-16 text-[15px] text-[#6c7a78]">
-            ไม่พบคำที่ค้นหา
-          </div>
-        )}
+        {grouped.length === 0 && <p className="py-12 text-fg-2">ไม่พบคำว่า “{q}” ลองสะกดเป็นภาษาอังกฤษ หรือพิมพ์สั้นลง</p>}
       </div>
     </>
   );

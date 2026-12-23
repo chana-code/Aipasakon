@@ -201,7 +201,7 @@ export function DissectionLab({
   const selectedToken = tokens && tokens[selected] ? tokens[selected] : null;
 
   return (
-    <div className="text-[#2c2722] font-['IBM_Plex_Sans_Thai_Looped',sans-serif]">
+    <div className="text-[#2c2722]">
       <h2 className="text-[30px] font-bold mb-[6px] tracking-[-0.01em]">🔬 LLM Dissection Lab</h2>
       <p className="text-[#7a6f63] mb-6">
         เปิดดูข้างในโมเดล AI จริง ๆ — ว่าในไฟล์เก็บอะไรไว้ แล้วมันทำงานยังไง
