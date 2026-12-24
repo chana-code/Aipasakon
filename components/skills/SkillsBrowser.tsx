@@ -1,233 +1,172 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ExternalLink, Search, Star, Terminal } from 'lucide-react';
-import type { SkillType } from '@/lib/content/skills';
+import { ArrowUp, Search, Star } from 'lucide-react';
+import { SectionHead } from '@/components/news/SectionHead';
+import { ACCESS_META, matchesQuery, type Access } from '@/lib/content/skill-goals';
 
-export type SkillCard = {
-  name: string;
+export type ToolRow = {
   slug: string;
-  repo: string;
-  type: SkillType;
-  tagline: string;
-  tags: string[];
-  commandCount: number;
-  stars: number | null;
+  name: string;
+  href: string;
+  /** What it gives for the job of the group it is in. */
+  gives: string;
+  access: Access;
+  /** Already formatted, "148k". */
+  stars: { short: string; full: string } | null;
+  /** Tagline and tags: not shown, only searched. */
+  find: string;
 };
 
-export type TypeInfo = { key: SkillType; label: string; blurb: string };
+export type GoalGroup = {
+  key: string;
+  label: string;
+  tag?: string;
+  result: string;
+  words: string;
+  note?: string;
+  /** Background of the tile, a poster color. */
+  color: string;
+  links: { href: string; label: string }[];
+  tools: ToolRow[];
+};
 
-type SortKey = 'stars' | 'name';
-
-function formatStars(n: number): string {
-  if (n < 1000) return String(n);
-  const k = n / 1000;
-  const rounded = k >= 100 ? Math.round(k) : Math.round(k * 10) / 10;
-  return `${rounded}k`;
-}
-
-function StarBadge({ stars }: { stars: number | null }) {
-  if (stars == null) return null;
+function Meta({ tool }: { tool: ToolRow }) {
   return (
-    <span
-      className="inline-flex items-center gap-1 rounded-full bg-sunk px-2.5 py-0.5 text-[13px] font-semibold text-fg tabular-nums"
-      title={`${stars.toLocaleString()} stars บน GitHub`}
-    >
-      <Star size={13} fill="currentColor" className="text-mark" aria-hidden />
-      {formatStars(stars)}
+    <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] leading-[1.5]">
+      <span className={tool.access === 'app' ? 'font-semibold text-accent' : 'text-fg-3'}>{ACCESS_META[tool.access].label}</span>
+      {tool.stars && (
+        <span title={`${tool.stars.full} stars บน GitHub`} className="inline-flex items-center gap-1 font-medium text-fg-3 tabular-nums">
+          <Star size={13} fill="currentColor" className="text-mark" aria-hidden />
+          {tool.stars.short}
+        </span>
+      )}
     </span>
   );
 }
 
-function Card({ s }: { s: SkillCard }) {
+function Row({ tool, groups }: { tool: ToolRow; groups?: string }) {
   return (
-    <div className="flex flex-col rounded-[18px] bg-card p-5 md:p-6">
-      <div className="flex items-start justify-between gap-3 mb-2">
-        <h3 className="text-[20px] leading-[1.3] font-semibold text-fg">{s.name}</h3>
-        <StarBadge stars={s.stars} />
-      </div>
-      <p className="text-[15px] leading-[1.7] text-fg-2 mb-4">{s.tagline}</p>
-
-      <div className="flex flex-wrap items-center gap-2 mb-5">
-        {s.commandCount > 0 && (
-          <span className="inline-flex items-center gap-1 text-[12px] px-2.5 py-0.5 rounded-full bg-sunk text-fg-2 font-medium">
-            <Terminal size={13} aria-hidden />
-            {s.commandCount} คำสั่ง
-          </span>
-        )}
-        {s.tags.map(t => (
-          <span
-            key={t}
-            className="text-[13px] px-3 py-0.5 rounded-full bg-accent-wash text-accent"
-          >
-            #{t}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-auto flex items-center gap-4">
-        <Link
-          href={`/skills/${s.slug}`}
-          className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-accent hover:text-accent-hover no-underline transition-colors"
-        >
-          อ่านวิธีใช้
-          <ArrowRight size={16} aria-hidden />
-        </Link>
-        <a
-          href={s.repo}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-[13px] text-fg-3 hover:text-fg no-underline transition-colors"
-        >
-          GitHub
-          <ExternalLink size={14} aria-hidden />
-        </a>
-      </div>
+    <div className="h-full border-b border-line">
+      <Link href={tool.href} className="group block py-4 no-underline">
+        {groups && <span className="block text-[13px] leading-[1.5] font-semibold text-fg-3">{groups}</span>}
+        <span className="block text-[17px] leading-[1.45] font-semibold text-fg transition-colors group-hover:text-accent">{tool.name}</span>
+        <span className="mt-0.5 block text-[15px] leading-[1.65] text-fg-2">{tool.gives}</span>
+        <Meta tool={tool} />
+      </Link>
     </div>
   );
 }
 
-export default function SkillsBrowser({
-  items,
-  types,
-}: {
-  items: SkillCard[];
-  types: TypeInfo[];
-}) {
+function Group({ group }: { group: GoalGroup }) {
+  const [start, ...rest] = group.tools;
+  if (!start) return null;
+  return (
+    <section id={group.key} className="scroll-mt-[88px]">
+      <SectionHead title={group.label} note={group.result} />
+      <div className="grid gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div>
+          <Link href={start.href} className="group block rounded-[18px] bg-card p-5 no-underline transition-colors hover:bg-sunk">
+            <span className="block text-[14px] leading-[1.5] font-semibold text-accent">เริ่มที่ตัวนี้</span>
+            <span className="mt-1 block text-[20px] leading-[1.45] font-semibold text-fg transition-colors group-hover:text-accent">{start.name}</span>
+            <span className="mt-1 block text-[15px] leading-[1.7] text-fg-2">{start.gives}</span>
+            <Meta tool={start} />
+          </Link>
+          {group.note && <p className="mt-4 text-[15px] leading-[1.7] text-fg-2">{group.note}</p>}
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {group.links.map(l => (
+              <li key={l.href}>
+                <Link href={l.href} className="inline-block rounded-full border border-line-strong px-3.5 py-1.5 text-[14px] leading-[1.5] font-medium text-fg-2 no-underline transition-colors hover:border-accent hover:text-accent">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <ul className="grid gap-x-8 md:grid-cols-2 lg:-mt-4">
+            {rest.map(t => <li key={t.slug}><Row tool={t} /></li>)}
+          </ul>
+          <a href="#goals" className="mt-4 inline-flex items-center gap-1.5 text-[14px] leading-[1.5] font-medium text-fg-3 no-underline transition-colors hover:text-accent">
+            <ArrowUp size={15} aria-hidden />
+            เลือกงานอื่น
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Pick a job from the tiles, or type it. The tiles are plain links, so they work before the script loads. */
+export default function SkillsBrowser({ groups, children }: { groups: GoalGroup[]; children?: ReactNode }) {
   const [query, setQuery] = useState('');
-  const [activeType, setActiveType] = useState<'all' | SkillType>('all');
-  const [sort, setSort] = useState<SortKey>('stars');
+  const searching = query.trim() !== '';
 
-  const q = query.trim().toLowerCase();
-
-  const sortItems = useMemo(() => {
-    return (arr: SkillCard[]) =>
-      [...arr].sort((a, b) =>
-        sort === 'stars'
-          ? (b.stars ?? -1) - (a.stars ?? -1)
-          : a.name.localeCompare(b.name),
-      );
-  }, [sort]);
-
-  const matches = (s: SkillCard) =>
-    (activeType === 'all' || s.type === activeType) &&
-    (q === '' ||
-      s.name.toLowerCase().includes(q) ||
-      s.tagline.toLowerCase().includes(q) ||
-      s.tags.some(t => t.toLowerCase().includes(q)));
-
-  const filtered = items.filter(matches);
-  const flat = q !== '' || activeType !== 'all';
+  // A tool in several groups is listed once, with the line from the first group that matches.
+  const found = new Map<string, { tool: ToolRow; labels: string[] }>();
+  if (searching) {
+    for (const g of groups) {
+      for (const tool of g.tools) {
+        if (!matchesQuery(`${g.label} ${g.words} ${tool.name} ${tool.gives} ${tool.find}`, query)) continue;
+        const hit = found.get(tool.slug);
+        if (hit) hit.labels.push(g.label);
+        else found.set(tool.slug, { tool, labels: [g.label] });
+      }
+    }
+  }
 
   return (
     <div>
-      {/* Control bar */}
-      <div className="z-10 mb-10 border-b border-line bg-page pb-5 md:sticky md:top-16 md:pt-4 lg:top-[72px]">
-        <div className="flex flex-col gap-3">
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="relative flex-1 min-w-[220px]">
-              <Search size={18} aria-hidden className="absolute top-1/2 left-4 -translate-y-1/2 text-fg-3" />
-              <input
-                type="text"
-                value={query}
-                onChange={e => setQuery(e.target.value)}
-                placeholder="ค้นหาเครื่องมือ…"
-                aria-label="ค้นหาเครื่องมือ"
-                className="w-full rounded-full border border-line-strong bg-transparent py-2.5 pr-4 pl-11 text-[15px] text-fg placeholder:text-fg-3 outline-none focus:border-accent transition-colors"
-              />
-            </div>
-            <div className="inline-flex rounded-full bg-card p-1 text-[13px]">
-              {(['stars', 'name'] as SortKey[]).map(k => (
-                <button
-                  key={k}
-                  onClick={() => setSort(k)}
-                  className={`cursor-pointer rounded-full px-3.5 py-1.5 font-medium transition-colors ${
-                    sort === k
-                      ? 'bg-accent text-on-accent'
-                      : 'text-fg-3 hover:text-fg'
-                  }`}
-                >
-                  {k === 'stars' ? 'ยอดนิยม' : 'ตามชื่อ'}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <Chip active={activeType === 'all'} onClick={() => setActiveType('all')}>
-              ทั้งหมด <span className="opacity-85">{items.length}</span>
-            </Chip>
-            {types.map(t => {
-              const count = items.filter(s => s.type === t.key).length;
-              return (
-                <Chip
-                  key={t.key}
-                  active={activeType === t.key}
-                  onClick={() => setActiveType(t.key)}
-                >
-                  {t.label} <span className="opacity-85">{count}</span>
-                </Chip>
-              );
-            })}
-          </div>
+      <section id="goals" className="scroll-mt-[88px]">
+        <SectionHead title="อยากให้ AI ช่วยทำอะไร" />
+        <div className="relative">
+          <Search size={18} aria-hidden className="absolute top-1/2 left-4 -translate-y-1/2 text-fg-3" />
+          <input
+            type="search"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder="พิมพ์งานที่อยากทำ เช่น คลิป ใบเสนอราคา"
+            aria-label="ค้นหาจากงานที่อยากทำ"
+            className="w-full rounded-full border border-line-strong bg-transparent py-2.5 pr-4 pl-11 text-[15px] text-fg outline-none transition-colors placeholder:text-fg-3 focus:border-accent"
+          />
         </div>
-      </div>
+        <p aria-live="polite" className={searching ? 'mt-3 text-[14px] text-fg-3 tabular-nums' : 'sr-only'}>
+          {searching && (found.size > 0 ? `พบ ${found.size} ตัว` : 'ไม่พบตัวที่ตรงกับคำนี้ ลองคำที่สั้นลง')}
+        </p>
 
-      {/* Results */}
-      {filtered.length === 0 ? (
-        <p className="text-fg-3 italic py-8">ไม่พบเครื่องมือที่ตรงกับการค้นหา</p>
-      ) : flat ? (
-        <>
-          <p className="text-[14px] text-fg-3 mb-5">พบ {filtered.length} เครื่องมือ</p>
-          <div className="grid md:grid-cols-2 gap-5">
-            {sortItems(filtered).map(s => (
-              <Card key={s.slug} s={s} />
+        {!searching && (
+          <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {groups.map(g => (
+              <li key={g.key}>
+                <a
+                  href={`#${g.key}`}
+                  className="group flex h-full min-h-[108px] flex-col justify-between rounded-[16px] p-4 text-ink no-underline"
+                  style={{ background: `var(--poster-${g.color})` }}
+                >
+                  <span className="text-[18px] leading-[1.4] font-bold underline-offset-4 group-hover:underline">{g.label}</span>
+                  <span className="mt-3 text-[14px] font-semibold tabular-nums">{g.tools.length} ตัว{g.tag && ` · ${g.tag}`}</span>
+                </a>
+              </li>
             ))}
+          </ul>
+        )}
+      </section>
+
+      {searching ? (
+        <ul className="mt-4 grid gap-x-8 md:grid-cols-2 lg:grid-cols-3">
+          {[...found.values()].map(({ tool, labels }) => (
+            <li key={tool.slug}><Row tool={tool} groups={labels.join(' · ')} /></li>
+          ))}
+        </ul>
+      ) : (
+        <>
+          {children}
+          <div className="mt-14 flex flex-col gap-14 md:mt-16 md:gap-16">
+            {groups.map(g => <Group key={g.key} group={g} />)}
           </div>
         </>
-      ) : (
-        types.map(t => {
-          const group = sortItems(items.filter(s => s.type === t.key));
-          if (group.length === 0) return null;
-          return (
-            <section key={t.key} className="mb-14">
-              <h2 className="mb-1 text-[22px] leading-[1.35] font-bold text-accent md:text-[26px]">
-                {t.label} <span className="text-fg-3 font-medium">{group.length}</span>
-              </h2>
-              <p className="mb-6 border-b border-accent pb-3 text-[15px] leading-[1.7] text-fg-2">{t.blurb}</p>
-              <div className="grid md:grid-cols-2 gap-5">
-                {group.map(s => (
-                  <Card key={s.slug} s={s} />
-                ))}
-              </div>
-            </section>
-          );
-        })
       )}
     </div>
-  );
-}
-
-function Chip({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={`cursor-pointer text-[14px] px-4 py-1.5 rounded-full border font-medium transition-colors ${
-        active
-          ? 'bg-accent text-on-accent border-accent'
-          : 'bg-card text-fg-2 border-card hover:bg-sunk hover:text-fg'
-      }`}
-    >
-      {children}
-    </button>
   );
 }

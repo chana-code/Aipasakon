@@ -1,22 +1,25 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { JobPosters } from '@/components/claude/JobPosters';
+import { JobChips } from '@/components/claude/JobPosters';
 import { Faq } from '@/components/guide/Faq';
 import { SectionHead } from '@/components/news/SectionHead';
-import { STARTERS, loadSkills, groupByType, TYPE_META, TYPE_ORDER } from '@/lib/content/skills';
-import { THAI_SKILLS } from '@/lib/content/thai-skills';
-import { loadJobs } from '@/lib/content/use-cases';
-import { fetchStarsForRepos } from '@/lib/content/github-stars';
+import { COVER_COLORS } from '@/lib/content/cover';
+import { fetchStarsForRepos, formatStars } from '@/lib/content/github-stars';
+import { guideHref, loadAllGuides } from '@/lib/content/guides';
+import { GOALS, accessOf } from '@/lib/content/skill-goals';
+import { loadSkills } from '@/lib/content/skills';
+import { THAI_SKILLS, thaiSkillHref } from '@/lib/content/thai-skills';
+import { jobHref, loadJobs } from '@/lib/content/use-cases';
 import { PageHead } from '@/components/chrome/PageHead';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { collectionLd, faqLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/page-metadata';
-import SkillsBrowser, { type SkillCard, type TypeInfo } from '@/components/skills/SkillsBrowser';
+import SkillsBrowser, { type GoalGroup, type ToolRow } from '@/components/skills/SkillsBrowser';
 
 const TITLE = 'รวม Skill AI และ Skill Claude ที่น่าใช้ พร้อมวิธีติดตั้ง';
 const DESC =
-  'รวม Skill AI, Plugin Claude และ MCP ที่คัดมาแล้ว บอกว่าตัวไหนเหมาะกับงานอะไร วิธีติดตั้ง ข้อควรระวัง ' +
-  'พร้อมแจก Skill ภาษาไทยฟรี และ prompt ใช้ Claude ตามสายงาน';
+  'รวม Skill AI และ Plugin Claude แยกตามงานที่อยากทำ เช่น ทำวิดีโอ ทำเว็บ ทำสไลด์ ทำบัญชี บอกว่าเริ่มที่ตัวไหน ' +
+  'วิธีติดตั้ง ข้อควรระวัง พร้อมแจก Skill ภาษาไทยฟรี';
 
 export const metadata = pageMetadata({ title: TITLE, description: DESC, path: '/skills', tag: 'รวม Skill' });
 
@@ -35,7 +38,7 @@ const FAQ = [
   },
   {
     q: 'Skill พวกนี้ฟรีไหม',
-    a: 'โค้ดทุกตัวในหน้านี้เปิดให้ดูบน GitHub แต่บางตัวต้องใช้คู่กับบัญชี AI แบบเสียเงินหรือ API key ของบริการอื่น อ่านเงื่อนไขในหน้าของแต่ละตัวก่อนติดตั้ง',
+    a: 'ทุกตัวในหน้านี้เปิดดูข้างในได้ก่อนติดตั้ง แต่บางตัวต้องใช้คู่กับบัญชี AI แบบเสียเงินหรือ API key ของบริการอื่น อ่านเงื่อนไขในหน้าของแต่ละตัวก่อนติดตั้ง',
   },
   {
     q: 'ติดตั้ง Skill จากอินเทอร์เน็ตปลอดภัยไหม',
@@ -47,29 +50,32 @@ const FAQ = [
 export const revalidate = 3600;
 
 export default async function SkillsPage() {
-  const [skills, jobs] = await Promise.all([loadSkills(), loadJobs()]);
+  const [skills, jobs, guides] = await Promise.all([loadSkills(), loadJobs(), loadAllGuides()]);
   const starsByRepo = await fetchStarsForRepos(skills.map(s => s.repo));
 
-  const items: SkillCard[] = skills.map(s => ({
-    name: s.name,
-    slug: s.slug,
-    repo: s.repo,
-    type: s.type,
-    tagline: s.tagline,
-    tags: s.tags,
-    commandCount: s.commands.length,
-    stars: starsByRepo[s.repo] ?? null,
-  }));
+  const tool = (slug: string, gives: string): ToolRow => {
+    const access = accessOf(slug);
+    const thai = THAI_SKILLS.find(s => s.slug === slug);
+    if (thai) return { slug, name: thai.name, href: thaiSkillHref(slug), gives, access, stars: null, find: `${thai.what} ${thai.who} ภาษาไทย` };
+    const s = skills.find(k => k.slug === slug)!;
+    const n = starsByRepo[s.repo];
+    return {
+      slug, name: s.name, href: `/skills/${slug}`, gives, access,
+      stars: n == null ? null : { short: formatStars(n), full: n.toLocaleString() },
+      find: `${s.tagline} ${s.tags.join(' ')}`,
+    };
+  };
 
-  // Only show type chips/sections that actually have tools, in canonical order.
-  const present = new Set(groupByType(skills).map(g => g.key));
-  const types: TypeInfo[] = TYPE_ORDER.filter(k => present.has(k)).map(k => ({
-    key: k,
-    label: TYPE_META[k].label,
-    blurb: TYPE_META[k].blurb,
+  const groups: GoalGroup[] = GOALS.map((g, i) => ({
+    key: g.key, label: g.label, tag: g.tag, result: g.result, words: g.words, note: g.note,
+    // One step further each row of six, so no tile sits above its own color at any width.
+    color: g.key === 'power' ? 'paper' : COVER_COLORS[(i + Math.floor(i / 6)) % 6]!,
+    links: [
+      ...g.guides.map(slug => guides.find(x => x.slug === slug)!).map(x => ({ href: guideHref(x), label: `คู่มือ ${x.name}` })),
+      ...g.jobs.map(slug => jobs.find(x => x.slug === slug)!).map(x => ({ href: jobHref(x), label: `prompt ${x.name}` })),
+    ],
+    tools: g.picks.map(p => tool(p.slug, p.gives)),
   }));
-
-  const starters = STARTERS.map(s => ({ ...s, skill: skills.find(k => k.slug === s.slug)! }));
 
   return (
     <div className="shell">
@@ -80,46 +86,27 @@ export default async function SkillsPage() {
         ]}
       />
       <PageHead title="รวม Skill AI ที่น่าใช้">
-        Skill, Plugin และเครื่องมือเสริมที่คัดมาแล้ว {items.length} ตัว บอกว่าเหมาะกับงานอะไร ติดตั้งยังไง และต้องระวังอะไร
-        ตัวเลขดาวคือความนิยมบน GitHub
+        เลือกจากงานที่อยากทำ แล้วดูว่าควรเริ่มที่ตัวไหน คัดมาแล้ว {skills.length + THAI_SKILLS.length} ตัว
+        ป้าย &ldquo;ต้องติดตั้งเพิ่ม&rdquo; คือต้องให้ AI ที่ทำงานในเครื่องอย่าง Claude Code หรือ Codex ลงให้ก่อน ส่วนตัวเลขดาวคือความนิยมบน GitHub
       </PageHead>
 
-      <section>
-        <SectionHead title="ไม่รู้จะเริ่มตัวไหน" note="เลือกตามสิ่งที่คุณกำลังทำ ลองทีละตัวจะรู้ว่าตัวไหนช่วยจริง" />
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
-          {starters.map(({ why, skill }) => (
-            <li key={skill.slug}>
-              <Link href={`/skills/${skill.slug}`} className="group flex h-full flex-col rounded-[18px] bg-card p-5 no-underline transition-colors hover:bg-sunk">
-                <span className="text-[14px] font-semibold text-accent">{why}</span>
-                <span className="mt-1 text-[18px] leading-[1.45] font-semibold text-fg transition-colors group-hover:text-accent">{skill.name}</span>
-                <span className="mt-1 line-clamp-2 text-[14px] leading-[1.65] text-fg-2">{skill.tagline}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <SkillsBrowser groups={groups}>
+        <Link href="/skills/thai" className="group mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-[20px] bg-[var(--poster-sun)] p-6 text-ink no-underline md:p-8 lg:mt-5">
+          <span className="min-w-0">
+            <span className="block text-[24px] leading-[1.35] font-bold md:text-[30px]">แจก Skill ภาษาไทย {THAI_SKILLS.length} ตัว ฟรี</span>
+            <span className="mt-1 block max-w-[640px] text-[16px] leading-[1.7]">เขียนไทยไม่ให้เหมือน AI ใบเสนอราคา รายงานการประชุม ตอบลูกค้า หนังสือราชการ และสรุปหน้าเดียว</span>
+          </span>
+          <span className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[15px] font-semibold text-white">
+            ดูและโหลด
+            <ArrowRight size={17} aria-hidden />
+          </span>
+        </Link>
+      </SkillsBrowser>
+
+      <section className="mt-16 md:mt-20">
+        <SectionHead title="ใช้ Claude ทำงานอะไรได้บ้าง" href="/claude" note="prompt ภาษาไทยแยกตามสายงาน พร้อมบอกว่าใช้ฟรีได้ไหมและต้องตรวจตรงไหน" />
+        <JobChips jobs={jobs} />
       </section>
-
-      <Link href="/skills/thai" className="group mt-4 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-[20px] bg-[var(--poster-sun)] p-6 text-ink no-underline md:p-8 lg:mt-5">
-        <span className="min-w-0">
-          <span className="block text-[24px] leading-[1.35] font-bold md:text-[30px]">แจก Skill ภาษาไทย {THAI_SKILLS.length} ตัว ฟรี</span>
-          <span className="mt-1 block max-w-[640px] text-[16px] leading-[1.7]">เขียนไทยไม่ให้เหมือน AI ใบเสนอราคา รายงานการประชุม ตอบลูกค้า หนังสือราชการ และสรุปหน้าเดียว</span>
-        </span>
-        <span className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[15px] font-semibold text-white">
-          ดูและโหลด
-          <ArrowRight size={17} aria-hidden />
-        </span>
-      </Link>
-
-      <div className="mt-14 md:mt-16">
-        <SkillsBrowser items={items} types={types} />
-      </div>
-
-      {jobs.length > 0 && (
-        <section className="mt-16 md:mt-20">
-          <SectionHead title="ใช้ Claude ทำงานอะไรได้บ้าง" href="/claude" note="prompt ภาษาไทยแยกตามสายงาน พร้อมบอกว่าใช้ฟรีได้ไหมและต้องตรวจตรงไหน" />
-          <JobPosters jobs={jobs} />
-        </section>
-      )}
 
       <div className="max-w-[740px]">
         <Faq items={FAQ} title="คำถามที่พบบ่อยเรื่อง Skill AI" />

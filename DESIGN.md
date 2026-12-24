@@ -65,7 +65,7 @@ Color and drawing are chosen in `lib/content/cover.ts` from the post's place in 
 - **Article:** full-width cover band, title, author and date, body with a sticky "ข่าวเด่น" panel, related shelf
 - **Guide:** title and date checked, answer panel on `--mark-bg` (18px), facts box, body, open questions and answers, numbered sources, then related guides and news. Sticky contents list beside it on desktop. The answer must be on the first screen of a phone. Prompts sit in a wrapping block with a copy button.
 - **Use cases (`/claude`):** a grid of small flat posters, one per line of work, then every use case as a dark tile with a plan badge. On a job page each use case runs result, tool and plan, prompt with copy and "เปิดใน Claude", then what to check. The check line is labelled in `--mark`.
-- **Skills:** starter picks first, one sun-colored band for our own Thai skills, then the catalog, then the job posters.
+- **Skills:** opens with "อยากให้ AI ช่วยทำอะไร": a search box and 12 flat posters, one per result people want. Then one sun-colored band for our own Thai skills, then the 12 groups. A group is one card to start with, the guides and prompts for that job under it, and the other tools as rows. Every tool says what it gives for that job. The kind of software (MCP, CLI) appears only on the tool's own page. Groups live in `lib/content/skill-goals.ts`.
 - **Radius:** 20 lead cards and panels, 14–18 cards and covers, pill for controls
 
 ## Topics
@@ -92,3 +92,4 @@ News topics are sets of existing tags in `lib/content/topics.ts`. A post joins t
 | 2026-12-24 | Lesson titles rewritten in the words people search | The old titles were evocative but matched no search. Lesson bodies are unchanged. |
 | 2026-12-24 | Subscription prices kept in one file | Prices change often. One edit in `content/ai-prices.json` updates every page. |
 | 2026-12-24 | `/claude` use cases by line of work, and our own Thai skills to download | Founder request: update the skills section fully, with complete use cases for Claude. `/skills` brings in most search visitors, so it now leads to work people can do the same day. Plans come from one file, `lib/content/claude-features.ts`. |
+| 2026-12-25 | `/skills` grouped by 12 results instead of by tool type | Founder request: people look for ทำวิดีโอ, ทำเว็บ, ทำบัญชี, not for a plugin or an MCP server. Same page and address, same tools. Groups come from how Thai users really use ChatGPT and Claude, plus Thai search volume. |
