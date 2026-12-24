@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 369,
+  "rotationIndex": 370,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3962,6 +3962,17 @@
       "postId": "122132719431259159",
       "card": "automation/runs/2026-12-25-knowledge-0800-login-vs-row-rules/card.png",
       "angle": "มุมใหม่ (ต่างจาก 27 ก.ย. = โครงร่างข้อมูล 4 ส่วน + ฟีเจอร์คือการกระทำบนข้อมูล + วาดบนกระดาษ; และข่าว 26 ก.ย. = UpGuard ฐานข้อมูล Supabase หลุด) = ล็อกอินไม่เท่ากับแยกข้อมูล: 'ของฉัน' คือการหยิบเฉพาะแถวที่เป็นของฉัน, กรองบนหน้าจอ vs กฎที่ฐานข้อมูล (RLS), อุปมาตู้เอกสารที่รู้ว่าใครยืนอยู่ = จากบท. ตัวอย่างร้านรับออเดอร์ + ทดสอบสองบัญชี + prompt ขอดูกฎจริง = ของเรา; กลไก RLS ตรวจกับ Supabase docs 2026-12-23. เลือกเพราะบทใช้ครั้งเดียวตั้งแต่ ก.ย."
+    },
+    {
+      "date": "2026-12-24",
+      "track": "tools",
+      "subject": "wshobson-agents",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-25T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/wshobson-agents",
+      "postId": "122132785197259159",
+      "card": "automation/runs/2026-12-25-tools-1800-wshobson-market-sizing/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 24 ส.ค. = พื้นที่ context/ต้นทุน และ 28 ต.ค. = agent/skill/command + ติดตั้ง skill เดี่ยว) = ปลั๊กอินธุรกิจ startup-business-analyst คำสั่ง market-opportunity: bottom-up + top-down + ต่างเกิน 30% ต้องอธิบาย + SAM/SOM 3-5 ปี + cite sources + document assumptions. กราวด์: plugins/startup-business-analyst/README.md, commands/market-opportunity.md, docs/plugins.md, marketplace.json (ชื่อ claude-code-workflows) บน main ดึง 2026-12-24. แหล่งข้อมูลแนะนำในคำสั่ง = Census, BLS, Gartner, 10-K จึงเตือนว่าเน้นสหรัฐฯ. ตัวอย่างร้านคั่วกาแฟ (2,000 x 3,000 x 12 = 72 ล้าน) = ตัวเลขสมมติของเรา; prompt ยืมใช้ = ของเรา"
     }
   ]
 }
