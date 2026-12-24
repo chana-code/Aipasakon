@@ -3,8 +3,8 @@ import path from 'node:path';
 import { z } from 'zod';
 
 /**
- * Tool TYPE — the primary grouping axis for the /skills catalog (v2).
- * Skills and plugins come first: they are what people search for, and they work without a terminal.
+ * What kind of software a tool is. A small label on the tool page.
+ * /skills is grouped by what people want done: see skill-goals.ts.
  */
 export const TYPE_META = {
   skill: {
@@ -36,7 +36,7 @@ export type SkillType = z.infer<typeof SkillType>;
 
 /**
  * Legacy outcome categories (v1). Kept optional for back-compat with any file that
- * still carries `category`, but no longer the grouping axis — TYPE is.
+ * still carries `category`. The page uses the groups in skill-goals.ts.
  */
 export const CATEGORIES = {
   build: { label: 'ทำเว็บ/ทำสินค้าให้เสร็จ', blurb: 'อยากมีเว็บหรือสินค้าจริง ๆ โดยไม่ต้องเขียนโค้ดเอง' },
@@ -71,16 +71,6 @@ export const Skill = z.object({
 export const Skills = z.array(Skill);
 export type Skill = z.infer<typeof Skill>;
 
-/** Where to begin, by what the reader does. Shown at the top of /skills, in this order. */
-export const STARTERS: { slug: string; why: string }[] = [
-  { slug: 'anthropic-skills', why: 'ทำงานเอกสาร' },
-  { slug: 'knowledge-work-plugins', why: 'อยากได้ชุดตามแผนก' },
-  { slug: 'markitdown', why: 'มีไฟล์หลายแบบให้ AI อ่าน' },
-  { slug: 'frontend-design', why: 'ให้ AI ทำเว็บแล้วหน้าตาซ้ำ ๆ' },
-  { slug: 'superpowers', why: 'ให้ AI เขียนโปรแกรม' },
-  { slug: 'skill-creator', why: 'อยากทำ Skill เอง' },
-];
-
 const FILE = path.resolve(process.cwd(), 'content/skills.json');
 
 export async function loadSkills(): Promise<Skill[]> {
@@ -91,19 +81,4 @@ export async function loadSkills(): Promise<Skill[]> {
 export async function loadSkill(slug: string): Promise<Skill | undefined> {
   const all = await loadSkills();
   return all.find(s => s.slug === slug);
-}
-
-/** Group skills by TYPE, preserving TYPE_ORDER and dropping empty groups. */
-export function groupByType(skills: Skill[]): Array<{
-  key: SkillType;
-  label: string;
-  blurb: string;
-  skills: Skill[];
-}> {
-  return TYPE_ORDER.map(key => ({
-    key,
-    label: TYPE_META[key].label,
-    blurb: TYPE_META[key].blurb,
-    skills: skills.filter(s => s.type === key),
-  })).filter(g => g.skills.length > 0);
 }

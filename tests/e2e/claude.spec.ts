@@ -45,11 +45,38 @@ test('thai skills download as a zip Claude accepts', async ({ page, request }) =
   }
 });
 
-test('skills page leads to starters, the free Thai set and use cases', async ({ page }) => {
+test('skills page asks what you want done, and a tile jumps to that group', async ({ page }) => {
   await page.goto('/skills');
-  await expect(page.getByRole('heading', { name: 'ไม่รู้จะเริ่มตัวไหน' })).toBeVisible();
+  const tiles = page.locator('#goals a[href^="#"]');
+  await expect(tiles).toHaveCount(12);
+  await tiles.filter({ hasText: 'ทำวิดีโอ' }).click();
+  await expect(page).toHaveURL(/\/skills#video$/);
+  const video = page.locator('section#video');
+  await expect(video.getByRole('heading', { name: 'ทำวิดีโอ' })).toBeInViewport();
+  await expect(video.getByText('เริ่มที่ตัวนี้')).toBeVisible();
+  await expect(video.locator('a[href="/guide/ai-video"]')).toBeVisible();
   await expect(page.locator('main a[href="/skills/thai"]').first()).toBeVisible();
   await expect(page.locator('main a[href="/claude/excel"]').first()).toBeAttached();
+});
+
+test('skills search understands the job in everyday words', async ({ page }) => {
+  await page.goto('/skills');
+  const box = page.getByLabel('ค้นหาจากงานที่อยากทำ');
+  await box.fill('ai ทำคลิป');
+  await expect(page.locator('main a[href="/skills/remotion-skills"]')).toHaveCount(1);
+  await expect(page.locator('section#video')).toHaveCount(0);
+  await box.fill('ใบเสนอราคา');
+  await expect(page.locator('main a[href="/skills/thai#thai-quotation"]')).toHaveCount(1);
+  await box.fill('zzzz');
+  await expect(page.getByText('ไม่พบตัวที่ตรงกับคำนี้')).toBeVisible();
+  await box.fill('');
+  await expect(page.locator('section#video')).toHaveCount(1);
+});
+
+test('a tool page leads back to the job it is for', async ({ page }) => {
+  await page.goto('/skills/remotion-skills');
+  await page.locator('nav[aria-label="ตำแหน่งในเว็บ"] a', { hasText: 'ทำวิดีโอ' }).click();
+  await expect(page).toHaveURL(/\/skills#video$/);
 });
 
 test('new pages fit a phone without scrolling sideways', async ({ page }) => {

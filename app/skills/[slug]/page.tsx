@@ -8,6 +8,7 @@ import { Crumbs } from '@/components/chrome/Crumbs';
 import { loadSkills, loadSkill, TYPE_META } from '@/lib/content/skills';
 import { fetchStars, formatStars } from '@/lib/content/github-stars';
 import { guidesForPost, loadAllGuides } from '@/lib/content/guides';
+import { ACCESS_META, accessOf, goalHref, goalsFor, similarSkills } from '@/lib/content/skill-goals';
 import { caseHref, casesForSkill, loadJobs } from '@/lib/content/use-cases';
 import { GuideLinks } from '@/components/guide/GuideCards';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -48,15 +49,13 @@ export default async function SkillDetailPage({
   const skill = await loadSkill(slug);
   if (!skill) notFound();
 
-  const typeMeta = TYPE_META[skill.type];
+  const goals = goalsFor(skill.slug);
   const stars = await fetchStars(skill.repo);
   const path = `/skills/${skill.slug}`;
   const uses = casesForSkill(await loadJobs(), skill.slug).slice(0, 6);
 
-  // Neighbours in the same group, starting after this one, so every tool is linked from several others.
-  const group = (await loadSkills()).filter(s => s.type === skill.type);
-  const at = group.findIndex(s => s.slug === skill.slug);
-  const similar = [...group.slice(at + 1), ...group.slice(0, at)].slice(0, 6);
+  const all = await loadSkills();
+  const similar = similarSkills(skill.slug, 6).map(near => all.find(s => s.slug === near)!);
   const guides = guidesForPost({ title: skill.name, tags: [...skill.tags, 'Skill', ...(skill.type === 'mcp' ? ['MCP'] : [])] }, await loadAllGuides(), 3);
 
   return (
@@ -69,7 +68,7 @@ export default async function SkillDetailPage({
       />
       <article className="mx-auto max-w-[792px] px-4 pt-6 md:px-6 md:pt-8">
         <div className="mb-6">
-          <Crumbs items={[{ label: 'รวม Skill', href: '/skills' }, { label: typeMeta.label, href: '/skills' }]} />
+          <Crumbs items={[{ label: 'รวม Skill', href: '/skills' }, ...goals.slice(0, 1).map(g => ({ label: g.label, href: goalHref(g) }))]} />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 mb-3">
@@ -82,6 +81,8 @@ export default async function SkillDetailPage({
               {formatStars(stars)}
             </span>
           )}
+          <span className="text-[13px] leading-[1.5] text-fg-3">{TYPE_META[skill.type].label}</span>
+          <span className="text-[13px] leading-[1.5] text-fg-3">{ACCESS_META[accessOf(skill.slug)].label}</span>
         </div>
 
         <h1 className="text-[32px] md:text-[40px] leading-[1.35] font-bold text-fg mb-3">
@@ -142,7 +143,7 @@ export default async function SkillDetailPage({
 
         {similar.length > 0 && (
           <section data-pagefind-ignore className="mt-12">
-            <h2 className="text-[20px] font-bold text-fg">{typeMeta.label} ตัวอื่นที่น่าดู</h2>
+            <h2 className="text-[20px] font-bold text-fg">ตัวอื่นที่ช่วยงานแบบเดียวกัน</h2>
             <ul className="mt-3 divide-y divide-line border-t border-line">
               {similar.map(s => (
                 <li key={s.slug}>

@@ -5,7 +5,7 @@ export function visibleLength(text: string): number {
   return [...text.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, '')].length;
 }
 
-const BANNED = ['—', 'ในยุคที่', 'ในโลกที่', 'ปฏิเสธไม่ได้ว่า', 'พลิกโฉม', 'ตอบโจทย์', 'ครบจบในที่เดียว', 'เราลองแล้ว', 'จากประสบการณ์', 'คลิกที่นี่'];
+export const BANNED = ['—', 'ในยุคที่', 'ในโลกที่', 'ปฏิเสธไม่ได้ว่า', 'พลิกโฉม', 'ตอบโจทย์', 'ครบจบในที่เดียว', 'เราลองแล้ว', 'จากประสบการณ์', 'คลิกที่นี่'];
 
 /** The checkable half of docs/GUIDE-WRITING.md. Returns one line per broken rule. */
 export function guideProblems(g: Guide, known: { slugs: Set<string>; paths: Set<string> }): string[] {
