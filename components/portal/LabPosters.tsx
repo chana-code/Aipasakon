@@ -1,13 +1,13 @@
 import Link from 'next/link';
 import { Play } from 'lucide-react';
 import type { Lab } from '@/lib/lab/registry';
-import type { CoverColor } from '@/lib/content/cover';
+import { artSrc, isDrawing, type CoverColor } from '@/lib/content/cover';
 
 const LOOK: Record<string, { art: string; color: CoverColor }> = {
-  'dissection-lab': { art: 'ong-think', color: 'sun' },
-  'after-send-walkthrough': { art: 'plane', color: 'sky' },
-  'prompt-creator': { art: 'sprout-mix', color: 'blush' },
-  'harness-replay': { art: 'sprout-fix', color: 'leaf' },
+  'dissection-lab': { art: 'microscope', color: 'sun' },
+  'after-send-walkthrough': { art: 'pigeon', color: 'sky' },
+  'prompt-creator': { art: 'camera', color: 'blush' },
+  'harness-replay': { art: 'gears', color: 'leaf' },
 };
 
 /** One hands-on lab: a poster with a play button, then what you will see. */
@@ -22,10 +22,10 @@ export function LabPoster({ lab }: { lab: Lab }) {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`/art/${look.art}.webp`}
+          src={artSrc(look.art)}
           alt=""
           loading="lazy"
-          className={`w-full object-contain ${look.art.startsWith('ong') ? 'h-full object-bottom' : 'h-[88%] pb-5'}`}
+          className={`w-full object-contain ${isDrawing(look.art) ? 'h-[88%] pb-5' : 'h-full pb-6'}`}
         />
         {soon ? (
           <span className="absolute bottom-3 left-3 rounded-full bg-ink px-3.5 py-1.5 text-[14px] font-semibold text-white">เร็ว ๆ นี้</span>

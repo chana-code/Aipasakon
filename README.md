@@ -3,7 +3,7 @@
 Thai AI news site with sourced guides and a free five-level course behind it. Design rules are in `DESIGN.md`.
 
 - **Stack:** Next.js 15, TypeScript, Tailwind CSS, MDX
-- **Content:** lives in `/content/` as MDX (chapters) and JSON (videos, glossary)
+- **Content:** lives in `/content/` as MDX (chapters) and JSON (glossary, saved copy of the video list)
 - **Spec:** `../docs/superpowers/specs/2026-05-21-ai-pasa-kon-website-design.md`
 
 ## Add a news post
@@ -19,12 +19,35 @@ Create `content/blog/<slug>.mdx`:
       - Google
       - ความปลอดภัย
     cover_text: "บรรทัดแรก|บรรทัดสอง"   # optional, short words for the cover
-    cover: /covers/photo.jpg             # optional, a real photo replaces the drawn cover
+    cover_art: piggy-bank                # optional, a picture from content/cover-art.json. Left out, a fitting one that has not been seen lately is picked
+    cover: /covers/photo.jpg             # optional, a full photo replaces the whole poster
     updated: 2026-12-24                  # optional, only when old facts were corrected
     ---
 
 Home, topic pages, page numbers, related stories, sitemap and the share image update on the next build.
 A post also links itself to the guides it is about, through its title and tags (`match` in each guide).
+
+## Videos
+
+`/videos` lists every public clip on the YouTube channel ภาษาคน and reads the channel's feed every hour, so a new upload appears without a deploy. Titles and descriptions follow YouTube. A clip hidden on YouTube disappears here too.
+
+`content/videos.json` is the saved copy, used when YouTube cannot be reached and for what the feed leaves out. After an upload, optionally add an entry there with:
+
+- `seconds`: the length shown on the cover
+- `summary`: our own opening, when the YouTube description starts with a list of sources
+- `posts`: news slugs that tell the same story. The clip is then offered at the end of each, and the clip's page links back
+
+Shorts have pages but are not indexed.
+
+## Cover pictures
+
+`content/cover-art.json` lists the pictures: maker, license, source, and the `topics` and `words` used to pick one automatically. Files are `public/art/photo/<name>.webp` and `public/art/og/<name>.png` (share cards).
+
+To add one, find a photo on Wikimedia Commons that is public domain, CC0 or CC BY (not BY-SA), then:
+
+    npm run art:add -- <name> <photo file> --source <Commons page> --by "<maker>" --license "CC BY 4.0" --license-url <url> --title "<title>"
+
+It cuts the subject out, recolors it and adds the entry. It needs a Mac. Every picture is credited on `/credits` and under the stories that use it.
 
 ## Add or update a Claude use case
 
@@ -47,7 +70,7 @@ A guide answers one search question at `/guide/<slug>`. Rules and frontmatter: `
 
 - `/sitemap.xml`, `/news-sitemap.xml` (last two days) and `/rss.xml` are built from the content.
 - The `.txt` file with a long name in `public/` is the IndexNow key that lets us tell Bing about new pages. Keep it.
-- `/videos` and members-only articles are set to noindex. Remove that from `app/videos` when real clips are up.
+- Shorts pages, `/credits` and members-only articles are set to noindex.
 
 ## Develop
 

@@ -4,13 +4,15 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import Link from 'next/link';
 import { formatPostDate, loadAllPosts, loadPost } from '@/lib/content/blog';
-import { coverFor, postOgImage } from '@/lib/content/cover';
+import { LIBRARY, coverFor, postOgImage } from '@/lib/content/cover';
 import { primaryCategory, relatedPosts, topicForTag, topicHref } from '@/lib/content/topics';
 import { guidesForPost, loadAllGuides } from '@/lib/content/guides';
 import { Crumbs } from '@/components/chrome/Crumbs';
 import { GuideLinks } from '@/components/guide/GuideCards';
 import { PostMeta, ShelfCard } from '@/components/news/PostCards';
 import { PostCover, PosterArt } from '@/components/news/Cover';
+import { PostVideo } from '@/components/video/VideoCards';
+import { loadAllVideos, videoForPost } from '@/lib/content/videos';
 import { SectionHead } from '@/components/news/SectionHead';
 import { Shelf } from '@/components/news/Shelf';
 import { SITE, metaDescription } from '@/lib/seo/site';
@@ -69,11 +71,13 @@ export default async function BlogPostPage({
   const description = metaDescription(post.summary || post.body);
   const all = await loadAllPosts();
   const cover = coverFor(post);
+  const photo = post.cover ? undefined : LIBRARY[cover.art];
   const category = primaryCategory(post);
   const highlights = all.filter(p => p.slug !== post.slug).slice(0, 4);
   const shown = new Set(highlights.map(p => p.slug));
   const related = relatedPosts(post, all.filter(p => !shown.has(p.slug)), 8);
   const guides = guidesForPost(post, await loadAllGuides(), 3);
+  const video = videoForPost(await loadAllVideos(), post.slug);
 
   return (
     <div>
@@ -123,9 +127,15 @@ export default async function BlogPostPage({
               <div className="prose-chapter max-w-[740px] text-[17px] leading-[1.85] text-fg-2">
                 <MDXRemote source={post.body} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
               </div>
+              {video && <PostVideo video={video} />}
               <GuideLinks guides={guides} />
+              {photo && (
+                <p data-pagefind-ignore className="mt-10 max-w-[740px] text-[13px] leading-[1.7] text-fg-3">
+                  ภาพปก: <a href={photo.source} target="_blank" rel="noopener" className="text-fg-3 underline underline-offset-4 hover:text-fg">{photo.by}</a>, {photo.license} (ตัดพื้นหลังและปรับสี)
+                </p>
+              )}
               {post.tags.length > 0 && (
-                <ul aria-label="แท็ก" className="mt-10 flex max-w-[740px] flex-wrap gap-2 border-t border-line pt-6">
+                <ul aria-label="แท็ก" className="mt-5 flex max-w-[740px] flex-wrap gap-2 border-t border-line pt-6">
                   {post.tags.map(t => {
                     const topic = topicForTag(t);
                     const chip = 'inline-block rounded-full bg-card px-3.5 py-1.5 text-[14px] leading-[1.5]';

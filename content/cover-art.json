@@ -1,0 +1,1554 @@
+{
+  "abacus": {
+    "ratio": 0.91,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "คณิต",
+      "นักเรียน",
+      "โรงเรียน"
+    ],
+    "title": "Schoty abacus",
+    "by": "Not stated, uploaded by Termi",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Schoty_abacus.jpg"
+  },
+  "arcade-button": {
+    "ratio": 0.96,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "ปุ่ม"
+    ],
+    "title": "Big Red Button (7464994482)",
+    "by": "Alan Levine from Archydal, Canada",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Big_Red_Button_(7464994482).jpg"
+  },
+  "banana": {
+    "ratio": 1.25,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "banana"
+    ],
+    "title": "Banana II (3337144069)",
+    "by": "Yngvar Johnsen from Oslo, Norway",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Banana_II_(3337144069).jpg"
+  },
+  "battery": {
+    "ratio": 0.45,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "แบตเตอรี่",
+      "flash"
+    ],
+    "title": "Pila di Volta",
+    "by": "Luigi Chiesa",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Pila_di_Volta.jpg"
+  },
+  "bear": {
+    "ratio": 0.68,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "แคลิฟอร์เนีย"
+    ],
+    "title": "200 series bears seen in 2022 and first identified in 2021 (52457129170)",
+    "by": "KatmaiNPS",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:200_series_bears_seen_in_2022_and_first_identified_in_2021_(52457129170).jpg"
+  },
+  "bicycle": {
+    "ratio": 1.29,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "มือใหม่"
+    ],
+    "title": "1886 Starley 'Rover' Safety Cycle British Motor Museum 09-2016 (29928044262)",
+    "by": "Karen Roe from Bury St Edmunds, Suffolk, UK, United Kingdom",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1886_Starley_%27Rover%27_Safety_Cycle_British_Motor_Museum_09-2016_(29928044262).jpg"
+  },
+  "billboard": {
+    "ratio": 1.06,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "ป้ายโฆษณา"
+    ],
+    "title": "Atb-billboard6586",
+    "by": "Myke2020 at English Wikipedia",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Atb-billboard6586.JPG"
+  },
+  "binoculars": {
+    "ratio": 1,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "สอดแนม",
+      "ค้นเจอ"
+    ],
+    "title": "Binoculars (AM 2004.5.5-3)",
+    "by": "Auckland Museum",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Binoculars_(AM_2004.5.5-3).jpg"
+  },
+  "books": {
+    "ratio": 1.11,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "หนังสือ",
+      "ลิขสิทธิ์"
+    ],
+    "title": "A day in history 160926-F-RN654-013",
+    "by": "Airman 1st Class Gabrielle Spradling",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:A_day_in_history_160926-F-RN654-013.jpg"
+  },
+  "boxing-gloves": {
+    "ratio": 1.4,
+    "topics": [
+      "agent"
+    ],
+    "words": [
+      "แข่ง",
+      "สู้"
+    ],
+    "title": "Guantes",
+    "by": "Rikimaru123",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Guantes.JPG"
+  },
+  "bricks": {
+    "ratio": 1.19,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "databricks"
+    ],
+    "title": "Brick",
+    "by": "Andrewlister",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Brick.jpg"
+  },
+  "camera": {
+    "ratio": 0.96,
+    "topics": [],
+    "words": [],
+    "reserved": true,
+    "title": "Hasselblad 500 CM",
+    "by": "デニス モジョ",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hasselblad_500_CM.jpg"
+  },
+  "cardboard-box": {
+    "ratio": 1.26,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "amazon",
+      "พัสดุ"
+    ],
+    "title": "Cardboard Boxes and their History",
+    "by": "Creativity103",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cardboard_Boxes_and_their_History.jpg"
+  },
+  "cash-register": {
+    "ratio": 0.88,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "ค่าใช้จ่าย",
+      "จ่ายเงิน"
+    ],
+    "title": "Kassa van het merk Hugin - INDUS V09876",
+    "by": "Industriemuseum Gent",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Kassa_van_het_merk_Hugin_-_INDUS_V09876.JPG"
+  },
+  "cassette": {
+    "ratio": 1.45,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "ถอดเสียง",
+      "เทป"
+    ],
+    "title": "Commodore-Datasette-C2N-Mk1-Front",
+    "by": "Evan-Amos",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Commodore-Datasette-C2N-Mk1-Front.jpg"
+  },
+  "cat": {
+    "ratio": 0.55,
+    "topics": [
+      "agent"
+    ],
+    "words": [
+      "แมว"
+    ],
+    "title": "European male cat 2026",
+    "by": "Nick.mon",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:European_male_cat_2026.jpg"
+  },
+  "chicken": {
+    "ratio": 0.9,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "ไก่",
+      "recursive",
+      "สร้างตัวเอง"
+    ],
+    "title": "Bantam Hen",
+    "by": "Just chaos",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bantam_Hen.jpg"
+  },
+  "clapperboard": {
+    "ratio": 0.78,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "วิดีโอ",
+      "video"
+    ],
+    "title": "Avenue of Stars in Hong Kong(2)",
+    "by": "Alancrh",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Avenue_of_Stars_in_Hong_Kong(2).jpg"
+  },
+  "coffee": {
+    "ratio": 1.01,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "ทำงานเป็นชั่วโมง",
+      "พักงาน"
+    ],
+    "title": "Latte and dark coffee",
+    "by": "Bex Walton",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Latte_and_dark_coffee.jpg"
+  },
+  "combination-lock": {
+    "ratio": 0.9,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "รหัสผ่าน"
+    ],
+    "title": "5-digit Wordlock locked with combination Basin and hardened shackle",
+    "by": "Mysid",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:5-digit_Wordlock_locked_with_combination_Basin_and_hardened_shackle.jpg"
+  },
+  "compass": {
+    "ratio": 0.46,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "นำทาง",
+      "แผนที่"
+    ],
+    "title": "Walkers compass arp",
+    "by": "Arpingstone",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Walkers_compass_arp.jpg"
+  },
+  "crt-tv": {
+    "ratio": 1.06,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "youtube",
+      "ทีวี"
+    ],
+    "title": "Trinitron computer-monitor",
+    "by": "Daniel Christensen",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trinitron_computer-monitor.jpg"
+  },
+  "dartboard": {
+    "ratio": 0.99,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "ความแม่น",
+      "แม่นยำ"
+    ],
+    "title": "FivesDartboard",
+    "by": "Andy Roberts from East London, England",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:FivesDartboard.jpg"
+  },
+  "digital-clock": {
+    "ratio": 1.91,
+    "topics": [
+      "agent"
+    ],
+    "words": [
+      "ตั้งเวลา",
+      "อัตโนมัติ"
+    ],
+    "title": "Morphy Richards Touch-Me clock radio",
+    "by": "Multicherry",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Morphy_Richards_Touch-Me_clock_radio.jpg"
+  },
+  "door-knocker": {
+    "ratio": 0.53,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "ประตู",
+      "สมัครงาน",
+      "คนจบใหม่"
+    ],
+    "title": "Door Knocker",
+    "by": "Fancibaer",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Door_Knocker.JPG"
+  },
+  "elephant": {
+    "ratio": 1.49,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "ประเทศไทย",
+      "คนไทย"
+    ],
+    "title": "Angry elephant ears",
+    "by": "Mister-E",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Angry_elephant_ears.jpg"
+  },
+  "enigma": {
+    "ratio": 0.71,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "เข้ารหัส",
+      "ถอดรหัส"
+    ],
+    "title": "LGD 8293-2",
+    "by": "Łukasz Gdak",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:LGD_8293-2.jpg"
+  },
+  "eraser": {
+    "ratio": 2.43,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "แก้ภาพ",
+      "ลบ"
+    ],
+    "title": "Office-pink-erasers",
+    "by": "Evan-Amos",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Office-pink-erasers.jpg"
+  },
+  "ethernet": {
+    "ratio": 1.09,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "อินเทอร์เน็ต",
+      "ออฟไลน์"
+    ],
+    "title": "Rj-45 male compare 2",
+    "by": "Baran Ivo",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Rj-45_male_compare_2.jpg"
+  },
+  "eu-flag": {
+    "ratio": 1.38,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "ยุโรป",
+      "eu ai act"
+    ],
+    "title": "European Union flag contrast increased",
+    "by": "You for Me and Me for You",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:European_Union_flag_contrast_increased.png"
+  },
+  "filing-cabinet": {
+    "ratio": 0.94,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "ประวัติแชต",
+      "เก็บข้อมูล"
+    ],
+    "title": "Wooden file cabinet with rollers",
+    "by": "TheLivingRoominKenmore",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wooden_file_cabinet_with_rollers.jpg"
+  },
+  "film-projector": {
+    "ratio": 0.8,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "ภาพยนตร์",
+      "หนัง"
+    ],
+    "title": "1939 Kaystone 16mm Silent Projector - Kolkata 20170506115106",
+    "by": "Biswarup Ganguly",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1939_Kaystone_16mm_Silent_Projector_-_Kolkata_20170506115106.jpg"
+  },
+  "flask": {
+    "ratio": 1.32,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "distillation",
+      "ทดลอง"
+    ],
+    "title": "Alambique 056",
+    "by": "Tamorlan",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alambique_056.jpg"
+  },
+  "gavel": {
+    "ratio": 2.38,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "ประมูล",
+      "คดี"
+    ],
+    "title": "Air Force gavel (cropped)",
+    "by": "U.S. Air Force photo/Airman 1st Class Grace Lee",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Air_Force_gavel_(cropped).JPG"
+  },
+  "gears": {
+    "ratio": 1.2,
+    "topics": [],
+    "words": [],
+    "reserved": true,
+    "title": "Helical Gears",
+    "by": "Arthur Clarke at English Wikipedia",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Helical_Gears.jpg"
+  },
+  "globe": {
+    "ratio": 0.83,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "ทั่วโลก"
+    ],
+    "title": "A reconstruction of the globe of Crates of Mallus (2nd c. B.C.), Kotsanas Museum of Ancient Greek Technology",
+    "by": "Aga39memnon",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_reconstruction_of_the_globe_of_Crates_of_Mallus_(2nd_c._B.C.),_Kotsanas_Museum_of_Ancient_Greek_Technology.jpg"
+  },
+  "gramophone": {
+    "ratio": 2.16,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "เพลง",
+      "ดนตรี"
+    ],
+    "title": "Thorens TD124 mkii + SME 3012 (9509758745) (cropped)",
+    "by": "Jacques from Cape Town, South Africa",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Thorens_TD124_mkii_%2B_SME_3012_(9509758745)_(cropped).jpg"
+  },
+  "graphics-card": {
+    "ratio": 1.43,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "nvidia",
+      "ชิป",
+      "gpu"
+    ],
+    "title": "Palit GeForce RTX 5090 Gamerock 20250530 HOF4166 RAW-Export",
+    "by": "PantheraLeo1359531",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Palit_GeForce_RTX_5090_Gamerock_20250530_HOF4166_RAW-Export.png"
+  },
+  "handcuffs": {
+    "ratio": 1.61,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "แฮก",
+      "อาชญากรรม"
+    ],
+    "title": "A PAIR OF HANDCUFFS CONNECTED BY STEEL CHAIN. MARKINGS ON ONE CUFF (6a69130d-0353-b501-71b9-9f263f99fefb)",
+    "by": "NPS Photo",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:A_PAIR_OF_HANDCUFFS_CONNECTED_BY_STEEL_CHAIN._MARKINGS_ON_ONE_CUFF_(6a69130d-0353-b501-71b9-9f263f99fefb).jpg"
+  },
+  "hard-disk": {
+    "ratio": 0.77,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "disk",
+      "ไฟล์ในเครื่อง"
+    ],
+    "title": "ST3320620AS",
+    "by": "User5515",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:ST3320620AS.jpg"
+  },
+  "headphones": {
+    "ratio": 0.89,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "ฟังเสียง"
+    ],
+    "title": "Communication Headset",
+    "by": "Chuck Kardous",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Communication_Headset.jpg"
+  },
+  "ink-bottle": {
+    "ratio": 1.45,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "inkling",
+      "หมึก"
+    ],
+    "title": "Füller-tinte hg",
+    "by": "Hannes Grobe",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:F%C3%BCller-tinte_hg.jpg"
+  },
+  "joystick": {
+    "ratio": 0.99,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "เกม"
+    ],
+    "title": "Atari-2600-Joystick",
+    "by": "Evan-Amos",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Atari-2600-Joystick.jpg"
+  },
+  "keys": {
+    "ratio": 1.2,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "api key",
+      "กุญแจ"
+    ],
+    "title": "Solex 99 30 padlock with keys (DSCF2659)",
+    "by": "Trougnouf",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Solex_99_30_padlock_with_keys_(DSCF2659).jpg"
+  },
+  "knight-helmet": {
+    "ratio": 1.04,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "ไซเบอร์",
+      "ป้องกัน"
+    ],
+    "title": "German - Close Helmet of the \"Maximilian\" Style - Walters 51465 - Profile",
+    "by": "Anonymous (Germany)",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:German_-_Close_Helmet_of_the_%22Maximilian%22_Style_-_Walters_51465_-_Profile.jpg"
+  },
+  "lego": {
+    "ratio": 2.81,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "widget",
+      "ตัวต่อ"
+    ],
+    "title": "250 365 - Bricks (4247555680)",
+    "by": "Kenny Louie from Vancouver, Canada",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:250_365_-_Bricks_(4247555680).jpg"
+  },
+  "lifebuoy": {
+    "ratio": 0.97,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "ช่วยเหลือ"
+    ],
+    "title": "Lifebelt Commander British Forces Malta MMM",
+    "by": "Marie-Lan Nguyen",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Lifebelt_Commander_British_Forces_Malta_MMM.jpg"
+  },
+  "light-switch": {
+    "ratio": 0.65,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "วิธีปิด",
+      "ปิดฟีเจอร์"
+    ],
+    "title": "LightSwitch",
+    "by": "McNairBF",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:LightSwitch.jpg"
+  },
+  "lighthouse": {
+    "ratio": 0.32,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "คำเตือน"
+    ],
+    "title": "Btv1b10572088s phare de Cordouan retouche",
+    "by": "Charles Mercereau",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Btv1b10572088s_phare_de_Cordouan_retouche.jpg"
+  },
+  "locomotive": {
+    "ratio": 2.37,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "โครงสร้างพื้นฐาน"
+    ],
+    "title": "200th steam locomotive built by Clyde TF 1164 from The Powerhouse Museum",
+    "by": "Clyde works in Granville, NSW",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:200th_steam_locomotive_built_by_Clyde_TF_1164_from_The_Powerhouse_Museum.jpg"
+  },
+  "luggage-tag": {
+    "ratio": 0.85,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "ป้าย",
+      "ฉลาก"
+    ],
+    "title": "Reeve Aleutian bag tag DUT back",
+    "by": "Piergiuliano Chesi",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Reeve_Aleutian_bag_tag_DUT_back.jpg"
+  },
+  "macintosh": {
+    "ratio": 0.93,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "mac",
+      "คอมพิวเตอร์"
+    ],
+    "title": "Apple Macintosh Plus white background (cropped)",
+    "by": "Felix Winkelnkemper",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_Macintosh_Plus_white_background_(cropped).jpg"
+  },
+  "magnet": {
+    "ratio": 1.1,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "ดึงลูกค้า",
+      "ลูกค้า"
+    ],
+    "title": "Magnetron magnet",
+    "by": "Chetvorno",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Magnetron_magnet.JPG"
+  },
+  "magnifier": {
+    "ratio": 1.25,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "ลายน้ำ",
+      "ตรวจสอบ"
+    ],
+    "title": "Alpha-pennen onder een loep, Bestanddeelnr 189-0364",
+    "by": "Willem van de Poll",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Alpha-pennen_onder_een_loep,_Bestanddeelnr_189-0364.jpg"
+  },
+  "mailbox": {
+    "ratio": 0.44,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "อีเมล",
+      "email"
+    ],
+    "title": "CanadaPost Mailbox in Markham, Ontario",
+    "by": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CanadaPost_Mailbox_in_Markham,_Ontario.jpg"
+  },
+  "marionette": {
+    "ratio": 0.83,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "อวตาร",
+      "avatar"
+    ],
+    "title": "\"I will not miss any party with live people. Tonight will be Magic!\" (48039005108)",
+    "by": "Ralf Steinberger from Milan, Berlin + Munich, Italy + Germany",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:%22I_will_not_miss_any_party_with_live_people._Tonight_will_be_Magic!%22_(48039005108).jpg"
+  },
+  "mask": {
+    "ratio": 0.72,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "ปลอม",
+      "deepfake"
+    ],
+    "title": "Beak doctor mask",
+    "by": "Tracy",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beak_doctor_mask.jpg"
+  },
+  "megaphone": {
+    "ratio": 0.98,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "โฆษณา",
+      "การตลาด"
+    ],
+    "title": "電気メガホンEM-202",
+    "by": "実用",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%9B%BB%E6%B0%97%E3%83%A1%E3%82%AC%E3%83%9B%E3%83%B3EM-202.JPG"
+  },
+  "microphone": {
+    "ratio": 0.65,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "พูด",
+      "พอดแคสต์"
+    ],
+    "title": "Western Electric double button carbon microphone",
+    "by": "Daderot and Chetvorno",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Western_Electric_double_button_carbon_microphone.jpg"
+  },
+  "microscope": {
+    "ratio": 0.62,
+    "topics": [],
+    "words": [],
+    "reserved": true,
+    "title": "Optical microscope nikon alphaphot",
+    "by": "GcG(jawp)",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Optical_microscope_nikon_alphaphot.jpg"
+  },
+  "moon": {
+    "ratio": 1,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "kimi",
+      "moonshot"
+    ],
+    "title": "20110119 moon-001 (Rotated + Sharpened)",
+    "by": "Nienetwiler",
+    "license": "CC BY 2.5",
+    "license_url": "https://creativecommons.org/licenses/by/2.5/ch/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:20110119_moon-001_(Rotated_%2B_Sharpened).jpg"
+  },
+  "mouse": {
+    "ratio": 1.68,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "คลิก",
+      "เว็บไซต์"
+    ],
+    "title": "MS-Arc-Mouse",
+    "by": "Evan-Amos",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:MS-Arc-Mouse.jpg"
+  },
+  "notebook-pen": {
+    "ratio": 1.06,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "จด",
+      "โน้ต"
+    ],
+    "title": "Notebooks",
+    "by": "L.Marie",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Notebooks.jpg"
+  },
+  "open-sign": {
+    "ratio": 1.41,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "ร้านค้า",
+      "shopify"
+    ],
+    "title": "Neon Open Sign",
+    "by": "Aaron Pruzaniec",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Neon_Open_Sign.jpg"
+  },
+  "owl": {
+    "ratio": 0.71,
+    "topics": [
+      "agent"
+    ],
+    "words": [
+      "กลางคืน",
+      "ตลอดเวลา"
+    ],
+    "title": "SpottedEagleOwl2539MGEyeLid",
+    "by": "GalliasM",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:SpottedEagleOwl2539MGEyeLid.jpg"
+  },
+  "pad-thai": {
+    "ratio": 1.22,
+    "topics": [
+      "agent"
+    ],
+    "words": [
+      "อาหาร",
+      "ร้านอาหาร"
+    ],
+    "title": "Ang Thong (2024) - \"ancient\" pad thai ผัดไทยโบราณ",
+    "by": "Chainwit.",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ang_Thong_(2024)_-_%22ancient%22_pad_thai_%E0%B8%9C%E0%B8%B1%E0%B8%94%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B9%82%E0%B8%9A%E0%B8%A3%E0%B8%B2%E0%B8%93.jpg"
+  },
+  "padlock": {
+    "ratio": 0.5,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "signal",
+      "ล็อก"
+    ],
+    "title": "Padlock 4 combination",
+    "by": "wdwd",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Padlock_4_combination.JPG"
+  },
+  "paint-palette": {
+    "ratio": 1.45,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "ออกแบบ",
+      "ศิลปะ"
+    ],
+    "title": "Art tools and paint palette set up for a creative session",
+    "by": "Shixart1985",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Art_tools_and_paint_palette_set_up_for_a_creative_session.jpg"
+  },
+  "paper-stack": {
+    "ratio": 1.37,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "เอกสาร"
+    ],
+    "title": "1976 Campaign binder",
+    "by": "Unknown author",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:1976_Campaign_binder.JPG"
+  },
+  "parachute": {
+    "ratio": 1.7,
+    "topics": [
+      "agent"
+    ],
+    "words": [
+      "กระโดด"
+    ],
+    "title": "Parachute Descent",
+    "by": "SkydivePhoto",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Parachute_Descent.jpg"
+  },
+  "park-bench": {
+    "ratio": 1.63,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "สาธารณะ"
+    ],
+    "title": "Seat made from pallets (48338688522)",
+    "by": "S. Rae from Scotland, UK",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Seat_made_from_pallets_(48338688522).jpg"
+  },
+  "parrot": {
+    "ratio": 0.43,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "ภาษาไทย",
+      "พูดไทย"
+    ],
+    "title": "Ara macao 411126004",
+    "by": "cello caruso-turiello",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ara_macao_411126004.jpg"
+  },
+  "pencils": {
+    "ratio": 1.8,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "วาด"
+    ],
+    "title": "Colored-Pencils",
+    "by": "Evan-Amos",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Colored-Pencils.jpg"
+  },
+  "piano": {
+    "ratio": 0.84,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "opus"
+    ],
+    "title": "Grand Piano 1781 France - Louis Bas",
+    "by": "Charvex",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Piano_1781_France_-_Louis_Bas.jpg"
+  },
+  "pigeon": {
+    "ratio": 1.6,
+    "topics": [],
+    "words": [],
+    "reserved": true,
+    "title": "Columba livia (Rock Dove, wild), Duncansby Head, Caithness, Scotland 1",
+    "by": "william_stephens",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Columba_livia_(Rock_Dove,_wild),_Duncansby_Head,_Caithness,_Scotland_1.jpg"
+  },
+  "piggy-bank": {
+    "ratio": 0.89,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "ออมเงิน",
+      "เงินฝาก"
+    ],
+    "title": "Sparschwein Haspa02",
+    "by": "GeorgHH",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Sparschwein_Haspa02.jpg"
+  },
+  "pizza": {
+    "ratio": 0.93,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "โควตา",
+      "แบ่ง"
+    ],
+    "title": "Pizza-3007395",
+    "by": "igorovsyannykov",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Pizza-3007395.jpg"
+  },
+  "radio": {
+    "ratio": 1.34,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "ฟีด",
+      "วิทยุ"
+    ],
+    "title": "Sanyo Transistor",
+    "by": "Jorge Barrios",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Sanyo_Transistor.jpg"
+  },
+  "remote": {
+    "ratio": 1.02,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "สั่งงาน"
+    ],
+    "title": "Nuon-N2000-Remote-Control",
+    "by": "Evan-Amos",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Nuon-N2000-Remote-Control.jpg"
+  },
+  "rocket": {
+    "ratio": 1.21,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "เปิดตัว"
+    ],
+    "title": "Atlantis taking off on STS-27",
+    "by": "NASA",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Atlantis_taking_off_on_STS-27.jpg"
+  },
+  "rotary-phone": {
+    "ratio": 0.57,
+    "topics": [
+      "agent"
+    ],
+    "words": [
+      "วางสาย"
+    ],
+    "title": "TrimlineExposed",
+    "by": "ProhibitOnions at English Wikipedia",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:TrimlineExposed.jpg"
+  },
+  "rubber-stamp": {
+    "ratio": 0.87,
+    "topics": [
+      "agent"
+    ],
+    "words": [
+      "อนุมัติ",
+      "รับรอง"
+    ],
+    "title": "2026 Warszawa Stacja Muzeum, 25",
+    "by": "Cybularny",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:2026_Warszawa_Stacja_Muzeum,_25.jpg"
+  },
+  "running-shoe": {
+    "ratio": 1.22,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "เร็วขึ้น"
+    ],
+    "title": "Nike dunk",
+    "by": "William Mucci",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Nike_dunk.jpg"
+  },
+  "safe": {
+    "ratio": 0.66,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "ฐานข้อมูล"
+    ],
+    "title": "Bank vault 1901",
+    "by": "P199",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Bank_vault_1901.jpg"
+  },
+  "satellite-dish": {
+    "ratio": 0.84,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "สัญญาณ",
+      "ดาวเทียม"
+    ],
+    "title": "Goldstone DSN antenna",
+    "by": "Not stated, uploaded by Edward",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Goldstone_DSN_antenna.jpg"
+  },
+  "scales": {
+    "ratio": 0.99,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "ศาล",
+      "ทนาย",
+      "ยุติธรรม"
+    ],
+    "title": "360SilbrigeWaage2",
+    "by": "HelgeRieder",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:360SilbrigeWaage2.jpg"
+  },
+  "service-bell": {
+    "ratio": 0.87,
+    "topics": [
+      "agent"
+    ],
+    "words": [
+      "จองร้าน",
+      "โรงแรม"
+    ],
+    "title": "Small Bell",
+    "by": "Kapoios2026",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Small_Bell.png"
+  },
+  "shopping-cart": {
+    "ratio": 1.1,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "ช้อป",
+      "ซื้อของ"
+    ],
+    "title": "Carrinhosupermercado",
+    "by": "Andrevruas",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Carrinhosupermercado.JPG"
+  },
+  "smartphone": {
+    "ratio": 0.57,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "samsung",
+      "มือถือ",
+      "สมาร์ตโฟน"
+    ],
+    "title": "20240419 삼성 갤럭시 S24 울트라",
+    "by": "Striker9498",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:20240419_%EC%82%BC%EC%84%B1_%EA%B0%A4%EB%9F%AD%EC%8B%9C_S24_%EC%9A%B8%ED%8A%B8%EB%9D%BC.jpg"
+  },
+  "sparkler": {
+    "ratio": 0.97,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "spark"
+    ],
+    "title": "Bougie3",
+    "by": "[2]",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bougie3.jpg"
+  },
+  "stethoscope": {
+    "ratio": 0.86,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "หมอ",
+      "แพทย์",
+      "สุขภาพ"
+    ],
+    "title": "A 19th century stethoscope witha bell-shaped end Wellcome L0035429",
+    "by": "Wellcome Collection",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_19th_century_stethoscope_witha_bell-shaped_end_Wellcome_L0035429.jpg"
+  },
+  "sticky-notes": {
+    "ratio": 1.16,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "whiteboard",
+      "ไวท์บอร์ด"
+    ],
+    "title": "2010-07-26- Today's theme is the color pink. Find something that's pink and make a creative photo. -ds253 (4832893995)",
+    "by": "cogdogblog",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:2010-07-26-_Today%27s_theme_is_the_color_pink._Find_something_that%27s_pink_and_make_a_creative_photo._-ds253_(4832893995).jpg"
+  },
+  "stop-sign": {
+    "ratio": 1,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "บล็อก",
+      "ห้าม"
+    ],
+    "title": "206 Stoj, daj prednosť v jazde!",
+    "by": "Ministerstvo dopravy a výstavby SR",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:206_Stoj,_daj_prednos%C5%A5_v_jazde!.jpg"
+  },
+  "swiss-knife": {
+    "ratio": 1.1,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "รวมเป็นตัวเดียว",
+      "ครบในที่เดียว"
+    ],
+    "title": "Victorinox Classic Edelweiss (2678058996)",
+    "by": "James Case from Philadelphia, Mississippi, U.S.A.",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Victorinox_Classic_Edelweiss_(2678058996).jpg"
+  },
+  "taxi": {
+    "ratio": 1.41,
+    "topics": [
+      "agent"
+    ],
+    "words": [
+      "uber",
+      "เรียกรถ",
+      "grab"
+    ],
+    "title": "Old checker cab",
+    "by": "zombieite (Flickr)",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Old_checker_cab.jpg"
+  },
+  "thinker": {
+    "ratio": 0.74,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "คิด",
+      "reasoning"
+    ],
+    "title": "Le Penseur by Rodin (Kunsthalle Bielefeld) 2014-04-10",
+    "by": "Kaisching",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Le_Penseur_by_Rodin_(Kunsthalle_Bielefeld)_2014-04-10.JPG"
+  },
+  "toolbox": {
+    "ratio": 1.08,
+    "topics": [
+      "tools"
+    ],
+    "words": [
+      "เครื่องมือช่าง"
+    ],
+    "title": "Työkalulaatikko, joka on ollut työntekijän matkassa turbiinien ja puuhiomakoneiden asennustehtävissä 1950-luvulla. Tampellan konepaja, Tampere. Tampereen museot. Kuva Reetta Tervakangas, Vapriikin kuva-arkisto. (16431673676)",
+    "by": "Museokeskus Vapriikki",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ty%C3%B6kalulaatikko,_joka_on_ollut_ty%C3%B6ntekij%C3%A4n_matkassa_turbiinien_ja_puuhiomakoneiden_asennusteht%C3%A4viss%C3%A4_1950-luvulla._Tampellan_konepaja,_Tampere._Tampereen_museot._Kuva_Reetta_Tervakangas,_Vapriikin_kuva-arkisto._(16431673676).jpg"
+  },
+  "tortoise": {
+    "ratio": 1.78,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "fable"
+    ],
+    "title": "Chelonoidis porteri 114750622",
+    "by": "ajott",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chelonoidis_porteri_114750622.jpg"
+  },
+  "traffic-light": {
+    "ratio": 0.29,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "กฎหมาย",
+      "ข้อบังคับ"
+    ],
+    "title": "Modern British LED Traffic Light",
+    "by": "Unisouth",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Modern_British_LED_Traffic_Light.jpg"
+  },
+  "trophy": {
+    "ratio": 0.65,
+    "topics": [
+      "models"
+    ],
+    "words": [
+      "ชนะ",
+      "อันดับหนึ่ง"
+    ],
+    "title": "1934 Melbourne Cup, National Museum of Australia",
+    "by": "Made by James Steeth for William Drummond Co",
+    "license": "CC BY 3.0",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/au/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:1934_Melbourne_Cup,_National_Museum_of_Australia.jpg"
+  },
+  "tuk-tuk": {
+    "ratio": 1.38,
+    "topics": [
+      "business"
+    ],
+    "words": [
+      "สตาร์ตอัปไทย",
+      "กรุงเทพ"
+    ],
+    "title": "(THA-Bangkok) Tuk-tuk สก1074 2024-02-10",
+    "by": "S5A-0043",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:(THA-Bangkok)_Tuk-tuk_%E0%B8%AA%E0%B8%811074_2024-02-10.jpg"
+  },
+  "typewriter": {
+    "ratio": 1.06,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "งานเขียน",
+      "นักเขียน"
+    ],
+    "title": "1920s Underwood SE layout",
+    "by": "Anonimski",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:1920s_Underwood_SE_layout.JPG"
+  },
+  "umbrella": {
+    "ratio": 2.08,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "ประกันภัย"
+    ],
+    "title": "Umbrella-C7068",
+    "by": "Fg2",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Umbrella-C7068.jpg"
+  },
+  "wallet": {
+    "ratio": 1.48,
+    "topics": [
+      "safety"
+    ],
+    "words": [
+      "กระเป๋า",
+      "wallet"
+    ],
+    "title": "Japanese Wallet",
+    "by": "TTTNIS",
+    "license": "Public domain",
+    "license_url": "",
+    "source": "https://commons.wikimedia.org/wiki/File:Japanese_Wallet.JPG"
+  },
+  "water-tap": {
+    "ratio": 0.81,
+    "topics": [
+      "society"
+    ],
+    "words": [
+      "น้ำ"
+    ],
+    "title": "4 SAM 3857 (4921714566)",
+    "by": "Alec Perkins from Hoboken, USA",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:4_SAM_3857_(4921714566).jpg"
+  },
+  "wedding-cake": {
+    "ratio": 0.67,
+    "topics": [
+      "agent"
+    ],
+    "words": [
+      "แต่งงาน"
+    ],
+    "title": "Wedding cake with pillar supports, 2009",
+    "by": "shine oa",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wedding_cake_with_pillar_supports,_2009.jpg"
+  }
+}

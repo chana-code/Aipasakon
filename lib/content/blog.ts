@@ -2,6 +2,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { z } from 'zod';
+import { assignArt } from './cover';
 
 export const BlogFrontmatter = z.object({
   title: z.string().min(1),
@@ -14,18 +15,22 @@ export const BlogFrontmatter = z.object({
   cover: z.string().optional(),
   /** Short poster headline, lines separated by "|". Example: "แชตกับ AI|กลายเป็นโฆษณา" */
   cover_text: z.string().optional(),
+  /** Which picture stands on the cover: a name from `content/cover-art.json`. When absent, one is picked. */
+  cover_art: z.string().optional(),
 });
 export type BlogPost = z.infer<typeof BlogFrontmatter> & {
   slug: string;
   body: string;
   /** Position counted from the oldest post (0). Adding a newer post never shifts it. */
   seq: number;
+  /** The picture on the cover, settled for all posts together so that none repeats too soon. */
+  art: string;
   readMinutes: number;
 };
 
 const ROOT = path.resolve(process.cwd(), 'content/blog');
 
-function parsePost(slug: string, raw: string): Omit<BlogPost, 'seq'> {
+function parsePost(slug: string, raw: string): Omit<BlogPost, 'seq' | 'art'> {
   const { data, content } = matter(raw);
   for (const key of ['date', 'updated']) if (data[key] instanceof Date) data[key] = data[key].toISOString().slice(0, 10);
   const fm = BlogFrontmatter.parse(data);
@@ -44,9 +49,9 @@ export async function loadAllPosts(): Promise<BlogPost[]> {
       return parsePost(slug, await readFile(path.join(ROOT, f), 'utf-8'));
     })
   );
-  return posts
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.slug < b.slug ? -1 : 1))
-    .map((p, i) => ({ ...p, seq: posts.length - 1 - i }));
+  posts.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.slug < b.slug ? 1 : -1));
+  const art = assignArt(posts);
+  return posts.map((p, seq) => ({ ...p, seq, art: art[seq]! })).reverse();
 }
 
 export async function loadPost(slug: string): Promise<BlogPost> {

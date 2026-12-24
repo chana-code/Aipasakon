@@ -25,13 +25,19 @@ export const ChapterFrontmatter = z.object({
 });
 export type ChapterFrontmatter = z.infer<typeof ChapterFrontmatter>;
 
+/** One clip on the YouTube channel. `content/videos.json` is the saved copy; the live list comes from the channel feed. */
 export const Video = z.object({
-  slug: z.string().min(1),
+  id: z.string().regex(/^[\w-]{11}$/),
   title: z.string().min(1),
-  youtube_id: z.string().min(1),
-  level: LevelEnum,
-  linked_chapter_slugs: z.array(z.string()).default([]),
+  kind: z.enum(['film', 'short']),
+  published: z.string().datetime(),
+  /** The feed does not carry the length, so a brand-new clip has none until the next snapshot. */
+  seconds: z.number().int().positive().optional(),
   description: z.string().default(''),
+  /** Written by us, for clips whose YouTube description opens with a list of sources. */
+  summary: z.string().optional(),
+  /** News posts that tell the same story. The clip is offered at the end of each. */
+  posts: z.array(z.string()).default([]),
 });
 export type Video = z.infer<typeof Video>;
 

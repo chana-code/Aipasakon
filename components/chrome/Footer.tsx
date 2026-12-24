@@ -18,6 +18,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: '/skills/thai', label: 'แจก Skill ไทย' },
       { href: '/claude', label: 'ใช้ Claude ทำงาน' },
       { href: '/lab', label: 'AI Lab' },
+      { href: '/videos', label: 'วิดีโอ' },
       { href: '/glossary', label: 'คำศัพท์ AI' },
       { href: '/about', label: 'เกี่ยวกับเรา' },
     ],
@@ -52,7 +53,10 @@ export function Footer() {
         </div>
       </div>
       <div className="shell">
-        <p className="border-t border-line py-5 text-[13px] text-fg-3">© {new Date().getFullYear()} {SITE.name}</p>
+        <p className="flex flex-wrap gap-x-5 border-t border-line py-5 text-[13px] text-fg-3">
+          <span>© {new Date().getFullYear()} {SITE.name}</span>
+          <Link href="/credits" className="text-fg-3 no-underline transition-colors hover:text-fg">เครดิตภาพ</Link>
+        </p>
       </div>
     </footer>
   );

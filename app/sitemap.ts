@@ -8,6 +8,7 @@ import { LABS } from '@/lib/lab/registry';
 import { TOPICS, topicHref } from '@/lib/content/topics';
 import { loadSkills } from '@/lib/content/skills';
 import { jobHref, loadJobs } from '@/lib/content/use-cases';
+import { loadAllVideos, videoHref } from '@/lib/content/videos';
 
 export const dynamic = 'force-static';
 
@@ -27,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/skills/thai', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/claude', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/blog', priority: 0.8, changeFrequency: 'daily' },
+    { path: '/videos', priority: 0.7, changeFrequency: 'weekly' },
     { path: '/lab', priority: 0.7, changeFrequency: 'weekly' },
     { path: '/about', priority: 0.5, changeFrequency: 'monthly' },
   ];
@@ -103,6 +105,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       });
     }
   } catch { /* no skills */ }
+
+  // Full clips. Shorts are not indexed.
+  for (const v of (await loadAllVideos()).filter(v => v.kind === 'film')) {
+    entries.push({ url: absoluteUrl(videoHref(v)), lastModified: new Date(v.published), changeFrequency: 'monthly', priority: 0.6 });
+  }
 
   // Lab detail pages
   for (const lab of LABS.filter(l => l.status === 'live' || l.status === 'beta')) {

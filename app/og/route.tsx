@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ImageResponse } from 'next/og';
-import { COVER_ART, lineWidthEm } from '@/lib/content/cover';
+import { isArt, isDrawing, lineWidthEm } from '@/lib/content/cover';
 import { SITE } from '@/lib/seo/site';
 import { ThaiOgText } from '@/lib/seo/thai-og-text';
 
@@ -11,7 +11,7 @@ export const runtime = 'nodejs';
  * Dynamic Open Graph / Twitter card image.
  *
  *   /og?title=...&tag=...&kicker=...&color=sun
- *   /og?title=line%0Aline&art=ong-point   news cover: short lines beside a drawing
+ *   /og?title=line%0Aline&art=piggy-bank  news cover: short lines beside a picture
  *
  * Renders a branded 1200x630 card: a flat poster color with ink type, matching
  * the covers on the site. `color` picks the field (see COVER_COLORS). Thai glyphs require a Thai-capable font, so
@@ -44,9 +44,9 @@ async function loadFont(text: string, weight: 500 | 700): Promise<ArrayBuffer | 
   }
 }
 
-/** The drawing as a data URI. A missing file only costs the picture, never the card. */
+/** The picture as a data URI. A missing file only costs the picture, never the card. */
 async function loadArt(name: string | null): Promise<string | null> {
-  if (!name || !(COVER_ART as readonly string[]).includes(name)) return null;
+  if (!name || !isArt(name)) return null;
   try {
     const png = await readFile(path.join(process.cwd(), 'public/art/og', `${name}.png`));
     return `data:image/png;base64,${png.toString('base64')}`;
@@ -93,7 +93,9 @@ export async function GET(req: Request) {
       >
         {art ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={art} alt="" width={500} height={470} style={{ position: 'absolute', right: 20, bottom: 0, objectFit: 'contain', objectPosition: 'right bottom' }} />
+          <img src={art} alt="" width={470} height={470} style={isDrawing(searchParams.get('art')!)
+            ? { position: 'absolute', right: 20, bottom: 0, objectFit: 'contain', objectPosition: 'right bottom' }
+            : { position: 'absolute', right: 30, top: 80, objectFit: 'contain' }} />
         ) : null}
         <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 32 }}>
           <ThaiOgText text={kicker} nowrap />

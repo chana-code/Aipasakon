@@ -71,7 +71,7 @@ export function TopNav() {
       {open && (
         <nav id="mobile-menu" aria-label="เมนู" className="absolute inset-x-0 top-full border-t border-line bg-page pb-6 lg:hidden">
           <div className="shell flex flex-col">
-            {[...NAV, { href: '/videos', label: 'วิดีโอ', match: ['/videos'] }, { href: '/about', label: 'เกี่ยวกับเรา', match: ['/about'] }].map(item => (
+            {[...NAV, { href: '/about', label: 'เกี่ยวกับเรา', match: ['/about'] }].map(item => (
               <Link
                 key={item.href}
                 href={item.href}

@@ -25,6 +25,8 @@ import { GuideGrid } from '@/components/guide/GuideCards';
 import { JobPosters } from '@/components/claude/JobPosters';
 import { THAI_SKILLS } from '@/lib/content/thai-skills';
 import { loadJobs } from '@/lib/content/use-cases';
+import { loadAllVideos } from '@/lib/content/videos';
+import { VideoCard } from '@/components/video/VideoCards';
 
 export const metadata: Metadata = {
   title: { absolute: `${SITE.name}: ข่าว AI คู่มือ และบทเรียน AI ภาษาไทย` },
@@ -48,7 +50,10 @@ function dealer() {
 }
 
 export default async function HomePage() {
-  const [posts, chapters, skills, guides, jobs] = await Promise.all([loadAllPosts(), loadAllChapters(), loadSkills(), loadAllGuides(), loadJobs()]);
+  const [posts, chapters, skills, guides, jobs, videos] = await Promise.all([
+    loadAllPosts(), loadAllChapters(), loadSkills(), loadAllGuides(), loadJobs(), loadAllVideos(),
+  ]);
+  const films = videos.filter(v => v.kind === 'film').slice(0, 3);
   const topGuides = HOME_GUIDES.map(s => guides.find(g => g.slug === s)).filter(g => g !== undefined);
 
   // This page is rebuilt hourly on the server. If the posts cannot be read, fail so the
@@ -109,6 +114,15 @@ export default async function HomePage() {
           <SectionHead title="ข่าวล่าสุด" href="/blog" />
           <LeadAndRows posts={latest} />
         </section>
+
+        {films.length > 0 && (
+          <section>
+            <SectionHead title="คลิปจากช่อง ภาษาคน" href="/videos" note="เรื่อง AI และเรื่องใหญ่ของโลก เล่าให้ฟังในสิบนาที" />
+            <div className="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+              {films.map(v => <VideoCard key={v.id} video={v} />)}
+            </div>
+          </section>
+        )}
 
         <section>
           <SectionHead title="คู่มือ AI" href="/guide" note="คำถามที่คนไทยค้นบ่อยที่สุด ตอบตั้งแต่บรรทัดแรก พร้อมแหล่งอ้างอิง" />

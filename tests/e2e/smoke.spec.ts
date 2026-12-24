@@ -87,6 +87,13 @@ test('curriculum, glossary, videos, about, 404', async ({ page }) => {
 
   await page.goto('/videos');
   await expect(page.locator('h1')).toHaveText('วิดีโอ');
+  expect(await page.locator('main a[href^="/videos/"]').count()).toBeGreaterThanOrEqual(5);
+  await page.goto('/videos/KsRVa4ce1Rw');
+  await expect(page.locator('iframe[src*="youtube-nocookie.com/embed/KsRVa4ce1Rw"]')).toBeVisible();
+  await page.getByRole('button', { name: /เล่นจากนาทีที่ 1:39/ }).click();
+  await expect(page.locator('iframe[src*="start=99"]')).toBeVisible();
+  await expect(page.locator('main a[href="/blog/openai-eim1-goal-drift-2026"]')).toBeVisible();
+  expect((await page.goto('/videos/no-such-clip'))?.status()).toBe(404);
 
   await page.goto('/about');
   await expect(page.locator('h1')).toContainText('ผมทำให้ AI เข้าใจง่าย');

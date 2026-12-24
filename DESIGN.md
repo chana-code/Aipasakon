@@ -8,7 +8,7 @@
 
 ## Aesthetic Direction
 - **Direction:** Dark navy news portal lit by flat color posters. The page is quiet; the covers are loud.
-- **Signature:** Drawn covers. Two short lines of very heavy Thai type, one flat color, one line drawing.
+- **Signature:** Poster covers. Two short lines of very heavy Thai type, one flat color, one cut-out object in ink and white.
 - **Anti-patterns:** No gradients, no glow, no glassmorphism, no drop shadows, no AI brain or node-diagram art, no stock photos of robots, no invented numbers (views, readers), no uppercase tracked eyebrows (Thai has no capitals)
 
 ## Typography
@@ -51,14 +51,18 @@ Tokens live in `styles/colors_and_type.css` and are exposed as Tailwind utilitie
 ## Covers
 Every post has a cover, always 16:9.
 1. `cover: /path/to/photo.jpg` in the frontmatter shows a real image.
-2. Otherwise the poster is drawn from `cover_text: "บรรทัดแรก|บรรทัดสอง"`. Two lines, about 6–14 letters each. Say what happened, not the topic.
+2. Otherwise the poster is made from `cover_text: "บรรทัดแรก|บรรทัดสอง"` and one picture. Two lines, about 6–14 letters each. Say what happened, not the topic.
 3. With neither, it falls back to company + category ("Google / ความปลอดภัย"), so nothing breaks if the field is forgotten.
 
-Color and drawing are chosen in `lib/content/cover.ts` from the post's place in the timeline, so neighbours differ and a published cover never changes. The same poster is the Facebook / LINE share card (`/og`), where `lib/seo/thai-og-text.tsx` places Thai tone marks correctly.
+**The picture** is one real object that stands for the story (a pizza for a shared quota, a padlock for Signal), cut out and recolored to ink and white so it sits with our drawings. `cover_art: pizza` names it. Left out, `assignArt` picks a fitting one that no recent story has used. No picture returns within 48 posts. Objects, animals and places only: no real people, and no robot or brain clichés.
+
+Our own drawings of Ong and the sprout are for lessons, `/about` and the welcome post, not for news. Labs use the photo library.
+
+Color and picture are settled in `lib/content/cover.ts` from the post's place in the timeline, so neighbours differ and a published cover never changes. The same poster is the Facebook / LINE share card (`/og`), where `lib/seo/thai-og-text.tsx` places Thai tone marks correctly.
 
 ## Layout
 - **Page width:** 1200px (`shell` utility), 740px article column, 680px intro text
-- **Header:** 72px (64 phone), sticky, solid. Logo, search, six links (home, news, guides, lessons, skills, lab), sign in. Glossary lives in the footer, the phone menu and the guide index.
+- **Header:** 72px (64 phone), sticky, solid. Logo, search, seven links (home, news, guides, lessons, videos, skills, lab), sign in. Glossary lives in the footer, the phone menu and the guide index.
 - **Phone:** bottom tab bar with five destinations (home, news, guides, lessons, skills), plus the full menu behind the button
 - **Section head:** accent title, "ดูทั้งหมด" pill, accent rule. Every section opens this way.
 - **News blocks:** lead card + three rows; sideways shelf of white cards; two-column grid of dark tiles. Alternate them down the page and never show one story twice on the home page.
@@ -66,6 +70,7 @@ Color and drawing are chosen in `lib/content/cover.ts` from the post's place in 
 - **Guide:** title and date checked, answer panel on `--mark-bg` (18px), facts box, body, open questions and answers, numbered sources, then related guides and news. Sticky contents list beside it on desktop. The answer must be on the first screen of a phone. Prompts sit in a wrapping block with a copy button.
 - **Use cases (`/claude`):** a grid of small flat posters, one per line of work, then every use case as a dark tile with a plan badge. On a job page each use case runs result, tool and plan, prompt with copy and "เปิดใน Claude", then what to check. The check line is labelled in `--mark`.
 - **Skills:** opens with "อยากให้ AI ช่วยทำอะไร": a search box and 12 flat posters, one per result people want. Then one sun-colored band for our own Thai skills, then the 12 groups. A group is one card to start with, the guides and prompts for that job under it, and the other tools as rows. Every tool says what it gives for that job. The kind of software (MCP, CLI) appears only on the tool's own page. Groups live in `lib/content/skill-goals.ts`.
+- **Videos:** the clip's own YouTube cover, untouched. Length sits in the bottom right corner, the spot YouTube keeps free. Newest clip in the white lead card, the rest in a grid, Shorts upright on a shelf.
 - **Radius:** 20 lead cards and panels, 14–18 cards and covers, pill for controls
 
 ## Topics
@@ -93,3 +98,5 @@ News topics are sets of existing tags in `lib/content/topics.ts`. A post joins t
 | 2026-12-24 | Subscription prices kept in one file | Prices change often. One edit in `content/ai-prices.json` updates every page. |
 | 2026-12-24 | `/claude` use cases by line of work, and our own Thai skills to download | Founder request: update the skills section fully, with complete use cases for Claude. `/skills` brings in most search visitors, so it now leads to work people can do the same day. Plans come from one file, `lib/content/claude-features.ts`. |
 | 2026-12-25 | `/skills` grouped by 12 results instead of by tool type | Founder request: people look for ทำวิดีโอ, ทำเว็บ, ทำบัญชี, not for a plugin or an MCP server. Same page and address, same tools. Groups come from how Thai users really use ChatGPT and Claude, plus Thai search volume. |
+| 2026-12-25 | Cut-out photos of real objects replace the drawings on news covers | Founder request: the assets repeated too much. 90 stories were sharing 7 drawings. Each now has its own picture, and new stories cannot repeat a recent one. |
+| 2026-12-25 | `/videos` follows the YouTube channel | Founder request: every clip should be on the site. The page had one placeholder. It now updates itself within an hour of an upload. |

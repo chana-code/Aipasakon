@@ -62,7 +62,9 @@ test('sitemaps and feed list live pages only', async ({ request }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
   const urls = [...sitemap.matchAll(/<loc>https:\/\/aipasakon\.com([^<]*)<\/loc>/g)].map(m => m[1] || '/');
   expect(urls).toContain('/guide/th-ai-passport');
-  expect(urls.some(u => u.startsWith('/videos'))).toBe(false);
+  expect(urls).toContain('/videos');
+  expect(urls).toContain('/videos/Z0iS6Ma3VzI');
+  expect(urls, 'Shorts are not indexed').not.toContain('/videos/jRNE3iz0MTc');
   for (const u of urls.filter(u => u.startsWith('/guide'))) expect((await request.get(u)).status(), u).toBe(200);
 
   const rss = await request.get('/rss.xml');

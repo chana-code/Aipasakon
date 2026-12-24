@@ -211,12 +211,14 @@ export function courseLd(opts: {
   };
 }
 
-/** A YouTube-backed lesson video. */
+/** A clip from the YouTube channel. Google needs the upload date to show it as a video result. */
 export function videoLd(opts: {
   title: string;
   description: string;
   path: string;
   youtubeId: string;
+  uploadDate: string;
+  seconds?: number;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -226,6 +228,8 @@ export function videoLd(opts: {
     url: absoluteUrl(opts.path),
     inLanguage: SITE.lang,
     thumbnailUrl: `https://i.ytimg.com/vi/${opts.youtubeId}/hqdefault.jpg`,
+    uploadDate: opts.uploadDate,
+    ...(opts.seconds ? { duration: `PT${Math.floor(opts.seconds / 60)}M${opts.seconds % 60}S` } : {}),
     embedUrl: `https://www.youtube.com/embed/${opts.youtubeId}`,
     contentUrl: `https://www.youtube.com/watch?v=${opts.youtubeId}`,
     publisher: { '@id': ORG_ID },
