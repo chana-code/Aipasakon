@@ -20,6 +20,8 @@ describe('published guides', () => {
     guides.forEach(g => paths.add(`/guide/${g.slug}`));
     names('content/blog').forEach(s => paths.add(`/blog/${s}`));
     (await loadAllChapters()).forEach(c => paths.add(`/${c.level}/${c.slug}`));
+    ['/claude', '/skills/thai'].forEach(p => paths.add(p));
+    names('content/use-cases').forEach(s => paths.add(`/claude/${s}`));
     (JSON.parse(readFileSync('content/skills.json', 'utf-8')) as { slug: string }[]).forEach(s => paths.add(`/skills/${s.slug}`));
 
     const broken = guides.flatMap(g => guideProblems(g, { slugs, paths }).map(p => `${g.slug}: ${p}`));

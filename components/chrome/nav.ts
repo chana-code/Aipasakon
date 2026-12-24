@@ -1,4 +1,4 @@
-import { Blocks, BookA, BookOpenCheck, FlaskConical, GraduationCap, House, Newspaper, type LucideIcon } from 'lucide-react';
+import { Blocks, BookA, BookOpenCheck, BriefcaseBusiness, FlaskConical, GraduationCap, House, Newspaper, type LucideIcon } from 'lucide-react';
 
 export type NavItem = { href: string; label: string; short: string; icon: LucideIcon; match: string[]; tab?: boolean; menuOnly?: boolean };
 
@@ -12,6 +12,7 @@ export const NAV: NavItem[] = [
     match: ['/curriculum', '/what-is-ai', '/products', '/pro-usage', '/in-practice', '/vibe-coding'],
   },
   { href: '/skills', label: 'รวม Skill', short: 'Skill', icon: Blocks, match: ['/skills'], tab: true },
+  { href: '/claude', label: 'ใช้ Claude ทำงาน', short: 'Claude', icon: BriefcaseBusiness, match: ['/claude'], menuOnly: true },
   { href: '/lab', label: 'AI Lab', short: 'Lab', icon: FlaskConical, match: ['/lab'] },
   { href: '/glossary', label: 'คำศัพท์', short: 'คำศัพท์', icon: BookA, match: ['/glossary'], menuOnly: true },
 ];

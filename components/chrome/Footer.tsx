@@ -15,6 +15,8 @@ const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: '/guide/ai-price', label: 'ราคา AI' },
       { href: '/guide/ai-free', label: 'AI ฟรี' },
       { href: '/skills', label: 'รวม Skill' },
+      { href: '/skills/thai', label: 'แจก Skill ไทย' },
+      { href: '/claude', label: 'ใช้ Claude ทำงาน' },
       { href: '/lab', label: 'AI Lab' },
       { href: '/glossary', label: 'คำศัพท์ AI' },
       { href: '/about', label: 'เกี่ยวกับเรา' },

@@ -64,6 +64,8 @@ Color and drawing are chosen in `lib/content/cover.ts` from the post's place in 
 - **News blocks:** lead card + three rows; sideways shelf of white cards; two-column grid of dark tiles. Alternate them down the page and never show one story twice on the home page.
 - **Article:** full-width cover band, title, author and date, body with a sticky "ข่าวเด่น" panel, related shelf
 - **Guide:** title and date checked, answer panel on `--mark-bg` (18px), facts box, body, open questions and answers, numbered sources, then related guides and news. Sticky contents list beside it on desktop. The answer must be on the first screen of a phone. Prompts sit in a wrapping block with a copy button.
+- **Use cases (`/claude`):** a grid of small flat posters, one per line of work, then every use case as a dark tile with a plan badge. On a job page each use case runs result, tool and plan, prompt with copy and "เปิดใน Claude", then what to check. The check line is labelled in `--mark`.
+- **Skills:** starter picks first, one sun-colored band for our own Thai skills, then the catalog, then the job posters.
 - **Radius:** 20 lead cards and panels, 14–18 cards and covers, pill for controls
 
 ## Topics
@@ -89,3 +91,4 @@ News topics are sets of existing tags in `lib/content/topics.ts`. A post joins t
 | 2026-12-24 | Content rebuilt around search questions (SEO, AEO, GEO) | Founder decision: complete the content of the whole site, the earlier content framework need not be kept. Added `/guide`, one page per question, answer first, sources shown. |
 | 2026-12-24 | Lesson titles rewritten in the words people search | The old titles were evocative but matched no search. Lesson bodies are unchanged. |
 | 2026-12-24 | Subscription prices kept in one file | Prices change often. One edit in `content/ai-prices.json` updates every page. |
+| 2026-12-24 | `/claude` use cases by line of work, and our own Thai skills to download | Founder request: update the skills section fully, with complete use cases for Claude. `/skills` brings in most search visitors, so it now leads to work people can do the same day. Plans come from one file, `lib/content/claude-features.ts`. |

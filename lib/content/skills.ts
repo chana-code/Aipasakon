@@ -4,9 +4,17 @@ import { z } from 'zod';
 
 /**
  * Tool TYPE — the primary grouping axis for the /skills catalog (v2).
- * Display order: cli, mcp, skill, resource.
+ * Skills and plugins come first: they are what people search for, and they work without a terminal.
  */
 export const TYPE_META = {
+  skill: {
+    label: 'Skills',
+    blurb: 'ชุดคำสั่งสำเร็จรูปที่สอนให้ AI ทำงานเฉพาะทางได้ดีขึ้น',
+  },
+  plugin: {
+    label: 'Plugin ทางการ',
+    blurb: 'ชุดรวม Skill กับตัวต่อแอปที่ Anthropic ทำเอง เลือกตามแผนกแล้วกดเพิ่มใน Claude',
+  },
   cli: {
     label: 'CLI Tools',
     blurb: 'เครื่องมือบรรทัดคำสั่ง ที่คุณหรือ AI สั่งให้ทำงานได้',
@@ -15,19 +23,15 @@ export const TYPE_META = {
     label: 'MCP Tools',
     blurb: 'ปลั๊กเข้ากับ Claude หรือ AI client เพื่อเพิ่มความสามารถใหม่ให้ AI',
   },
-  skill: {
-    label: 'Skills',
-    blurb: 'ชุดสกิลและคำสั่งสำเร็จรูปที่ทำให้ AI ทำงานเก่งขึ้น',
-  },
   resource: {
     label: 'แหล่งรวม',
     blurb: 'คลัง prompt คู่มือ และรายการเครื่องมือไว้ให้เลือกหยิบ',
   },
 } as const;
 
-export const TYPE_ORDER = ['cli', 'mcp', 'skill', 'resource'] as const;
+export const TYPE_ORDER = ['skill', 'plugin', 'mcp', 'cli', 'resource'] as const;
 
-export const SkillType = z.enum(['cli', 'mcp', 'skill', 'resource']);
+export const SkillType = z.enum(TYPE_ORDER);
 export type SkillType = z.infer<typeof SkillType>;
 
 /**
@@ -66,6 +70,16 @@ export const Skill = z.object({
 });
 export const Skills = z.array(Skill);
 export type Skill = z.infer<typeof Skill>;
+
+/** Where to begin, by what the reader does. Shown at the top of /skills, in this order. */
+export const STARTERS: { slug: string; why: string }[] = [
+  { slug: 'anthropic-skills', why: 'ทำงานเอกสาร' },
+  { slug: 'knowledge-work-plugins', why: 'อยากได้ชุดตามแผนก' },
+  { slug: 'markitdown', why: 'มีไฟล์หลายแบบให้ AI อ่าน' },
+  { slug: 'frontend-design', why: 'ให้ AI ทำเว็บแล้วหน้าตาซ้ำ ๆ' },
+  { slug: 'superpowers', why: 'ให้ AI เขียนโปรแกรม' },
+  { slug: 'skill-creator', why: 'อยากทำ Skill เอง' },
+];
 
 const FILE = path.resolve(process.cwd(), 'content/skills.json');
 

@@ -8,6 +8,7 @@ import { Crumbs } from '@/components/chrome/Crumbs';
 import { loadSkills, loadSkill, TYPE_META } from '@/lib/content/skills';
 import { fetchStars, formatStars } from '@/lib/content/github-stars';
 import { guidesForPost, loadAllGuides } from '@/lib/content/guides';
+import { caseHref, casesForSkill, loadJobs } from '@/lib/content/use-cases';
 import { GuideLinks } from '@/components/guide/GuideCards';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { breadcrumbLd, skillLd } from '@/lib/seo/jsonld';
@@ -50,6 +51,7 @@ export default async function SkillDetailPage({
   const typeMeta = TYPE_META[skill.type];
   const stars = await fetchStars(skill.repo);
   const path = `/skills/${skill.slug}`;
+  const uses = casesForSkill(await loadJobs(), skill.slug).slice(0, 6);
 
   // Neighbours in the same group, starting after this one, so every tool is linked from several others.
   const group = (await loadSkills()).filter(s => s.type === skill.type);
@@ -105,11 +107,11 @@ export default async function SkillDetailPage({
             </h2>
             <ul className="flex flex-col gap-3">
               {skill.commands.map(c => (
-                <li key={c.cmd} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
-                  <code className="shrink-0 rounded bg-sunk px-2 py-0.5 text-[13.5px] font-[var(--font-mono)] text-fg whitespace-pre-wrap break-words">
+                <li key={c.cmd} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <code className="max-w-full rounded bg-sunk px-2 py-0.5 text-[13.5px] font-[var(--font-mono)] text-fg whitespace-pre-wrap break-words">
                     {c.cmd}
                   </code>
-                  <span className="text-[15px] leading-[1.6] text-fg-2">{c.desc}</span>
+                  <span className="flex-1 basis-[300px] text-[15px] leading-[1.6] text-fg-2">{c.desc}</span>
                 </li>
               ))}
             </ul>
@@ -119,6 +121,22 @@ export default async function SkillDetailPage({
         <div className="prose-chapter text-fg-2" style={{ fontSize: 17, lineHeight: 1.85 }}>
           <MDXRemote source={skill.body} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </div>
+
+        {uses.length > 0 && (
+          <section className="mt-12">
+            <h2 className="text-[20px] font-bold text-fg">ใช้กับงานไหนได้บ้าง</h2>
+            <ul className="mt-3 divide-y divide-line border-t border-line">
+              {uses.map(({ job, useCase }) => (
+                <li key={`${job.slug}-${useCase.id}`}>
+                  <Link href={caseHref(job, useCase)} className="group block py-4 no-underline">
+                    <span className="text-[17px] font-semibold text-fg transition-colors group-hover:text-accent">{useCase.title}</span>
+                    <span className="mt-0.5 block text-[15px] leading-[1.65] text-fg-2">{useCase.result}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <GuideLinks guides={guides} />
 

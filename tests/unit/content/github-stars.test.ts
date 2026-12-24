@@ -59,3 +59,9 @@ describe('fetchStars', () => {
     expect(f).not.toHaveBeenCalled();
   });
 });
+
+describe('a skill inside a bigger repo', () => {
+  it('does not borrow the stars of the whole repo', async () => {
+    expect(await fetchStars('https://github.com/anthropics/skills/tree/main/skills/frontend-design')).toBeNull();
+  });
+});
