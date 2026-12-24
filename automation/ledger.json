@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 370,
+  "rotationIndex": 371,
   "runs": [
     {
       "date": "2026-06-10",
@@ -3973,6 +3973,18 @@
       "postId": "122132785197259159",
       "card": "automation/runs/2026-12-25-tools-1800-wshobson-market-sizing/card.png",
       "angle": "มุมใหม่ (ต่างจาก 24 ส.ค. = พื้นที่ context/ต้นทุน และ 28 ต.ค. = agent/skill/command + ติดตั้ง skill เดี่ยว) = ปลั๊กอินธุรกิจ startup-business-analyst คำสั่ง market-opportunity: bottom-up + top-down + ต่างเกิน 30% ต้องอธิบาย + SAM/SOM 3-5 ปี + cite sources + document assumptions. กราวด์: plugins/startup-business-analyst/README.md, commands/market-opportunity.md, docs/plugins.md, marketplace.json (ชื่อ claude-code-workflows) บน main ดึง 2026-12-24. แหล่งข้อมูลแนะนำในคำสั่ง = Census, BLS, Gartner, 10-K จึงเตือนว่าเน้นสหรัฐฯ. ตัวอย่างร้านคั่วกาแฟ (2,000 x 3,000 x 12 = 72 ล้าน) = ตัวเลขสมมติของเรา; prompt ยืมใช้ = ของเรา"
+    },
+    {
+      "date": "2026-12-24",
+      "track": "news",
+      "subject": "uk-employment-tribunal-ai-prompts-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-26T01:00:00.000Z",
+      "sourceUrl": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/",
+      "blogUrl": "https://aipasakon.com/blog/uk-employment-tribunal-ai-prompts-2026",
+      "postId": "122132785239259159",
+      "card": "automation/runs/2026-12-26-news-0800-uk-tribunal-ai-prompts/card.png",
+      "angle": "ต้นฉบับ Presidential Guidance (PDF 21 ธ.ค. 2026) + หน้า prompt ของ judiciary.uk อ่านครบทั้งคู่ 24 ธ.ค.; Ars Technica 23 ธ.ค. 18:30Z อ่านได้เฉพาะย่อหน้าใน RSS (หน้าเว็บเต็มเปิดไม่ได้) จึงใช้ข้อเท็จจริงจากต้นฉบับทั้งหมด. มุม = prompt ของศาลเอามาใช้กับงานเอกสารทั่วไปของคนไทย. ชุด 5 ขั้น = ดัดแปลงของเรา บอกไว้ในบทความ. ระบุว่าไม่ใช่กฎศาลไทยและไม่ใช่คำแนะนำกฎหมาย. ความสด ณ slot ~54 ชม. จาก Ars"
     }
   ]
 }
