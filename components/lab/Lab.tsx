@@ -32,5 +32,5 @@ export default function Lab({ id }: { id: string }) {
     return <Comp />;
   }
 
-  return <Embed src={lab.source} title={lab.title_th} height={lab.height} />;
+  return <Embed src={lab.source} title={lab.title_th} height={lab.height} dark={lab.dark} />;
 }

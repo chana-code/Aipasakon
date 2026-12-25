@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from 'react';
  * Auto-resize: if the embedded page posts `{ type: 'lab-height', height }`, the iframe grows to
  * fit (no inner scroll). Labs that don't post keep the fixed `height` prop. Backward compatible.
  */
-export default function Embed({ src, title, height = 520 }: { src: string; title?: string; height?: number }) {
+export default function Embed({ src, title, height = 520, dark = false }: { src: string; title?: string; height?: number; dark?: boolean }) {
   const ref = useRef<HTMLIFrameElement>(null);
   const [autoHeight, setAutoHeight] = useState<number | null>(null);
 
@@ -36,7 +36,7 @@ export default function Embed({ src, title, height = 520 }: { src: string; title
         height: `${autoHeight ?? height}px`,
         border: '1px solid var(--line)',
         borderRadius: 14,
-        background: '#FBF9F4',
+        background: dark ? 'var(--bg-card)' : '#FBF9F4',
         margin: '24px 0',
         display: 'block',
       }}
