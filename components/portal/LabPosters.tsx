@@ -5,6 +5,7 @@ import { artSrc, isDrawing, type CoverColor } from '@/lib/content/cover';
 
 const LOOK: Record<string, { art: string; color: CoverColor }> = {
   'dissection-lab': { art: 'microscope', color: 'sun' },
+  'harness-simulator': { art: 'satellite-dish', color: 'teal' },
   'after-send-walkthrough': { art: 'pigeon', color: 'sky' },
   'prompt-creator': { art: 'camera', color: 'blush' },
   'harness-replay': { art: 'gears', color: 'leaf' },

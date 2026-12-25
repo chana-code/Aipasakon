@@ -23,6 +23,8 @@ export const Lab = z.object({
   thumbnail: z.string().optional(),
   status: z.enum(['live', 'beta', 'soon']),
   height: z.number().int().positive().optional(),
+  /** The lab's own page is dark, so its frame should not flash cream while it loads. */
+  dark: z.boolean().optional(),
 });
 export const Labs = z.array(Lab);
 export type Lab = z.infer<typeof Lab>;
@@ -41,6 +43,19 @@ export const LABS: Lab[] = [
     source: '/lab-files/dissection-lab.html',
     status: 'live',
     height: 1000,
+  },
+  // Lesson video 1 links straight to this one, so it stays first in its section.
+  {
+    id: 'harness-simulator',
+    title_th: 'Simulator: Harness คุยกับ Model ยังไง',
+    blurb: 'พิมพ์ข้อความ แล้วกดดูทีละขั้นว่าหลังจอเกิดอะไรขึ้น Harness ใส่อะไรเพิ่ม Model ตอบยังไง และทำไมยิ่งคุยนาน Context Window ยิ่งเต็ม',
+    section: 'products',
+    chapters: ['the-harness', 'press-enter', 'memory-context'],
+    kind: 'html',
+    source: '/lab-files/harness-simulator.html',
+    status: 'live',
+    height: 780,
+    dark: true,
   },
   {
     id: 'after-send-walkthrough',

@@ -20,7 +20,7 @@ test.describe('AI Lab', () => {
     await expect(page.getByText('บทเรียนที่เกี่ยวข้อง')).toBeVisible();
   });
 
-  for (const id of ['dissection-lab', 'harness-replay', 'prompt-creator', 'after-send-walkthrough']) {
+  for (const id of ['harness-simulator', 'dissection-lab', 'harness-replay', 'prompt-creator', 'after-send-walkthrough']) {
     test(`${id} opens inside the site, and the lab itself runs`, async ({ page }) => {
       const missing: string[] = [];
       page.on('response', r => { if (r.url().includes('/lab-files/') && r.status() >= 400) missing.push(r.url()); });
@@ -30,7 +30,7 @@ test.describe('AI Lab', () => {
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`/lab/${id}$`));
       await expect(page.locator('nav a[href="/lab"]').first()).toBeAttached();
       await page.locator('iframe').scrollIntoViewIfNeeded();
-      await expect(page.frameLocator('iframe').locator('button').first()).toBeVisible();
+      await expect(page.frameLocator('iframe').locator('button:visible').first()).toBeVisible();
       expect(missing).toEqual([]);
     });
   }

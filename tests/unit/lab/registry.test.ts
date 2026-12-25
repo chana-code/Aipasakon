@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { LABS, Labs, getLab, labsBySection, labsForChapter, REACT_LAB_IDS, LAB_SECTIONS } from '@/lib/lab/registry';
@@ -72,6 +72,16 @@ describe('lib/lab/registry', () => {
 
   it('labsForChapter finds labs by chapter slug', () => {
     expect(labsForChapter('the-harness').length).toBeGreaterThan(0);
+  });
+
+  // Lesson video 1 sends viewers to this lab, and tells them nothing they type leaves the page.
+  it('the lesson 1 simulator comes first in its section and asks no other site for anything but fonts', () => {
+    const lab = getLab('harness-simulator')!;
+    expect(labsBySection().find(g => g.key === lab.section)!.labs[0]!.id).toBe(lab.id);
+    const html = readFileSync(path.resolve(process.cwd(), 'public', lab.source.slice(1)), 'utf8');
+    const hosts = [...html.matchAll(/https?:\/\/([^/"'\s>]+)/g)].map(m => m[1]);
+    expect(new Set(hosts)).toEqual(new Set(['fonts.googleapis.com', 'fonts.gstatic.com', 'www.w3.org']));
+    expect(html).not.toMatch(/fetch\(|XMLHttpRequest|sendBeacon|WebSocket/);
   });
 
   it('labsBySection returns ordered non-empty groups', () => {

@@ -1232,6 +1232,7 @@
       "สัญญาณ",
       "ดาวเทียม"
     ],
+    "reserved": true,
     "title": "Goldstone DSN antenna",
     "by": "Not stated, uploaded by Edward",
     "license": "Public domain",
