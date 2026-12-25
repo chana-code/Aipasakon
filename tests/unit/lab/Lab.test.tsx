@@ -7,7 +7,7 @@ describe('<Lab>', () => {
     render(<Lab id="after-send-walkthrough" />);
     const frame = screen.getByTitle('หลังกดส่ง เกิดอะไรขึ้น');
     expect(frame.tagName).toBe('IFRAME');
-    expect(frame).toHaveAttribute('src', '/lab/what_happens_after_send_thai_steps.html');
+    expect(frame).toHaveAttribute('src', '/lab-files/what_happens_after_send_thai_steps.html');
   });
 
   it('shows a not-found notice for an unknown id', () => {
@@ -19,6 +19,6 @@ describe('<Lab>', () => {
     render(<Lab id="dissection-lab" />);
     const frame = screen.getByTitle('ผ่าตัดดูข้างใน LLM');
     expect(frame.tagName).toBe('IFRAME');
-    expect(frame).toHaveAttribute('src', '/lab/dissection-lab.html');
+    expect(frame).toHaveAttribute('src', '/lab-files/dissection-lab.html');
   });
 });

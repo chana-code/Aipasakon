@@ -1,13 +1,13 @@
 'use client';
 
 import { useReduced } from './useReduced';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 /**
- * The character. Renders, in priority order:
- *   1. a looping video  (video/ong-hero.mp4 from Higgsfield)  — if `video` set and loads
- *   2. a static image    (avatar/ong-hero.png from ChatGPT)    — reduced-motion or video missing
- *   3. an inline SVG placeholder                               — if no art exists yet
+ * The character. The still picture is what the page sends and shows first. The looping video is
+ * a megabyte, so it is fetched only after the page has finished loading and the picture is on
+ * screen, then takes the picture's place once it is really playing. Reduced motion, a blocked
+ * autoplay or a missing video leave the picture. No picture at all shows an SVG placeholder.
  *
  * The Higgsfield mp4 has an opaque near-white background (mp4 can't hold alpha), and the
  * ChatGPT line art is dark ink on light. `mix-blend-mode: multiply` lets the page gradient show
@@ -20,6 +20,7 @@ export function AvatarMedia({
   poster,
   className = '',
   cover = false,
+  priority = false,
 }: {
   video?: string;
   poster?: string;
@@ -27,32 +28,57 @@ export function AvatarMedia({
   /** Fill the box (object-cover) instead of fitting inside it — e.g. a cropped
    *  face inside a circular avatar. Parent must clip (overflow-hidden + rounded). */
   cover?: boolean;
+  /** The main picture of the page: fetch it first. Leave off below the fold. */
+  priority?: boolean;
 }) {
   const reduce = useReduced();
   const [posterFailed, setPosterFailed] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
-  const showVideo = !!video && !videoFailed && !reduce;
-  const showPoster = !!poster && !posterFailed && !showVideo;
-  const showPlaceholder = !showVideo && !showPoster;
+  const [canLoadVideo, setCanLoadVideo] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!video || !box) return;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      observer.disconnect();
+      setCanLoadVideo(true);
+    });
+    const watch = () => observer.observe(box);
+    if (document.readyState === 'complete') watch();
+    else window.addEventListener('load', watch, { once: true });
+    return () => {
+      window.removeEventListener('load', watch);
+      observer.disconnect();
+    };
+  }, [video]);
+
+  const showVideo = !!video && canLoadVideo && !videoFailed && !reduce;
+  const videoOnTop = showVideo && playing;
+  const showPoster = !!poster && !posterFailed && !videoOnTop;
+  const showPlaceholder = !videoOnTop && !showPoster;
 
   const blend = { mixBlendMode: 'multiply' as const };
   const fit = `absolute inset-0 h-full w-full ${cover ? 'object-cover' : 'object-contain'}`;
 
   return (
-    <div className={`relative aspect-square ${className}`}>
+    <div ref={boxRef} className={`relative aspect-square ${className}`}>
       {showVideo && (
         // eslint-disable-next-line jsx-a11y/media-has-caption
         <video
           src={video}
-          poster={poster}
           autoPlay
           loop
           muted
           playsInline
+          onPlaying={() => setPlaying(true)}
           onError={() => setVideoFailed(true)}
           className={fit}
-          style={blend}
+          // Hidden with visibility, not opacity: opacity would break the multiply blend.
+          style={{ ...blend, visibility: playing ? 'visible' : 'hidden' }}
         />
       )}
       {showPoster && (
@@ -60,6 +86,7 @@ export function AvatarMedia({
         <img
           src={poster}
           alt="อ๋อง"
+          {...(priority ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })}
           onError={() => setPosterFailed(true)}
           className={fit}
           style={blend}

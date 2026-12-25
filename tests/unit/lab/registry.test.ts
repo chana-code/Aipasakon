@@ -47,6 +47,15 @@ describe('lib/lab/registry', () => {
     }
   });
 
+  // The host answers /lab/foo with public/lab/foo.html when that file exists, so visitors and
+  // Google get the bare file instead of the page with its menu, title and description.
+  it('no lab file sits at the address of its own page', () => {
+    for (const l of LABS) {
+      const p = path.resolve(process.cwd(), 'public/lab', `${l.id}.html`);
+      expect(existsSync(p), `public/lab/${l.id}.html hides the page /lab/${l.id}`).toBe(false);
+    }
+  });
+
   it('every referenced chapter slug resolves to a real chapter', () => {
     const valid = chapterSlugs();
     for (const l of LABS) {

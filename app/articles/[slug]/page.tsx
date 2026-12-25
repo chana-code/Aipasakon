@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { getGatedArticle } from '@/lib/content/gated-articles';
@@ -5,9 +6,23 @@ import { readGatedFile } from '@/lib/content/read-gated-file';
 import { sanitizeArticleHtml } from '@/lib/content/sanitize-html';
 import { ArticleGate } from '@/components/articles/ArticleGate';
 import Embed from '@/components/reader/Embed';
+import { pageMetadata } from '@/lib/seo/page-metadata';
 
 /** Members-only pages show a sign-in wall to everyone else, search engines included. */
-export const metadata = { robots: { index: false } };
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const article = getGatedArticle(slug);
+  const robots = { index: false };
+  if (!article) return { robots };
+  return {
+    ...pageMetadata({
+      title: article.title,
+      description: article.summary ?? article.title,
+      path: `/articles/${article.slug}`,
+    }),
+    robots,
+  };
+}
 
 export default async function GatedArticlePage({
   params,

@@ -66,7 +66,7 @@ export default function AboutPage() {
             <AvatarMedia
               cover
               video="/landing/video/ong-face.mp4"
-              poster="/landing/avatar/ong-face.png"
+              poster="/art/ong-portrait.webp"
               className="h-full w-full"
             />
           </div>

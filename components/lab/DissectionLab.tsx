@@ -16,7 +16,7 @@ import { PredictStage } from './stages/PredictStage';
 import { GenerateStage } from './stages/GenerateStage';
 import { AttentionStage } from './stages/AttentionStage';
 
-const ATTENTION_URL = '/lab/attentionExamples.json';
+const ATTENTION_URL = '/lab-files/attentionExamples.json';
 
 // Client-only orchestrator. Loads Qwen2.5-0.5B in the browser, runs a sentence
 // through five stages, and exposes the generate loop. Faithful port of lab.html

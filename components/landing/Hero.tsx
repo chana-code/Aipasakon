@@ -90,6 +90,7 @@ export function Hero() {
             <AvatarMedia
               video="/landing/video/ong-hero.mp4"
               poster="/art/ong-hero.webp"
+              priority
               className="mx-auto w-full"
             />
           </div>

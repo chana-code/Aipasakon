@@ -30,7 +30,7 @@ export interface Prediction {
   prob: number; // 0..1, already softmaxed
 }
 
-// A precomputed attention example (loaded from /lab/attentionExamples.json).
+// A precomputed attention example (loaded from /lab-files/attentionExamples.json).
 export interface AttentionExample {
   text: string;
   tokens: { id: number; text: string }[];
