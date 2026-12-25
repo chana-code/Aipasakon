@@ -41,6 +41,8 @@ export const GOALS: Goal[] = [
     guides: ['ai-image', 'claude-design'], jobs: ['slides'],
     picks: [
       { slug: 'canva-skills', gives: 'ได้ใบปลิวและโพสต์ใน Canva ที่เปิดแก้ต่อเองได้' },
+      { slug: 'adobe-creativity', gives: 'แต่งแสง ครอป และลบพื้นหลังรูปที่ถ่ายไว้ ทำทีละหลายรูปได้' },
+      { slug: 'banana-claude', gives: 'สร้างรูปใหม่จากข้อความหรือแก้รูปเดิม บอกราคาก่อนทำทุกครั้ง' },
       { slug: 'cli-anything', gives: 'สั่งโปรแกรมอย่าง GIMP ให้แต่งหรือย่อรูปทีละหลายร้อยไฟล์' },
     ],
   },
@@ -51,6 +53,7 @@ export const GOALS: Goal[] = [
     note: 'ถ้าอยากได้คลิปภาพเหมือนจริงจากข้อความหรือรูปนิ่ง เริ่มที่คู่มือ AI สร้างวิดีโอจะตรงกว่า',
     guides: ['ai-video', 'ai-voice'], jobs: ['marketing'],
     picks: [
+      { slug: 'hyperframes', gives: 'พิมพ์บอกแล้วได้คลิปกราฟิกเคลื่อนไหวพร้อมเพลง โหลดเป็น MP4 ได้' },
       { slug: 'remotion-skills', gives: 'ได้วิดีโอที่มีตัวหนังสือเคลื่อนไหวและซับ แก้ข้อความแล้วทำซ้ำได้หลายแบบ' },
       { slug: 'youtube-clipper', gives: 'ตัดคลิป YouTube ที่มีซับอังกฤษเป็นคลิปสั้น พร้อมซับสองภาษาและแคปชัน' },
     ],
@@ -149,6 +152,7 @@ export const GOALS: Goal[] = [
     picks: [
       { slug: 'thai-one-page-brief', gives: 'ย่อเอกสารยาวเหลือหนึ่งหน้า มีเลขหน้าให้ตรวจย้อน' },
       { slug: 'thai-meeting-minutes', gives: 'เปลี่ยนบทถอดเสียงเป็นสรุปที่แยกมติ งาน และผู้รับผิดชอบ' },
+      { slug: 'deepl', gives: 'แปลไฟล์ Word, PDF หรือ PowerPoint เป็นไทย แล้วได้ไฟล์กลับมา' },
       { slug: 'markitdown', gives: 'แปลง PDF, Word และ Excel เป็นข้อความที่ AI อ่านรู้เรื่อง ถอดเสียงได้เมื่อลงส่วนเสริม' },
       { slug: 'notebooklm', gives: 'ย่อเอกสารหรือคลิปหลายชิ้นเป็นพอดแคสต์หรือวิดีโอสรุป' },
       { slug: 'youtube-clipper', gives: 'แปลซับอังกฤษของคลิป YouTube เป็นซับสองภาษา' },
@@ -218,8 +222,8 @@ export const ACCESS_META = {
 export type Access = keyof typeof ACCESS_META;
 
 const IN_APP = new Set([
-  'anthropic-skills', 'canva-skills', 'caveman', 'claude-for-legal', 'claude-plugins', 'claude-small-business',
-  'financial-services', 'firecrawl-mcp', 'frontend-design', 'humanizer', 'knowledge-work-plugins', 'marketing-skills',
+  'adobe-creativity', 'anthropic-skills', 'canva-skills', 'caveman', 'claude-for-legal', 'claude-plugins', 'claude-small-business',
+  'deepl', 'financial-services', 'firecrawl-mcp', 'frontend-design', 'humanizer', 'hyperframes', 'knowledge-work-plugins', 'marketing-skills',
   'mattpocock-skills', 'n8n-skills', 'notion-mcp', 'obsidian-skills', 'pm-skills', 'scientific-skills', 'skill-creator',
 ]);
 /** Lists, prompts to copy, or a website. Nothing to install. */
