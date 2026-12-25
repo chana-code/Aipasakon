@@ -57,15 +57,16 @@ describe('access', () => {
     for (const s of known) expect(Object.keys(ACCESS_META)).toContain(accessOf(s));
   });
 
-  it('starts every group but video with something that needs no install', () => {
-    // Both video tools have to be installed.
-    expect(GOALS.filter(g => accessOf(g.picks[0]!.slug) === 'install').map(g => g.key)).toEqual(['video']);
+  it('starts every group with something that needs no install', () => {
+    expect(GOALS.filter(g => accessOf(g.picks[0]!.slug) === 'install').map(g => g.key)).toEqual([]);
   });
 
   it('follows the install steps written on the tool page', () => {
     expect(accessOf('anthropic-skills')).toBe('app');
     expect(accessOf('thai-quotation')).toBe('app');
+    expect(accessOf('deepl')).toBe('app');
     expect(accessOf('remotion-skills')).toBe('install');
+    expect(accessOf('banana-claude')).toBe('install');
     expect(accessOf('prompts-chat')).toBe('open');
     expect(accessOf('repomix')).toBe('open');
   });
