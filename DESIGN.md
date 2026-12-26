@@ -56,7 +56,7 @@ Every post has a cover, always 16:9.
 
 **The picture** is one real object that stands for the story (a pizza for a shared quota, a padlock for Signal), cut out and recolored to ink and white so it sits with our drawings. `cover_art: pizza` names it. Left out, `assignArt` picks a fitting one that no recent story has used. No picture returns within 48 posts. Objects, animals and places only: no real people, and no robot or brain clichés.
 
-Our own drawings of Ong and the sprout are for lessons, `/about` and the welcome post, not for news. Labs use the photo library.
+Our own drawings of Ong and the sprout are for the five levels, `/about` and the welcome post, not for news. Labs and single lessons use the photo library.
 
 Color and picture are settled in `lib/content/cover.ts` from the post's place in the timeline, so neighbours differ and a published cover never changes. The same poster is the Facebook / LINE share card (`/og`), where `lib/seo/thai-og-text.tsx` places Thai tone marks correctly.
 
@@ -69,6 +69,8 @@ Color and picture are settled in `lib/content/cover.ts` from the post's place in
 - **Article:** full-width cover band, title, author and date, body with a sticky "ข่าวเด่น" panel, related shelf
 - **Guide:** title and date checked, answer panel on `--mark-bg` (18px), facts box, body, open questions and answers, numbered sources, then related guides and news. Sticky contents list beside it on desktop. The answer must be on the first screen of a phone. Prompts sit in a wrapping block with a copy button.
 - **Use cases (`/claude`):** a grid of small flat posters, one per line of work, then every use case as a dark tile with a plan badge. On a job page each use case runs result, tool and plan, prompt with copy and "เปิดใน Claude", then what to check. The check line is labelled in `--mark`.
+- **Lessons (`/curriculum`):** a staircase of the five levels, each saying in the reader's own voice where they are now ("ใช้ทุกวัน แต่ยังไม่ได้งานอย่างใจ"). Only the chosen level's lessons show, never all 42 at once. Wide screens open on level 1 with the page title in the corner above the low steps. Phones show five closed rows that fit one screen and open in place. The choice lives in the address (`#vibe-coding`).
+- **Lesson card:** a flat poster in the level's color with its number and one real object, the title, one sentence, minutes to read. The sentence is a comparison the lesson itself makes, 70 characters at most, no jargon, never cut off. No object repeats between lessons. Both live in `lib/content/lesson-cards.ts`. Levels longer than about eight lessons are split into named stages there.
 - **Skills:** opens with "อยากให้ AI ช่วยทำอะไร": a search box and 12 flat posters, one per result people want. Then one sun-colored band for our own Thai skills, then the 12 groups. A group is one card to start with, the guides and prompts for that job under it, and the other tools as rows. Every tool says what it gives for that job. The kind of software (MCP, CLI) appears only on the tool's own page. Groups live in `lib/content/skill-goals.ts`.
 - **Videos:** the clip's own YouTube cover, untouched. Length sits in the bottom right corner, the spot YouTube keeps free. Newest clip in the white lead card, the rest in a grid, Shorts upright on a shelf.
 - **Radius:** 20 lead cards and panels, 14–18 cards and covers, pill for controls
@@ -100,3 +102,4 @@ News topics are sets of existing tags in `lib/content/topics.ts`. A post joins t
 | 2026-12-25 | `/skills` grouped by 12 results instead of by tool type | Founder request: people look for ทำวิดีโอ, ทำเว็บ, ทำบัญชี, not for a plugin or an MCP server. Same page and address, same tools. Groups come from how Thai users really use ChatGPT and Claude, plus Thai search volume. |
 | 2026-12-25 | Cut-out photos of real objects replace the drawings on news covers | Founder request: the assets repeated too much. 90 stories were sharing 7 drawings. Each now has its own picture, and new stories cannot repeat a recent one. |
 | 2026-12-25 | `/videos` follows the YouTube channel | Founder request: every clip should be on the site. The page had one placeholder. It now updates itself within an hour of an upload. |
+| 2026-12-27 | `/curriculum` became a staircase to choose from, and every lesson got a picture and a plain sentence | Founder request: easier to read and understand, more visual. The page was 42 look-alike rows with summaries cut mid-sentence, about 11 phone screens long, and "where do I start" was answered at the very bottom. |

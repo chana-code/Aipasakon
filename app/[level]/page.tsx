@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { loadAllChapters } from '@/lib/content/chapters';
+import { loadAllChapters, readMinutes } from '@/lib/content/chapters';
+import { aboutHours } from '@/lib/content/lesson-cards';
 import { isCoreLevel, LEVEL_META, LEVEL_SEO, CORE_LEVELS, levelsInGroup } from '@/lib/content/levels';
 import { listGatedArticles } from '@/lib/content/gated-articles';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Crumbs } from '@/components/chrome/Crumbs';
-import { ChapterRows } from '@/components/portal/ChapterRows';
+import { LessonCards } from '@/components/portal/LessonCards';
 import { LEVEL_ART } from '@/components/portal/LevelPosters';
 import { GatedArticleCard } from '@/components/articles/GatedArticleCard';
 import { SITE, ogImageUrl } from '@/lib/seo/site';
@@ -87,14 +88,14 @@ export default async function LevelIndex({ params }: { params: Promise<{ level: 
             <p className="text-[16px] font-semibold">ระดับ {meta.order} จาก {CORE_LEVELS.length}</p>
             <h1 className="mt-1 text-[36px] leading-[1.3] font-extrabold md:text-[52px]">{meta.label_th}</h1>
             <p className="mt-2 max-w-[520px] text-[17px] leading-[1.75]">{meta.tagline_th}</p>
-            <p className="mt-4 text-[15px] font-semibold">{chapters.length} บท</p>
+            <p className="mt-4 text-[15px] font-semibold">{chapters.length} บท อ่านทั้งหมด{aboutHours(chapters.reduce((sum, c) => sum + readMinutes(c), 0))}</p>
           </div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/art/${LEVEL_ART[level] ?? 'sprout-book'}.webp`} alt="" className="mx-auto h-[190px] w-full object-contain object-bottom pb-5 md:h-[320px] md:pt-6" />
         </div>
       </header>
 
-      <div className="mx-auto mt-10 max-w-[868px] px-4 md:mt-12 md:px-6">
+      <div className="shell mt-10 md:mt-12">
         <p className="mb-6 text-[16px] leading-[1.8] text-fg-2">
           {prev ? (
             <>
@@ -106,10 +107,11 @@ export default async function LevelIndex({ params }: { params: Promise<{ level: 
           )}
         </p>
 
-        <ChapterRows chapters={chapters} color={meta.color} />
+        <h2 className="sr-only">บทเรียนในระดับนี้</h2>
+        <LessonCards level={level} chapters={chapters} />
 
         {gated.length > 0 && (
-          <div className="mt-2.5 space-y-2.5">
+          <div className="mt-10 max-w-[820px] space-y-2.5">
             {gated.map(a => <GatedArticleCard key={a.slug} article={a} />)}
           </div>
         )}
