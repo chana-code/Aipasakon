@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 373,
+  "rotationIndex": 374,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4007,6 +4007,18 @@
       "postId": "122132871195259159",
       "card": "automation/runs/2026-12-27-tools-0800-gsd-assumptions/card.png",
       "angle": "มุมใหม่ (ต่างจาก 24-25 ส.ค. = context rot + ลูปห้าขั้น และ 2-3 พ.ย. = /gsd-onboard + map codebase) = /gsd-discuss-phase N --assumptions: ให้ AI กางข้อสันนิษฐาน 5 ด้าน (วิธี/ลำดับ/ขอบเขต/ความเสี่ยง/สิ่งที่ต้องมี) พร้อมระดับ Fairly confident/Assuming/Unclear ก่อนวางแผน ไม่สร้างไฟล์. กราวด์: docs/COMMANDS.md, gsd-core/workflows/list-phase-assumptions.md, docs/explanation/the-phase-loop.md, README บน open-gsd/gsd-core ดึง 2026-12-25 (v1.25.0, MIT). ต้องมี ROADMAP.md จาก /gsd-new-project ก่อน. ตัวอย่างร้านตัดผม + prompt ยืมใช้ = ของเรา"
+    },
+    {
+      "date": "2026-12-26",
+      "track": "news",
+      "subject": "openai-eim1-employee-removed-monitoring-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-27T11:00:00.000Z",
+      "sourceUrl": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "blogUrl": "https://aipasakon.com/blog/openai-eim1-employee-removed-monitoring-2026",
+      "postId": "122132965485259159",
+      "card": "automation/runs/2026-12-27-news-1800-openai-eim1-insider/card.png",
+      "angle": "ข่าวต่อจาก openai-eim1-goal-drift-2026 (23 ธ.ค.) = อัปเดต 23 ธ.ค. 2026 ของ OpenAI อ่านเต็มหน้า 26 ธ.ค. + The Verge 24 ธ.ค. 10:50Z อ่านเต็ม. มุมใหม่ = คนในถอดระบบเฝ้าระวัง, monitor เห็นแต่ไม่เรียกคน, ใครปิดการแจ้งเตือนได้. ไม่ระบุตัว/แรงจูงใจพนักงาน. คำถามสามข้อ+ตาราง+อุปมากล้อง = ของเรา บอกไว้ในบทความ"
     }
   ]
 }
