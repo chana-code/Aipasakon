@@ -4,7 +4,7 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, ChevronDown, Clock, FlaskConical, Star } from 'lucide-react';
-import { loadAllChapters, loadChapter } from '@/lib/content/chapters';
+import { loadAllChapters, loadChapter, readMinutes } from '@/lib/content/chapters';
 import { guidesForPost, loadAllGuides } from '@/lib/content/guides';
 import { GuideLinks } from '@/components/guide/GuideCards';
 import { formatPostDate } from '@/lib/content/blog';
@@ -76,7 +76,7 @@ export default async function ChapterPage({
   try { chapter = await loadChapter(level, topic); } catch { notFound(); }
 
   const m = LEVEL_META[chapter.level];
-  const readMin = Math.max(1, Math.ceil(chapter.body.length / 900));
+  const readMin = readMinutes(chapter);
 
   /* Full chapter list — used for prev/next + prerequisite resolution */
   const all = await loadAllChapters();

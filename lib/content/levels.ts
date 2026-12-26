@@ -22,11 +22,11 @@ export const LEVEL_META: Record<
   { label: string; label_th: string; tagline_th: string; color: string; order: number; group: LevelGroup }
 > = {
   // ---- V.3 core taxonomy ----
-  'what-is-ai':  { label: 'What is AI',  label_th: 'AI คืออะไร',     tagline_th: 'ทำความเข้าใจ AI ตั้งแต่ประวัติ การเทรน ไปจนถึงกลไกและขีดจำกัดที่แท้จริง', color: '#2FD6C9', order: 1, group: 'core' },
-  'products':    { label: 'Products',    label_th: 'รู้จัก Product', tagline_th: 'Model, harness และผลิตภัณฑ์ AI ต่าง ๆ ทำงานและต่างกันยังไง',          color: '#86BCFF', order: 2, group: 'core' },
-  'pro-usage':   { label: 'Pro Usage',   label_th: 'ใช้ขั้นโปร',     tagline_th: 'Context, token, skills, connectors และการสั่งงาน AI อย่างมือโปร',       color: '#FF8466', order: 3, group: 'core' },
-  'in-practice': { label: 'In Practice', label_th: 'ลงมือใช้จริง',   tagline_th: 'ติดตั้ง เริ่มใช้ อ่าน docs และสร้างให้ AI ทำงานแทนคุณ',                 color: '#FFB6C8', order: 4, group: 'core' },
-  'vibe-coding': { label: 'Vibe Coding', label_th: 'Vibe Coding',    tagline_th: 'สร้างแอปของคุณเองด้วยการสั่ง AI ตั้งแต่เข้าใจเครื่องไปจนถึงดูแลให้รันได้จริงบน production', color: '#95DE8C', order: 5, group: 'core' },
+  'what-is-ai':  { label: 'What is AI',  label_th: 'AI คืออะไร',     tagline_th: 'AI มาจากไหน คิดคำตอบออกมายังไง และเรื่องอะไรที่มันทำไม่ได้', color: '#2FD6C9', order: 1, group: 'core' },
+  'products':    { label: 'Products',    label_th: 'รู้จัก Product', tagline_th: 'ข้างในแอปอย่าง ChatGPT กับ Claude มีอะไร และทำไมเก่งไม่เท่ากัน',          color: '#86BCFF', order: 2, group: 'core' },
+  'pro-usage':   { label: 'Pro Usage',   label_th: 'ใช้ขั้นโปร',     tagline_th: 'สั่งงานให้ตรงใจ ต่อกับแอปที่ใช้อยู่ และใช้ให้คุ้มค่าเงิน',       color: '#FF8466', order: 3, group: 'core' },
+  'in-practice': { label: 'In Practice', label_th: 'ลงมือใช้จริง',   tagline_th: 'ติดตั้ง Claude Code ครั้งแรก แล้วให้มันทำงานแทนคุณ',                 color: '#FFB6C8', order: 4, group: 'core' },
+  'vibe-coding': { label: 'Vibe Coding', label_th: 'Vibe Coding',    tagline_th: 'สร้างเว็บหรือแอปของตัวเองด้วยการสั่ง AI แล้วดูแลให้ไม่พัง', color: '#95DE8C', order: 5, group: 'core' },
 
   // ---- Archived legacy curriculum ----
   foundations:        { label: 'Foundations',      label_th: 'พื้นฐาน',      tagline_th: 'AI/ML/LLM คืออะไร ทำงานยังไง',                  color: '#2FD6C9', order: 1, group: 'archive' },

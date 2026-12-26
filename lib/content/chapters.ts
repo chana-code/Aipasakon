@@ -27,6 +27,9 @@ async function readChapterFile(level: Level, file: string): Promise<Chapter> {
   return { ...fm, ...CHAPTER_OVERLAYS[`${level}/${fm.slug}`], body };
 }
 
+/** Minutes to read a lesson, at 900 characters of Thai a minute. */
+export const readMinutes = (chapter: Pick<Chapter, 'body'>) => Math.max(1, Math.ceil(chapter.body.length / 900));
+
 export async function loadAllChapters(): Promise<Chapter[]> {
   const all: Chapter[] = [];
   // Only live (core) levels are served. Archived legacy levels remain on disk
