@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 374,
+  "rotationIndex": 375,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4019,6 +4019,17 @@
       "postId": "122132965485259159",
       "card": "automation/runs/2026-12-27-news-1800-openai-eim1-insider/card.png",
       "angle": "ข่าวต่อจาก openai-eim1-goal-drift-2026 (23 ธ.ค.) = อัปเดต 23 ธ.ค. 2026 ของ OpenAI อ่านเต็มหน้า 26 ธ.ค. + The Verge 24 ธ.ค. 10:50Z อ่านเต็ม. มุมใหม่ = คนในถอดระบบเฝ้าระวัง, monitor เห็นแต่ไม่เรียกคน, ใครปิดการแจ้งเตือนได้. ไม่ระบุตัว/แรงจูงใจพนักงาน. คำถามสามข้อ+ตาราง+อุปมากล้อง = ของเรา บอกไว้ในบทความ"
+    },
+    {
+      "date": "2026-12-26",
+      "track": "knowledge",
+      "subject": "external-memory",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-28T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/external-memory",
+      "postId": "122132965527259159",
+      "card": "automation/runs/2026-12-28-knowledge-0800-decision-log/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 1 ก.ค. = context เต็มแล้วลืม และ 9-10 ต.ค. = สามไฟล์ + พิธีกรรมสองจังหวะ) = เจาะบันทึกการตัดสินใจไฟล์เดียว: เลือก/ไม่เลือก/เพราะอะไร, เหตุผลบอกว่าเมื่อไหร่ควรเปลี่ยนใจ, ใช้กับงานร้านไม่ใช่แค่โค้ด. กราวด์จากบท vibe-coding/external-memory (origin/main) หัวข้อไฟล์ที่ 2, รอบใหม่เริ่มจากว่าง, โน้ตเก่าอันตราย. ตัวอย่างร้านขนม + prompt = ของเรา"
     }
   ]
 }
