@@ -17,13 +17,18 @@ import { Crumbs } from '@/components/chrome/Crumbs';
 import { CurriculumSpine } from '@/components/reader/CurriculumSpine';
 import { MobileCurriculumDrawer } from '@/components/reader/MobileCurriculumDrawer';
 import { TableOfContents } from '@/components/reader/TableOfContents';
+import { SectionNav } from '@/components/reader/SectionNav';
 import { BookmarkButton } from '@/components/learn/BookmarkButton';
 import { CompleteButton } from '@/components/learn/CompleteButton';
 import DissectionLab from '@/components/lab/DissectionLabClient';
 import Embed from '@/components/reader/Embed';
 import Lab from '@/components/lab/Lab';
+import { LessonVisual } from '@/components/lesson/LessonVisual';
 
 const ARTICLE_ID = 'chapter-article';
+
+/** Lessons that show the section bar on phones and tablets. A trial on one lesson; drop the check to give it to all. */
+const SECTION_NAV_LESSONS = ['what-is-ai/how-it-trains'];
 
 export const dynamicParams = false;
 
@@ -204,12 +209,14 @@ export default async function ChapterPage({
           </section>
         )}
 
+        {SECTION_NAV_LESSONS.includes(`${chapter.level}/${chapter.slug}`) && <SectionNav articleId={ARTICLE_ID} />}
+
         {/* Article body (MDX) */}
         <div
           className="prose-chapter text-fg-2"
           style={{ fontSize: 17, lineHeight: 1.85 }}
         >
-          <MDXRemote source={body} components={{ DissectionLab, Embed, Lab }} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+          <MDXRemote source={body} components={{ DissectionLab, Embed, Lab, LessonVisual }} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </div>
 
         {/* AI Lab cross-link — shown only for chapters that have a related lab */}

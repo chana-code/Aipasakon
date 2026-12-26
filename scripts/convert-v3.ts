@@ -9,6 +9,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import matter from 'gray-matter';
 
 const PROJECT_ROOT = path.resolve(process.cwd(), '..');           // /Users/admin/AI Page
@@ -100,7 +101,7 @@ function copyAsset(srcAbs: string, outName: string) {
   console.log('  copied asset ->', outName);
 }
 
-function transformBody(raw: string): string {
+export function transformBody(raw: string): string {
   let body = raw;
 
   // 1. Obsidian embeds:  ![[name|width]]  or  ![[name]]
@@ -137,6 +138,10 @@ function transformBody(raw: string): string {
     const route = ROUTE[base];
     return route ? `[${text}](${route})` : text;
   });
+
+  // 4. Lesson pictures:  <!-- VISUAL: next-word-loop -->  (ids in components/lesson/LessonVisual.tsx).
+  // The authors' <!-- IMAGE: ... --> notes stay as they are; the site drops them when it loads a lesson.
+  body = body.replace(/\n*<!-- VISUAL: ([a-z0-9-]+) -->\n*/g, (_m, id: string) => `\n\n<LessonVisual id="${id}" />\n\n`);
 
   return body;
 }
@@ -176,4 +181,5 @@ function run() {
   console.log(`\nDone. ${MAP.length} chapters, ${copied.size} assets.`);
 }
 
-run();
+// Only when run as a script, so tests can import transformBody.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) run();

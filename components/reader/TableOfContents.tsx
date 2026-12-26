@@ -1,21 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-
-interface TocItem {
-  id: string;
-  text: string;
-  level: number; // 2 = h2, 3 = h3
-}
-
-function slugify(text: string, index: number): string {
-  const base = text
-    .trim()
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s-]/gu, '')
-    .replace(/\s+/g, '-');
-  return base ? `${base}` : `section-${index}`;
-}
+import { collectHeadings, type TocItem } from './headings';
 
 /**
  * Scroll-spy Table of Contents for the chapter reading page.
@@ -32,27 +18,7 @@ export function TableOfContents({ articleId }: { articleId: string }) {
     const root = document.getElementById(articleId);
     if (!root) return;
 
-    const headings = Array.from(
-      root.querySelectorAll<HTMLHeadingElement>('h2, h3'),
-    );
-    const seen = new Set<string>();
-    const next: TocItem[] = headings.map((h, i) => {
-      const text = h.textContent?.trim() ?? '';
-      let id = h.id;
-      if (!id) {
-        id = slugify(text, i);
-        // Ensure uniqueness
-        let candidate = id;
-        let n = 1;
-        while (seen.has(candidate)) candidate = `${id}-${n++}`;
-        id = candidate;
-        h.id = id;
-      }
-      seen.add(id);
-      // offset for the fixed nav so anchored headings aren't hidden
-      h.style.scrollMarginTop = '88px';
-      return { id, text, level: h.tagName === 'H3' ? 3 : 2 };
-    });
+    const { headings, items: next } = collectHeadings(root);
     setItems(next);
 
     if (next.length === 0) return;
