@@ -55,6 +55,8 @@ export function Footer() {
       <div className="shell">
         <p className="flex flex-wrap gap-x-5 border-t border-line py-5 text-[13px] text-fg-3">
           <span>© {new Date().getFullYear()} {SITE.name}</span>
+          <Link href="/privacy" className="text-fg-3 no-underline transition-colors hover:text-fg">นโยบายความเป็นส่วนตัว</Link>
+          <Link href="/terms" className="text-fg-3 no-underline transition-colors hover:text-fg">เงื่อนไขการใช้งาน</Link>
           <Link href="/credits" className="text-fg-3 no-underline transition-colors hover:text-fg">เครดิตภาพ</Link>
         </p>
       </div>

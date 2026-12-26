@@ -67,6 +67,15 @@ export function AuthForm({ mode, redirectTo = '/learn' }: AuthFormProps) {
 
   return (
     <>
+      {/* Both forms show this, above every button: signing in with Google can also create an account. */}
+      <p className="mb-5 text-center text-[13px] leading-relaxed text-fg-2">
+        เมื่อสมัครหรือเข้าสู่ระบบ ถือว่าคุณยอมรับ{' '}
+        <Link href="/terms" target="_blank" className="text-accent underline-offset-2 transition-all hover:underline">เงื่อนไขการใช้งาน</Link>{' '}
+        และได้อ่าน{' '}
+        <Link href="/privacy" target="_blank" className="text-accent underline-offset-2 transition-all hover:underline">นโยบายความเป็นส่วนตัว</Link>{' '}
+        แล้ว
+      </p>
+
       {/* Google OAuth button */}
       <button
         type="button"
@@ -154,23 +163,6 @@ export function AuthForm({ mode, redirectTo = '/learn' }: AuthFormProps) {
             </p>
           )}
         </div>
-
-        {/* Legal consent (signup only) */}
-        {mode === 'signup' && (
-          <div className="pt-2">
-            <p className="text-[13px] text-fg-2 text-center leading-relaxed">
-              การคลิกสร้างบัญชี ถือว่าคุณยอมรับ{' '}
-              <a href="#" className="text-accent hover:underline underline-offset-2 transition-all">
-                เงื่อนไขการใช้งาน
-              </a>{' '}
-              และ{' '}
-              <a href="#" className="text-accent hover:underline underline-offset-2 transition-all">
-                นโยบายความเป็นส่วนตัว
-              </a>{' '}
-              ของเรา
-            </p>
-          </div>
-        )}
 
         {/* Error / Success messages */}
         {error && (
