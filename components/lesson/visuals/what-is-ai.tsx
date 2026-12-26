@@ -5,12 +5,18 @@ import { StageMap } from '../StageMap';
 import { TokenStrips } from '../TokenStrips';
 import { TwoJudges } from '../TwoJudges';
 import { NOODLE_TOKENS, tint } from '../visual-data';
+import { HISTORY } from './what-is-ai-history';
+import { LIMITS } from './what-is-ai-limits';
+import { MECH } from './what-is-ai-mech';
+import { REALLY } from './what-is-ai-really';
+import { ZOO } from './what-is-ai-zoo';
 
 /**
  * Pictures for level 1. \u2060 (word joiner) and \u00A0 keep a Thai phrase together where browsers
  * would break it in the wrong place.
  */
 export const WHAT_IS_AI: Record<string, ReactElement> = {
+  ...HISTORY, ...REALLY, ...MECH, ...ZOO, ...LIMITS,
   'token-pieces': (
     <TokenStrips
       title="พูดเรื่องเดียวกัน ภาษาไทยถูกหั่นหลายชิ้นกว่า"

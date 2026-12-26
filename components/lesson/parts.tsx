@@ -115,7 +115,7 @@ export function Bars({ rows, max, labelWidth = 84 }: { rows: BarRow[]; max?: num
         <li key={r.label} className="grid items-center gap-2.5 text-[15px] leading-[1.4] text-ink" style={{ gridTemplateColumns: `${labelWidth}px 1fr` }}>
           <span><Phrases text={r.label} /></span>
           <span className="flex min-w-0 items-center gap-2">
-            <span className="h-6 min-w-[4px] rounded-[4px]" style={{ width: `${(r.value / top) * 72}%`, background: color(r.tint ?? 'teal') }} />
+            <span className="h-6 min-w-[2px] rounded-[4px]" style={{ width: `${(r.value / top) * 72}%`, background: color(r.tint ?? 'teal') }} />
             {r.shown && <span className="shrink-0 text-[14px] font-semibold tabular-nums">{r.shown}</span>}
           </span>
         </li>
