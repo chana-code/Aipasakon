@@ -83,6 +83,11 @@
 .prose-chapter :is(th, td) { overflow-wrap: break-word; min-width: 7rem; }
 .prose-chapter th { background: var(--bg-sunk); font-weight: 600; }
 
+/* Lesson pictures (components/lesson) set their own spacing, so the prose rules above stop at their edge. */
+.prose-chapter .lesson-figure { margin: 36px 0; }
+.prose-chapter .lesson-figure :is(ol, ul, li) { margin: 0; padding: 0; list-style: none; }
+.prose-chapter .lesson-figure :is(li, img) { font-size: revert-layer; line-height: revert-layer; height: revert-layer; margin: 0; border-radius: 0; background: none; }
+
 /* Prompts are Thai sentences meant to be read and pasted, not code. */
 .copy-block pre { margin: 0; border: 0; background: transparent; padding: 16px 16px 4px; white-space: pre-wrap; overflow-wrap: break-word; }
 .copy-block pre,
