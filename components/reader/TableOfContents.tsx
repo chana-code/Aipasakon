@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { collectHeadings, type TocItem } from './headings';
+import { collectHeadings, watchSection, type TocItem } from './headings';
 
 /**
  * Scroll-spy Table of Contents for the chapter reading page.
@@ -21,29 +21,8 @@ export function TableOfContents({ articleId }: { articleId: string }) {
     const { headings, items: next } = collectHeadings(root);
     setItems(next);
 
-    if (next.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        const first = visible[0];
-        if (first) {
-          setActiveId(first.target.id);
-        }
-      },
-      {
-        // trigger when heading is in the top portion of the viewport
-        rootMargin: '-80px 0px -70% 0px',
-        threshold: 0,
-      },
-    );
-
-    headings.forEach((h) => observer.observe(h));
-    setActiveId(next[0]?.id ?? '');
-
-    return () => observer.disconnect();
+    // The first section counts as current until the reader reaches it.
+    return watchSection(headings, 120, id => setActiveId(id || (next[0]?.id ?? '')));
   }, [articleId]);
 
   if (items.length === 0) return null;

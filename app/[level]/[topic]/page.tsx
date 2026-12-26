@@ -27,9 +27,6 @@ import { LessonVisual } from '@/components/lesson/LessonVisual';
 
 const ARTICLE_ID = 'chapter-article';
 
-/** Lessons that show the section bar on phones and tablets. A trial on one lesson; drop the check to give it to all. */
-const SECTION_NAV_LESSONS = ['what-is-ai/how-it-trains'];
-
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
@@ -209,7 +206,7 @@ export default async function ChapterPage({
           </section>
         )}
 
-        {SECTION_NAV_LESSONS.includes(`${chapter.level}/${chapter.slug}`) && <SectionNav articleId={ARTICLE_ID} />}
+        <SectionNav articleId={ARTICLE_ID} />
 
         {/* Article body (MDX) */}
         <div
