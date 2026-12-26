@@ -5,7 +5,8 @@
  * site MDX (new frontmatter, web-safe image embeds, rewritten cross-links), copies referenced
  * assets into website/public/content/, and writes content/chapters/<level>/<slug>.mdx.
  *
- * Run with: npx tsx scripts/convert-v3.ts
+ * Run with: npx tsx scripts/convert-v3.ts            (every lesson)
+ *           npx tsx scripts/convert-v3.ts git deploy (only these slugs)
  */
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
@@ -146,9 +147,12 @@ export function transformBody(raw: string): string {
   return body;
 }
 
-function run() {
+function run(slugs: string[]) {
+  const unknown = slugs.filter(s => !MAP.some(m => m.slug === s));
+  if (unknown.length) throw new Error(`no such lesson: ${unknown.join(', ')}`);
+  const lessons = slugs.length ? MAP.filter(m => slugs.includes(m.slug)) : MAP;
   mkdirSync(PUBLIC_CONTENT, { recursive: true });
-  for (const m of MAP) {
+  for (const m of lessons) {
     const srcPath = path.join(V3, m.file);
     const raw = readFileSync(srcPath, 'utf-8');
     const { data, content } = matter(raw);
@@ -178,8 +182,8 @@ function run() {
     writeFileSync(outFile, matter.stringify(body.trimStart(), fm), 'utf-8');
     console.log(`wrote ${m.level}/${m.slug}.mdx  (${fm.title})`);
   }
-  console.log(`\nDone. ${MAP.length} chapters, ${copied.size} assets.`);
+  console.log(`\nDone. ${lessons.length} chapters, ${copied.size} assets.`);
 }
 
 // Only when run as a script, so tests can import transformBody.
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) run();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) run(process.argv.slice(2));

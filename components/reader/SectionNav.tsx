@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, List } from 'lucide-react';
-import { collectHeadings, type TocItem } from './headings';
+import { collectHeadings, watchSection, type TocItem } from './headings';
 
 const scrollStyle = (): ScrollBehavior =>
   window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -36,20 +36,7 @@ export function SectionNav({ articleId }: { articleId: string }) {
       return isPart ? { ...item, number: ++n } : item;
     }));
 
-    let waiting = false;
-    const update = () => {
-      waiting = false;
-      const passed = headings.filter(h => h.getBoundingClientRect().top <= JUMP_OFFSET + 8);
-      setActiveId(passed.at(-1)?.id ?? '');
-    };
-    const onScroll = () => {
-      if (waiting) return;
-      waiting = true;
-      requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return watchSection(headings, JUMP_OFFSET + 8, setActiveId);
   }, [articleId]);
 
   useEffect(() => {
@@ -96,6 +83,7 @@ export function SectionNav({ articleId }: { articleId: string }) {
 
   // Keeps its height before the list is known, so the text below does not move.
   if (sections.length === 0) return <div className="mb-8 h-[52px] xl:hidden" />;
+  if (total < 2) return null;
 
   return (
     <div ref={box} data-pagefind-ignore className="sticky top-16 z-30 -mx-4 mb-8 border-y border-line bg-page md:-mx-6 lg:top-[72px] lg:mx-0 xl:hidden">

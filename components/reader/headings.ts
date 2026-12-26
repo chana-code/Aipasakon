@@ -36,3 +36,20 @@ export function collectHeadings(root: HTMLElement): { headings: HTMLHeadingEleme
   });
   return { headings, items };
 }
+
+/** Calls back with the id of the last heading above `line` px from the top, now and on every scroll. '' before the first one. */
+export function watchSection(headings: HTMLHeadingElement[], line: number, onChange: (id: string) => void): () => void {
+  let waiting = false;
+  const update = () => {
+    waiting = false;
+    onChange(headings.filter(h => h.getBoundingClientRect().top <= line).at(-1)?.id ?? '');
+  };
+  const onScroll = () => {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(update);
+  };
+  update();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  return () => window.removeEventListener('scroll', onScroll);
+}

@@ -68,14 +68,16 @@ Text on image: "CLI / MCP / API = เชื่อมคนละระดับ"
 
 MCP server คือโปรแกรมฝั่ง tool ที่เปิดความสามารถให้ AI เรียก เช่น GitHub server อาจมี tool สำหรับอ่าน issue, สร้าง pull request, คอมเมนต์ review Postgres server อาจให้ดู schema หรือ query ฐานข้อมูล Docs server อาจให้ค้นเอกสารภายในบริษัท
 
-Claude Code docs อธิบายว่า MCP servers ให้ Claude Code เข้าถึง tools, databases และ APIs ภายนอกได้ และ resources จาก MCP สามารถถูกอ้างถึงใน prompt ด้วย `@server:protocol://resource/path` คล้ายการอ้างไฟล์
-
-จุดสำคัญคือ MCP ไม่ใช่ model และไม่ใช่ API ของ model มันเป็นมาตรฐานเชื่อม tool เข้ากับ AI host เช่น Claude Code ถ้า API คือทางให้โปรแกรมของคุณเรียก model MCP คือทางให้ model หรือ agent เรียก tool ของคุณ
+<LessonVisual id="connector-one-plug" />
 
 <!-- IMAGE: ภาพหัว USB-C เสียบเข้ากับ hub ตรงกลางเขียน MCP จาก hub แตกไป GitHub, database, docs, Slack, monitoring dashboard และ AI host อยู่ฝั่งซ้าย
 Style: illustration
 Text on image: "MCP = มาตรฐานเสียบ tool เข้ากับ AI"
 -->
+
+Claude Code docs อธิบายว่า MCP servers ให้ Claude Code เข้าถึง tools, databases และ APIs ภายนอกได้ และ resources จาก MCP สามารถถูกอ้างถึงใน prompt ด้วย `@server:protocol://resource/path` คล้ายการอ้างไฟล์
+
+จุดสำคัญคือ MCP ไม่ใช่ model และไม่ใช่ API ของ model มันเป็นมาตรฐานเชื่อม tool เข้ากับ AI host เช่น Claude Code ถ้า API คือทางให้โปรแกรมของคุณเรียก model MCP คือทางให้ model หรือ agent เรียก tool ของคุณ
 
 ## API คือทางให้โปรแกรมเรียก model ดิบ
 
@@ -91,6 +93,8 @@ API จึงอยู่คนละฝั่งกับ MCP
 - MCP: model หรือ agent เรียก tool ของคุณ
 
 บางระบบใช้ทั้งคู่พร้อมกันได้ เช่นคุณสร้าง agent ด้วย API แล้วต่อ MCP servers ให้ agent นั้นใช้ tools ภายนอก แต่สำหรับคนเริ่มต้น แยกสองประโยคข้างบนให้ได้ก่อนก็พอ
+
+<LessonVisual id="connector-who-calls-whom" />
 
 ## ตารางเดียว: CLI vs MCP vs API
 
@@ -206,6 +210,8 @@ API ให้ความยืดหยุ่นสูงสุด แต่ค
 5. ต้องให้โปรแกรมของคุณเรียก model เองโดยไม่มีคนนั่งแชทไหม ถ้าใช่ ใช้ API
 
 ลำดับนี้ตั้งใจเริ่มจากของง่ายที่สุดก่อน เพราะ connector ที่ซับซ้อนขึ้นไม่ได้แปลว่าดีกว่าเสมอไป มันแค่ให้ reach มากขึ้น และทุกครั้งที่ reach เพิ่ม ความเสี่ยงกับต้นทุนก็เพิ่มตาม
+
+<LessonVisual id="connector-start-simple" />
 
 <!-- IMAGE: decision tree จากบนลงล่าง เริ่ม "ใช้ครั้งเดียว?" ไป prompt, "ทำซ้ำ?" ไป skill, "รันเครื่องมือในเครื่อง?" ไป CLI, "ต่อระบบภายนอก?" ไป MCP, "สร้างระบบเรียก model เอง?" ไป API
 Style: flowchart
