@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 375,
+  "rotationIndex": 376,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4030,6 +4030,17 @@
       "postId": "122132965527259159",
       "card": "automation/runs/2026-12-28-knowledge-0800-decision-log/card.png",
       "angle": "มุมใหม่ (ต่างจาก 1 ก.ค. = context เต็มแล้วลืม และ 9-10 ต.ค. = สามไฟล์ + พิธีกรรมสองจังหวะ) = เจาะบันทึกการตัดสินใจไฟล์เดียว: เลือก/ไม่เลือก/เพราะอะไร, เหตุผลบอกว่าเมื่อไหร่ควรเปลี่ยนใจ, ใช้กับงานร้านไม่ใช่แค่โค้ด. กราวด์จากบท vibe-coding/external-memory (origin/main) หัวข้อไฟล์ที่ 2, รอบใหม่เริ่มจากว่าง, โน้ตเก่าอันตราย. ตัวอย่างร้านขนม + prompt = ของเรา"
+    },
+    {
+      "date": "2026-12-27",
+      "track": "tools",
+      "subject": "deepl",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-28T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/deepl",
+      "postId": "122133055905259159",
+      "card": "automation/runs/2026-12-28-tools-1800-deepl-check-numbers/card.png",
+      "angle": "ครั้งแรกของ deepl = แบ่งงาน DeepL แปลทั้งไฟล์ / Claude เทียบตัวเลขกับต้นฉบับ + จุดพลาด: เนื้อไฟล์ไม่ผ่าน context ของโมเดล ต้องแนบสองไฟล์เอง. กราวด์: developers.deepl.com/docs/mcp (OAuth, out of band, widget, Free plan), deepl.com/en/pro (ฟรี 1 ไฟล์/เดือน 5 MB, No data training ในแพ็กเกจเสียเงิน), deepl.com/en/privacy ข้อ 3, support.deepl.com File formats (แก้ไม่ได้ จากผลค้นหา + หน้า catalog) ดึง 2026-12-27. ไม่ได้ลองเชื่อมจริง. ตัวอย่างใบเสนอราคา + prompt = ของเรา"
     }
   ]
 }
