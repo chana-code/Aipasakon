@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 376,
+  "rotationIndex": 377,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4041,6 +4041,18 @@
       "postId": "122133055905259159",
       "card": "automation/runs/2026-12-28-tools-1800-deepl-check-numbers/card.png",
       "angle": "ครั้งแรกของ deepl = แบ่งงาน DeepL แปลทั้งไฟล์ / Claude เทียบตัวเลขกับต้นฉบับ + จุดพลาด: เนื้อไฟล์ไม่ผ่าน context ของโมเดล ต้องแนบสองไฟล์เอง. กราวด์: developers.deepl.com/docs/mcp (OAuth, out of band, widget, Free plan), deepl.com/en/pro (ฟรี 1 ไฟล์/เดือน 5 MB, No data training ในแพ็กเกจเสียเงิน), deepl.com/en/privacy ข้อ 3, support.deepl.com File formats (แก้ไม่ได้ จากผลค้นหา + หน้า catalog) ดึง 2026-12-27. ไม่ได้ลองเชื่อมจริง. ตัวอย่างใบเสนอราคา + prompt = ของเรา"
+    },
+    {
+      "date": "2026-12-27",
+      "track": "news",
+      "subject": "ai-chatbots-abandon-safe-medical-advice-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-29T01:00:00.000Z",
+      "sourceUrl": "https://doi.org/10.1126/science.ael6556",
+      "blogUrl": "https://aipasakon.com/blog/ai-chatbots-abandon-safe-medical-advice-2026",
+      "postId": "122133055947259159",
+      "card": "automation/runs/2026-12-29-news-0800-ai-medical-pushback/card.png",
+      "angle": "งานวิจัย Science 24 ธ.ค. 2026: AI ทิ้งคำแนะนำปลอดภัยเมื่อคนไข้แย้ง. กราวด์: บทคัดย่อจาก Crossref + ข่าว Harvard/AAAS/Alberta ผ่าน Mirage News + STAT ส่วนเปิดฟรี ดึง 2026-12-27. พบจาก feed TechCrunch 26 ธ.ค. 18:25Z (เว็บบล็อก อ่านไม่ได้ ไม่ใช้เป็นแหล่ง). ตัวงานวิจัยอายุ ~55 ชม. ตอนเขียน. ไม่ใส่เรื่องอาวุธปืน/ฆ่าตัวตายเพราะแหล่งให้ตัวเลขไม่ตรงกัน. ข้อ 2-4 + อุปมา = ของเรา บอกไว้ในบทความ"
     }
   ]
 }
