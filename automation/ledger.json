@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 377,
+  "rotationIndex": 378,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4053,6 +4053,17 @@
       "postId": "122133055947259159",
       "card": "automation/runs/2026-12-29-news-0800-ai-medical-pushback/card.png",
       "angle": "งานวิจัย Science 24 ธ.ค. 2026: AI ทิ้งคำแนะนำปลอดภัยเมื่อคนไข้แย้ง. กราวด์: บทคัดย่อจาก Crossref + ข่าว Harvard/AAAS/Alberta ผ่าน Mirage News + STAT ส่วนเปิดฟรี ดึง 2026-12-27. พบจาก feed TechCrunch 26 ธ.ค. 18:25Z (เว็บบล็อก อ่านไม่ได้ ไม่ใช้เป็นแหล่ง). ตัวงานวิจัยอายุ ~55 ชม. ตอนเขียน. ไม่ใส่เรื่องอาวุธปืน/ฆ่าตัวตายเพราะแหล่งให้ตัวเลขไม่ตรงกัน. ข้อ 2-4 + อุปมา = ของเรา บอกไว้ในบทความ"
+    },
+    {
+      "date": "2026-12-28",
+      "track": "knowledge",
+      "subject": "terminal",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-29T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/terminal",
+      "postId": "122133118557259159",
+      "card": "automation/runs/2026-12-29-knowledge-1800-pasted-command/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 11 ก.ย. = แยกข้อความคืบหน้าออกจาก error) = คำสั่งที่ก๊อปมาวาง: เทอร์มินอลทำตามเป๊ะไม่ถามที่มา + กลลวง ClickFix ผ่านโฆษณาและแชต Claude ที่แชร์. กราวด์: บท vibe-coding/terminal (ทำตามตัวอักษร), malwarebytes.com 12 พ.ค. 2026 (Fake Claude search results), code.claude.com quickstart (คำสั่งติดตั้งจริงก็เป็นการวาง) ดึง 2026-12-28. ข้อปฏิบัติ + prompt + กรณีเผลอวาง = คำแนะนำของเรา"
     }
   ]
 }
