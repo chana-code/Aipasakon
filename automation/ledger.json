@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 379,
+  "rotationIndex": 380,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4075,6 +4075,18 @@
       "postId": "122133118599259159",
       "card": "automation/runs/2026-12-30-tools-0800-smb-stockout/card.png",
       "angle": "ครั้งแรกของ claude-small-business = สั่งของเพิ่มจาก CSV: ช่วงของหมดไม่ใช่ไม่มีคนซื้อ. กราวด์: README + skills/inventory-planner (SKILL.md, data_sources, gotchas) ใน anthropics/knowledge-work-plugins, academy.claude.com (Pro/Max/Ultra/Team/Enterprise + ขั้นติดตั้ง), หน้า catalog (ไม่มี LINE/Shopee/Lazada) ดึง 2026-12-28. ไม่ได้ลองรันจริง. ตัวเลขสบู่ + prompt = ของเรา"
+    },
+    {
+      "date": "2026-12-29",
+      "track": "news",
+      "subject": "singapore-ai-hacking-tools-data-breaches-2026",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-30T11:00:00.000Z",
+      "sourceUrl": "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-021/",
+      "blogUrl": "https://aipasakon.com/blog/singapore-ai-hacking-tools-data-breaches-2026",
+      "postId": "122133201903259159",
+      "card": "automation/runs/2026-12-30-news-1800-singapore-ai-hacking/card.png",
+      "angle": "แถลงร่วม SPF+CSA 27 ธ.ค. 2026 (AsiaOne 11:35 น. สิงคโปร์) ใช้ AI เจาะระบบ (ARTEX) -> คนโทรมารู้ข้อมูลเราไม่ใช่หลักฐานว่าเป็นตัวจริง. กราวด์: ST ผ่าน Yahoo, AsiaOne, The Star, ฐานเศรษฐกิจ (ThaiCERT 25 ธ.ค.), PRD (1441) ดึง 2026-12-29. ไม่ได้เปิด PDF แถลงต้นฉบับ บอกไว้ในที่มา. พบจาก feed TechCrunch (เว็บบล็อก ไม่ใช้เป็นแหล่ง). ข้อปฏิบัติรับสาย + ตารางร้านเล็กช่องขวา + อุปมา = ของเรา"
     }
   ]
 }
