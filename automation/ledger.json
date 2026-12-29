@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 380,
+  "rotationIndex": 381,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4087,6 +4087,17 @@
       "postId": "122133201903259159",
       "card": "automation/runs/2026-12-30-news-1800-singapore-ai-hacking/card.png",
       "angle": "แถลงร่วม SPF+CSA 27 ธ.ค. 2026 (AsiaOne 11:35 น. สิงคโปร์) ใช้ AI เจาะระบบ (ARTEX) -> คนโทรมารู้ข้อมูลเราไม่ใช่หลักฐานว่าเป็นตัวจริง. กราวด์: ST ผ่าน Yahoo, AsiaOne, The Star, ฐานเศรษฐกิจ (ThaiCERT 25 ธ.ค.), PRD (1441) ดึง 2026-12-29. ไม่ได้เปิด PDF แถลงต้นฉบับ บอกไว้ในที่มา. พบจาก feed TechCrunch (เว็บบล็อก ไม่ใช้เป็นแหล่ง). ข้อปฏิบัติรับสาย + ตารางร้านเล็กช่องขวา + อุปมา = ของเรา"
+    },
+    {
+      "date": "2026-12-29",
+      "track": "knowledge",
+      "subject": "preview-before-production",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-31T01:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/vibe-coding/preview-before-production",
+      "postId": "122133201945259159",
+      "card": "automation/runs/2026-12-31-knowledge-0800-preview-real-data/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 22 ก.ย. = สามโลก + promote + ทำไมต้องแวะ preview) = จุดที่ preview ไม่ได้แยกขาด: มักต่อฐานข้อมูลเดียวกับของจริง กดลบ = ลบจริง + ลิงก์ไม่ลับ. กราวด์: บทบน origin/main หัวข้อ 'จุดที่สามโลกไม่ได้แยกขาดอย่างที่คิด' จุดที่หนึ่งและสอง + ประโยคสั่ง AI. อุปมาสมุดออร์เดอร์ + prompt ส่วนขยาย = ของเรา"
     }
   ]
 }
