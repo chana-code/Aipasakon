@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 382,
+  "rotationIndex": 383,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4109,6 +4109,18 @@
       "postId": "122133313029259159",
       "card": "automation/runs/2026-12-31-tools-1800-skill-creator-from-chat/card.png",
       "angle": "ครั้งแรกของ skill-creator = ทำงานจริงให้เสร็จก่อน แล้วแปลงแชตเป็น Skill เก็บจุดที่แก้เป็นกฎ + ลบกฎที่ใช้ครั้งเดียว. กราวด์: SKILL.md (Capture Intent, Claude.ai-specific instructions) ใน anthropics/skills ดึง 2026-12-30 + หน้า catalog (ขั้นติดตั้ง, แพ็กเกจฟรี). ไม่ได้ลองรันจริง. ตัวอย่างสาขา + prompt = ของเรา"
+    },
+    {
+      "date": "2026-12-30",
+      "track": "news",
+      "subject": "anthropic-claude-umber-finch-device-check-2026",
+      "status": "scheduled",
+      "scheduledFor": "2027-01-01T01:00:00.000Z",
+      "sourceUrl": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "blogUrl": "https://aipasakon.com/blog/anthropic-claude-umber-finch-device-check-2026",
+      "postId": "122133313071259159",
+      "card": "automation/runs/2027-01-01-news-0800-claude-umber-finch/card.png",
+      "angle": "อ่านเต็ม 30 ธ.ค.: หน้าชี้แจง Anthropic, The Verge 29 ธ.ค. 11:11Z, BleepingComputer; รายงาน LiteLoaderCC อ่านส่วนสรุปและหัวข้อ 1-4. มุม = แยกคำชี้แจงกับสิ่งที่คนนอกเจอ + 153/136 เป็นการรันแยก ไม่ใช่ของจริงที่ส่ง + เว็บหรือแอป. เปิดเผยว่าเพจใช้ Claude. ความสด ณ slot ~62 ชม. จาก The Verge. ความเห็นเว็บ/แอป + อุปมา = ของเรา"
     }
   ]
 }
