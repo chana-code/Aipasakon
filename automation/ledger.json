@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 381,
+  "rotationIndex": 382,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4098,6 +4098,17 @@
       "postId": "122133201945259159",
       "card": "automation/runs/2026-12-31-knowledge-0800-preview-real-data/card.png",
       "angle": "มุมใหม่ (ต่างจาก 22 ก.ย. = สามโลก + promote + ทำไมต้องแวะ preview) = จุดที่ preview ไม่ได้แยกขาด: มักต่อฐานข้อมูลเดียวกับของจริง กดลบ = ลบจริง + ลิงก์ไม่ลับ. กราวด์: บทบน origin/main หัวข้อ 'จุดที่สามโลกไม่ได้แยกขาดอย่างที่คิด' จุดที่หนึ่งและสอง + ประโยคสั่ง AI. อุปมาสมุดออร์เดอร์ + prompt ส่วนขยาย = ของเรา"
+    },
+    {
+      "date": "2026-12-30",
+      "track": "tools",
+      "subject": "skill-creator",
+      "status": "scheduled",
+      "scheduledFor": "2026-12-31T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/skills/skill-creator",
+      "postId": "122133313029259159",
+      "card": "automation/runs/2026-12-31-tools-1800-skill-creator-from-chat/card.png",
+      "angle": "ครั้งแรกของ skill-creator = ทำงานจริงให้เสร็จก่อน แล้วแปลงแชตเป็น Skill เก็บจุดที่แก้เป็นกฎ + ลบกฎที่ใช้ครั้งเดียว. กราวด์: SKILL.md (Capture Intent, Claude.ai-specific instructions) ใน anthropics/skills ดึง 2026-12-30 + หน้า catalog (ขั้นติดตั้ง, แพ็กเกจฟรี). ไม่ได้ลองรันจริง. ตัวอย่างสาขา + prompt = ของเรา"
     }
   ]
 }
