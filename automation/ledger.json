@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 383,
+  "rotationIndex": 384,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4121,6 +4121,17 @@
       "postId": "122133313071259159",
       "card": "automation/runs/2027-01-01-news-0800-claude-umber-finch/card.png",
       "angle": "อ่านเต็ม 30 ธ.ค.: หน้าชี้แจง Anthropic, The Verge 29 ธ.ค. 11:11Z, BleepingComputer; รายงาน LiteLoaderCC อ่านส่วนสรุปและหัวข้อ 1-4. มุม = แยกคำชี้แจงกับสิ่งที่คนนอกเจอ + 153/136 เป็นการรันแยก ไม่ใช่ของจริงที่ส่ง + เว็บหรือแอป. เปิดเผยว่าเพจใช้ Claude. ความสด ณ slot ~62 ชม. จาก The Verge. ความเห็นเว็บ/แอป + อุปมา = ของเรา"
+    },
+    {
+      "date": "2026-12-31",
+      "track": "knowledge",
+      "subject": "connectors",
+      "status": "scheduled",
+      "scheduledFor": "2027-01-01T11:00:00.000Z",
+      "sourceUrl": "https://aipasakon.com/pro-usage/connectors",
+      "postId": "122133401553259159",
+      "card": "automation/runs/2027-01-01-knowledge-1800-app-api-door/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 7 ส.ค. = MCP vs API ทิศทาง + บันได และ 4 พ.ย. = connector brief + สิทธิ์แคบ) = หัวข้อใหม่ในบท 'API ของแอปอื่น AI ก็ไปเรียกให้คุณได้': ประตูหลังร้าน + ใครเคาะประตูของใคร + ถามที่มาและวันที่ของเรต. กราวด์: บทบน origin/main (ขึ้นเว็บแล้ว) + เรียก api.frankfurter.dev จริง 2026-12-31 ได้ CNY->THB 5.1043 ของ 2026-12-30 (380x200 = 387,927 บาท)"
     }
   ]
 }
