@@ -29,10 +29,10 @@
   --color-danger-bg:    var(--danger-bg);
 
   /* Fonts */
-  --font-thai: "Prompt", system-ui, sans-serif;
-  --font-sans: "Prompt", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --font-display: "Prompt", system-ui, sans-serif;
+  --font-thai: var(--font-prompt), "Prompt", system-ui, sans-serif;
+  --font-sans: var(--font-prompt), "Prompt", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-display: var(--font-prompt), "Prompt", system-ui, sans-serif;
 
   /* Border radius */
   --radius-sm: 6px;
