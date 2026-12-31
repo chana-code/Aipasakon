@@ -7,8 +7,17 @@ export const CHANNEL_ID = 'UCA1ywkuD2YrbDdVWg2kr1uQ';
 export const CHANNEL_URL = 'https://www.youtube.com/@easypasakon';
 export const SUBSCRIBE_URL = `${CHANNEL_URL}?sub_confirmation=1`;
 
-const FEED_URL = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
-/** YouTube lists only the newest 15 clips. */
+const FEED = 'https://www.youtube.com/feeds/videos.xml';
+/**
+ * YouTube lists only the newest 15 clips in a feed. The channel's own feed mixes full clips
+ * and Shorts, so a week of Shorts pushes a full clip out of it. The two extra lists hold one
+ * kind each ("UULF" = full clips, "UUSH" = Shorts, followed by the channel id without "UC").
+ */
+const FEEDS = {
+  all: `${FEED}?channel_id=${CHANNEL_ID}`,
+  film: `${FEED}?playlist_id=UULF${CHANNEL_ID.slice(2)}`,
+  short: `${FEED}?playlist_id=UUSH${CHANNEL_ID.slice(2)}`,
+};
 const FEED_LIMIT = 15;
 const REVALIDATE_SECONDS = 3600;
 const SNAPSHOT = path.resolve(process.cwd(), 'content/videos.json');
@@ -35,20 +44,28 @@ export function parseFeed(xml: string): Video[] {
   });
 }
 
+/** Which kinds the live list is complete for. A kind whose own list could not be read is left alone. */
+export type Known = Record<Video['kind'], boolean>;
+
 /**
  * The live list wins; the saved copy adds what the feed lacks (length, our own summary,
  * linked posts) and any clip too old for the feed. A saved clip that should still be in
- * the feed but is not has been hidden or deleted on YouTube, so it is dropped here too.
+ * the list of its kind but is not has been hidden or deleted on YouTube, so it is dropped here too.
  */
-export function mergeVideos(saved: Video[], live: Video[]): Video[] {
+export function mergeVideos(saved: Video[], live: Video[], known: Known = { film: true, short: true }): Video[] {
   if (live.length === 0) return saved;
   const byId = new Map(saved.map(v => [v.id, v]));
   const liveIds = new Set(live.map(v => v.id));
-  const oldest = live.reduce((min, v) => (v.published < min ? v.published : min), live[0]!.published);
-  const older = live.length < FEED_LIMIT ? [] : saved.filter(v => !liveIds.has(v.id) && v.published < oldest);
+  const older = saved.filter(v => {
+    if (liveIds.has(v.id)) return false;
+    if (!known[v.kind]) return true;
+    const same = live.filter(l => l.kind === v.kind);
+    if (same.length < FEED_LIMIT) return false;
+    return v.published < same.reduce((min, l) => (l.published < min ? l.published : min), same[0]!.published);
+  });
   const current = live.map(v => {
-    const known = byId.get(v.id);
-    return known ? { ...known, title: v.title, description: v.description || known.description } : v;
+    const mine = byId.get(v.id);
+    return mine ? { ...mine, title: v.title, description: v.description || mine.description } : v;
   });
   return [...current, ...older];
 }
@@ -60,19 +77,29 @@ export async function loadSavedVideos(): Promise<Video[]> {
   return z.array(Video).parse(JSON.parse(await readFile(SNAPSHOT, 'utf-8')));
 }
 
-export async function fetchFeed(): Promise<Video[]> {
+async function readFeed(url: string): Promise<Video[] | null> {
   try {
-    const res = await fetch(FEED_URL, { next: { revalidate: REVALIDATE_SECONDS }, signal: AbortSignal.timeout(8000) });
-    return res.ok ? parseFeed(await res.text()) : [];
+    const res = await fetch(url, { next: { revalidate: REVALIDATE_SECONDS }, signal: AbortSignal.timeout(8000) });
+    return res.ok ? parseFeed(await res.text()) : null;
   } catch {
-    return [];
+    return null;
   }
+}
+
+/** The channel's newest clips: up to 15 full clips and 15 Shorts, so neither kind crowds the other out. */
+export async function fetchFeed(): Promise<{ videos: Video[]; known: Known }> {
+  const [all, films, shorts] = await Promise.all([readFeed(FEEDS.all), readFeed(FEEDS.film), readFeed(FEEDS.short)]);
+  const byId = new Map<string, Video>();
+  for (const v of all ?? []) byId.set(v.id, v);
+  for (const v of films ?? []) byId.set(v.id, { ...v, kind: 'film' });
+  for (const v of shorts ?? []) byId.set(v.id, { ...v, kind: 'short' });
+  return { videos: [...byId.values()], known: { film: films !== null, short: shorts !== null } };
 }
 
 /** Every public clip on the channel, newest first. New uploads show up within an hour, without a deploy. */
 export async function loadAllVideos(): Promise<Video[]> {
   const [saved, live] = await Promise.all([loadSavedVideos(), fetchFeed()]);
-  return mergeVideos(saved, live).map(v => ({ ...v, title: cleanTitle(v.title) })).sort((a, b) => (a.published < b.published ? 1 : -1));
+  return mergeVideos(saved, live.videos, live.known).map(v => ({ ...v, title: cleanTitle(v.title) })).sort((a, b) => (a.published < b.published ? 1 : -1));
 }
 
 export const videoHref = (v: Pick<Video, 'id'>) => `/videos/${v.id}`;

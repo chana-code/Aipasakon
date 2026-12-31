@@ -68,11 +68,12 @@
      Thai and Latin, so every alias points to it. Weight (not a
      separate serif) carries the display/heading hierarchy.
      ────────────────────────────────────────────────────────── */
-  --font-thai:    "Prompt", system-ui, sans-serif;
-  --font-latin:   "Prompt", system-ui, sans-serif;
-  --font-display: "Prompt", system-ui, sans-serif;
-  --font-mono:    "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --font-latin-display: "Prompt", system-ui, sans-serif;
+  /* --font-prompt and --font-jetbrains come from next/font in app/layout.tsx. */
+  --font-thai:    var(--font-prompt), "Prompt", system-ui, sans-serif;
+  --font-latin:   var(--font-prompt), "Prompt", system-ui, sans-serif;
+  --font-display: var(--font-prompt), "Prompt", system-ui, sans-serif;
+  --font-mono:    var(--font-jetbrains), "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --font-latin-display: var(--font-prompt), "Prompt", system-ui, sans-serif;
 
   /* ── TYPOGRAPHY · SCALE ─────────────────────────────────────
      Conservative scale. Body is 17px (Thai needs a touch more

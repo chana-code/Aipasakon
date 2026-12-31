@@ -35,8 +35,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/terms', priority: 0.3, changeFrequency: 'yearly' },
   ];
 
+  const [posts, guides, videos] = await Promise.all([
+    loadAllPosts().catch(() => []),
+    loadAllGuides(),
+    loadAllVideos().then(all => all.filter(v => v.kind === 'film')),
+  ]);
+
+  // An index page changed on the day its newest item was added or checked: a real date, so it is safe to state.
+  const newest = (dates: string[]) => dates.reduce((max, d) => (d > max ? d : max), '');
+  const hubDates: Record<string, string> = {
+    '/blog': newest(posts.map(p => p.updated ?? p.date)),
+    '/guide': newest(guides.map(g => g.updated)),
+    '/videos': newest(videos.map(v => v.published)),
+  };
+  hubDates['/'] = newest(Object.values(hubDates).map(d => d.slice(0, 10)));
+
   const entries: MetadataRoute.Sitemap = staticRoutes.map(r => ({
     url: absoluteUrl(r.path),
+    ...(hubDates[r.path] ? { lastModified: new Date(hubDates[r.path]!) } : {}),
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }));
@@ -69,20 +85,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Blog posts
-  try {
-    const posts = await loadAllPosts();
-    for (const p of posts) {
-      entries.push({
-        url: absoluteUrl(`/blog/${p.slug}`),
-        lastModified: new Date(p.updated ?? p.date),
-        changeFrequency: 'monthly',
-        priority: 0.6,
-      });
-    }
-  } catch { /* no posts */ }
+  for (const p of posts) {
+    entries.push({
+      url: absoluteUrl(`/blog/${p.slug}`),
+      lastModified: new Date(p.updated ?? p.date),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    });
+  }
 
   // Guides
-  for (const g of await loadAllGuides()) {
+  for (const g of guides) {
     entries.push({
       url: absoluteUrl(guideHref(g)),
       lastModified: new Date(g.updated),
@@ -109,7 +122,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch { /* no skills */ }
 
   // Full clips. Shorts are not indexed.
-  for (const v of (await loadAllVideos()).filter(v => v.kind === 'film')) {
+  for (const v of videos) {
     entries.push({ url: absoluteUrl(videoHref(v)), lastModified: new Date(v.published), changeFrequency: 'monthly', priority: 0.6 });
   }
 

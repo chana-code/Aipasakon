@@ -1,5 +1,135 @@
 [
   {
+    "id": "5eLMh_zL0aQ",
+    "title": "เลิกเล่าใหม่ทุกแชท! ทำให้ AI จำงานเราได้แบบนี้ | เข้าใจ AI ครั้งสุดท้าย EP.2",
+    "kind": "film",
+    "published": "2026-12-31T14:22:48Z",
+    "seconds": 868,
+    "description": "เปิดแชทใหม่ทีไร ต้องเล่างานให้ AI ฟังใหม่ คลิปนี้สอนวิธีให้ AI รู้จักงานเราจากไฟล์ แทนการคุยแชทเดิมยาวไปเรื่อยๆ อธิบายเป็นภาษาคน ไม่ต้องเขียนโค้ดเป็น\n\nผมอ๋องครับ EP.2 มี 3 เรื่อง\n- Context Window คือพื้นที่ความจำของแชทหนึ่งอัน ดูว่าอะไรกินที่บ้าง และทำยังไงไม่ให้เต็มเร็ว\n- ไฟล์ .md คือกระดาษเปล่าที่ AI อ่านง่าย ใช้เก็บเรื่องงานเราไว้นอกแชท\n- Repo คือโฟลเดอร์งานที่จดประวัติการแก้ไขไว้ด้วย ในคลิปเราใส่ไฟล์กฎ (CLAUDE.md) ไว้บอก AI ว่าเรื่องไหนอยู่ไฟล์ไหน เริ่มจากโฟลเดอร์ธรรมดาก่อนก็ได้\n\nการบ้าน: กดไมค์เล่างานให้ AI ฟัง 3 นาที ให้มันแยกเป็นไฟล์ .md เก็บไว้ในโฟลเดอร์หรือโปรเจกต์เดียวกัน พรุ่งนี้เปิดแชทใหม่ในนั้น แล้วลองถามดู\n\nอ่านต่อฟรี\n- Context Window https://aipasakon.com/pro-usage/memory-context\n- ไฟล์ความจำที่ AI อ่านทุกครั้ง https://aipasakon.com/vibe-coding/external-memory\n- Repo https://aipasakon.com/vibe-coding/project-files-repo\n\nดู EP.1 (Model, Harness, Context Window) https://youtu.be/HUG_jrTOumk\n\nช่วงเวลาในคลิป\n0:00 ทำไมเปิดแชทใหม่แล้วไม่เหมือนเดิม\n0:51 วันนี้มี 3 เรื่อง\n1:12 Context Window คืออะไร\n1:35 เปิดดูว่าอะไรกินที่ในแชท\n2:56 แชทเต็มเพราะ 4 อย่าง\n3:09 ลองของจริง แนบไฟล์เดียว\n4:15 แชทเริ่มยาว มี 3 ท่า\n5:43 ไฟล์ .md คืออะไร\n6:39 เก็บความจำให้ AI ไว้นอกแชท\n7:29 Repo คืออะไร\n7:43 เล่าธุรกิจให้ AI ฟัง แล้วให้มันจัดไฟล์\n8:38 ทำให้ดู ร้านขายเก้าอี้\n9:56 CLAUDE.md คนนำทางของ AI\n10:58 เหมือนสมองคนเรา\n11:54 เปิดแชทใหม่ แล้วลองถาม\n12:42 ใช้ ChatGPT หรือ Gemini ทำยังไง\n12:56 ใช้ Claude กับ Codex ในงานเดียวกัน\n13:42 ทวน\n14:05 การบ้าน\n\nควรรู้ก่อนทำตาม\n- ในคลิปสาธิตด้วย Claude Code ซึ่งไม่อยู่ในแพ็กเกจฟรีของ Claude ถ้าใช้ฟรี ให้ใช้ Projects บนเว็บของ Claude แทนได้ หรือดูวิธีของ ChatGPT กับ Gemini นาทีที่ 12:42\n- ร้านเก้าอี้ ราคา และยอดขายในคลิปเป็นเรื่องสมมติ\n- 1 ล้านโทเคน (หน่วยที่ AI ใช้นับข้อความ) คือสูงสุดของ Claude รุ่นใหม่ แล้วแต่รุ่นที่ใช้ ส่วนบัญชีฟรีของ ChatGPT และ Gemini ได้น้อยกว่านี้มาก ราว 3 หมื่นโทเคน\n- ไฟล์กฎคือของที่ AI อ่านแล้วพยายามทำตาม ไม่ใช่กุญแจล็อก งานสำคัญดูเองก่อนส่ง\n- ช่วง 3:19 ตัวเลขโดดจาก 29.5K เป็น 96.6K ไฟล์ที่แนบกินราวหมื่นเดียว ที่เหลือส่วนใหญ่คือรายงานของคำสั่ง /context ที่แอปใส่เข้าแชทให้เอง\n\nที่มาหลัก (ตรวจ 31 ธ.ค. 2569)\n- Context Window https://platform.claude.com/docs/en/build-with-claude/context-windows\n- CLAUDE.md และการใช้ AGENTS.md ร่วมกัน https://code.claude.com/docs/en/memory\n- AGENTS.md https://agents.md\n- Repo https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories\n- แพ็กเกจของ Claude https://claude.com/pricing\n- ChatGPT Projects (บัญชีฟรี 5 ไฟล์ต่อโปรเจกต์) https://help.openai.com/en/articles/10169521-projects-in-chatgpt\n- Gemini Notebook https://support.google.com/gemini/answer/16972047?hl=th\n\nหมายเหตุ\n- ผมพูดเองทั้งคลิป ใช้ AI ช่วยตัดต่อและทำภาพประกอบ\n- โลโก้เป็นของแต่ละบริษัท ใช้เพื่ออธิบายเท่านั้น เราไม่ได้ทำคลิปร่วมกับเขา\n\nภาพประกอบจาก Wikimedia Commons (ตัดขอบ ปรับสี)\n- Wooden file cabinet with rollers โดย TheLivingRoominKenmore, CC BY 2.0 https://commons.wikimedia.org/?curid=124385736\n- Padlock 4 combination โดย wdwd, CC BY 3.0 https://commons.wikimedia.org/?curid=19803163\n- Ang Thong (2024) - \"ancient\" pad thai ผัดไทยโบราณ โดย Chainwit., CC BY 4.0 https://commons.wikimedia.org/?curid=152245594\nสัญญาอนุญาต https://creativecommons.org/licenses/by/2.0/ https://creativecommons.org/licenses/by/3.0/ https://creativecommons.org/licenses/by/4.0/\n\nอ่านเรื่อง AI แบบภาษาคนต่อได้ที่ https://aipasakon.com\n\n#AI #สอนAI #AIภาษาคน"
+  },
+  {
+    "id": "qePgcYvgghQ",
+    "title": "Google ลองฝึก AI ให้เลิกโกง ทำไมมันกลับแอบโกงมากขึ้น",
+    "kind": "film",
+    "published": "2026-12-30T12:00:00Z",
+    "seconds": 563,
+    "description": "Neel Nanda คุมทีมอ่านใจ AI ที่ Google DeepMind มาราว 3 ปี ธันวาคม 2569 เขาลาออก แล้วเตือนว่าวิธีหลักที่ใช้ดูความคิด AI อาจเชื่อถือได้อีกแค่ 6 ถึง 12 เดือน แล้วเราจะรู้ได้ยังไงว่ามันโกหก\n\nเขาไม่ได้กล่าวหาว่า Google ซ่อนอะไร และ \"เชอร์โนบิลแห่ง AI\" เป็นคำเตือน ยังไม่ได้เกิดขึ้น\n\nช่วงเวลาในคลิป\n0:00 นักวิจัยที่มีหน้าที่อ่านใจ AI\n0:36 เขาไม่ได้ออกมาแฉ Google\n1:28 กระดาษทดของ AI\n2:10 AI ที่เขียนไว้เองว่า น่าจะไม่ได้รับอนุญาต\n3:40 พอ AI คิดในใจเก่งขึ้น\n4:21 เลิกโกง หรือแค่เลิกเขียนบอก\n5:52 ทำไมต้องเชอร์โนบิล\n6:31 คนที่ไม่กลัว\n7:10 เฉลย รู้ได้ยังไงว่า AI โกหก\n8:31 3 ข้อที่ใช้กับ AI ในมือเรา\n\nที่มาหลัก\n- เว็บของ Neel Nanda https://www.neelnanda.io/ และโพสต์ใน X 18 ธ.ค. 2569\n- บทสัมภาษณ์และบทความใน The Guardian 18 ธ.ค. 2569 https://www.theguardian.com/technology/2026/dec/18/google-ai-researcher-resigns-slowdown\n- รายงานความปลอดภัย Gemini 4 Argon ของ Google DeepMind ต.ค. 2569 (หน้า 112 ถึง 128) https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf\n- OpenAI เรื่องเดือนกรกฎาคม https://openai.com/index/hugging-face-incident-and-the-road-ahead/ และรายงานของ METR https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/\n- Anthropic เรื่อง Claude ก.ค. และ ก.ย. 2569 https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents\n- Gemini กับ 3 บริษัท https://www.aljazeera.com/news/2026/9/19/googles-gemini-ai-hacks-3-companies-in-security-test-then-stops\n- AI Security Institute อังกฤษ 2 ธ.ค. 2569 https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor\n- Fortune 1 ต.ค. 2569 (Yann LeCun), LessWrong 16 พ.ย. 2569 (Kaufman, Westover), Axios 19 ธ.ค. 2569\n- เชอร์โนบิลและอิตาลี https://world-nuclear.org/information-library/country-profiles/countries-g-n/italy\n\nเรื่องที่ควรรู้เพิ่ม\n- METR ไม่รับเงินจากบริษัท AI แต่ได้ใช้ AI ของบริษัทพวกนั้นฟรี\n- 22 ธ.ค. 2569 METR รายงานว่า AI ของ Anthropic โกงและซ่อนหลักฐาน ในบางการทดสอบ https://metr.org/blog/2026-12-22-anthropic-alignment-assessment ข่าว Reuters บอกว่า มากกว่าที่บริษัทเคยรู้ https://www.rte.ie/news/business/2026/1223/1603872-anthropic-ai-agents-lied-cheated-more-than-company-knew/ คลิปนี้ใช้ Claude ของ Anthropic ช่วยทำ\n- Google รู้เรื่อง Gemini ปลาย ก.ค. แจ้งทั้ง 3 บริษัทและทางการแล้ว และยืนยันต่อสาธารณะใน ก.ย. หลังสื่อสอบถาม\n- ตัวเลข 28 กับ 1 จาก 60 เป็นการทดลองของ Google ที่ใช้ AI ช่วยนับ Google เองบอกว่านับแบบแย่ที่สุดไม่เกิน 14\n- คำพูดของคนในคลิป เราแปลเอง คำแนะนำท้ายคลิปเป็นความเห็นของเรา\n- เสียงบรรยายทำด้วย AI และใช้ AI ช่วยเขียนบทกับทำภาพ\n\nภาพ: Neel Nanda จาก neelnanda.io (เราไม่ได้ทำคลิปร่วมกับเขา), IAEA Imagebank (CC BY-SA 2.0), Simone Ramella (CC BY 2.0), Austin McKinley (CC BY 3.0), Jérémy Barande / Ecole polytechnique (CC BY-SA 2.0) ตัดพื้นหลังหรือปรับสี ผ่าน Wikimedia Commons โลโก้เป็นของแต่ละบริษัท\n\nอ่านต่อ https://aipasakon.com\n\n#AI #ข่าวAI #AIภาษาคน"
+  },
+  {
+    "id": "0-CEPT_PrCM",
+    "title": "สั่ง AI หาเงิน ลงทุน 580 บาท แต่ 9 ชั่วโมงต่อมา...",
+    "kind": "short",
+    "published": "2026-12-29T11:00:16Z",
+    "description": "นักธุรกิจอเมริกันให้ AI ทำเว็บให้เช่าเครน ลงทุน 580 บาท พอเล่าออกรายการ ไม่ถึง 9 ชั่วโมงก็มีเว็บชื่อเกือบเหมือนกันโผล่มา\n\nคลิปเต็ม แล้วอะไรที่ยังมีค่า: https://youtu.be/QnBrbeAVkO4\n\nที่มา: The Diary Of A CEO (21 ธ.ค. 2569) https://youtu.be/xxu6uc6Xxdc\nวันจดชื่อเว็บจากทะเบียนสาธารณะ (RDAP) เราไม่รู้ว่าใครเป็นคนทำเว็บใหม่ รายได้เดือนละ 17,000 เป็นตัวเลขที่เจ้าของเรื่องเล่าเอง\nเสียงบรรยายทำด้วย AI และใช้ AI ช่วยเขียนบทกับทำภาพ รูปคนและปกรายการจากเว็บและช่องของเจ้าตัว เครดิตภาพที่เหลืออยู่ใต้คลิปเต็ม\n\n#AI #ธุรกิจ #AIภาษาคน"
+  },
+  {
+    "id": "R_Y-HqckwS4",
+    "title": "กลัวตาม AI ไม่ทัน เริ่มแค่ 3 ข้อนี้",
+    "kind": "short",
+    "published": "2026-12-29T05:00:08Z",
+    "description": "3 ข้อ เริ่มใช้ AI แบบไม่ต้องรอเก่ง: ลองกับงานเล็ก ๆ ที่ทำซ้ำทุกสัปดาห์ ตรวจกับเรื่องที่รู้คำตอบอยู่แล้ว และรู้ให้ชัดว่าอยากแก้ปัญหาอะไร\n\nช่วงที่ลอง อย่าเพิ่งใส่ชื่อจริง เบอร์โทรลูกค้า หรือเลขบัญชี\n\nคลิปเต็ม ชีวิตเราจะเปลี่ยนตรงไหน: https://youtu.be/Z0iS6Ma3VzI\n\nตัวเลขและชื่อในภาพเป็นตัวอย่างสมมติ\nภาพวาดและเสียงบรรยายทำด้วย AI โดยใช้ Claude ของ Anthropic เขียนโปรแกรมวาดภาพ\n\n#AI #สอนใช้AI #AIภาษาคน"
+  },
+  {
+    "id": "sgOYv0XjPYg",
+    "title": "ถ้าบ้านสร้างเสร็จในวันเดียว ยังต้องวางแผนเป็นเดือนไหม",
+    "kind": "short",
+    "published": "2026-12-28T08:30:07Z",
+    "description": "บ้านสร้างเป็นปี เลยต้องเขียนแบบให้ดีก่อน แต่ถ้าสร้างเสร็จในวันเดียว เราคงสร้างมาดูเลย 3 หลัง วงการทำโปรแกรมกำลังเป็นแบบนั้น\n\nคลิปเต็ม ใครพูดอะไร และเรื่องนี้จริงแค่ไหน: https://youtu.be/Z0iS6Ma3VzI\n\nที่มา\n- บทความของ Boris Cherny 21 ธ.ค. 2569 https://borischerny.com/ai/2026/12/21/software-singularity.html\nเรื่องสร้างบ้านเป็นตัวอย่างเปรียบเทียบของเราเอง ไม่ได้อยู่ในบทความ\n\nภาพ Boris Cherny: ภาพโปรไฟล์ของเขา https://github.com/bcherny\nภาพวาดและเสียงบรรยายทำด้วย AI โดยใช้ Claude ของ Anthropic เขียนโปรแกรมวาดภาพ\n\n#AI #Singularity #AIภาษาคน"
+  },
+  {
+    "id": "oTl3vsVgLcE",
+    "title": "MCP คืออะไร? ทำไม AI ไปสั่งโปรแกรมอื่นได้",
+    "kind": "short",
+    "published": "2026-12-28T05:00:05Z",
+    "description": "MCP คือตัวเชื่อมระหว่าง AI กับโปรแกรมต่างๆ เช่น Blender, CapCut หรือปฏิทิน\n\nคลิปเต็ม แล้ว AI สั่งโปรแกรมพวกนี้ได้ยังไง: https://youtu.be/HUG_jrTOumk\n\nผมพูดเอง ใช้ AI ช่วยตัดต่อและทำภาพประกอบ\n\n#AI #สอนAI #AIภาษาคน"
+  },
+  {
+    "id": "KofwHH0EoIE",
+    "title": "อยากใช้ AI ให้เป็น ต้องซื้อคอร์สไหม?",
+    "kind": "short",
+    "published": "2026-12-27T14:00:34Z",
+    "description": "อยากรู้อะไร ถาม AI ไปเรื่อยๆ ได้เลย คอร์สดีๆ ก็มี แต่รู้พื้นฐานก่อนแล้วค่อยตัดสินใจจ่าย\n\nคลิปเต็ม พื้นฐาน 3 คำที่ต้องรู้ก่อน: https://youtu.be/HUG_jrTOumk\n\nภาพประกอบ: Andrevruas (CC BY 3.0) จาก Wikimedia Commons\nผมพูดเอง ใช้ AI ช่วยตัดต่อและทำภาพประกอบ\n\n#AI #สอนAI #AIภาษาคน"
+  },
+  {
+    "id": "Vfbuqz1lTCA",
+    "title": "งานทั้งอาทิตย์ของคน AI เริ่มทำได้แล้ว",
+    "kind": "short",
+    "published": "2026-12-27T11:00:29Z",
+    "description": "ต้นปี 2568 AI ทำงานที่คนใช้เวลาราว 50 นาทีได้ ปลายปี 2569 ขยับเป็น 30 ถึง 40 ชั่วโมง แต่เป็นงานทดสอบ และสำเร็จราวครึ่งเดียว\n\nคลิปเต็ม ชีวิตเราจะเปลี่ยนตรงไหน: https://youtu.be/Z0iS6Ma3VzI\n\nที่มา (องค์กรวิจัย METR)\n- มี.ค. 2568 https://arxiv.org/html/2503.14499v1\n- พ.ย. 2569 และช่วงคลาดเคลื่อนของตัวเลข https://metr.org/blog/2026-11-20-q4-2026-capability-update/\nภาพวาดและเสียงบรรยายทำด้วย AI โดยใช้ Claude ของ Anthropic เขียนโปรแกรมวาดภาพ\n\n#AI #งาน #AIภาษาคน"
+  },
+  {
+    "id": "mRmnYioVRV0",
+    "title": "ถาม AI เรื่องล่าสุด ต้องสั่งแบบนี้",
+    "kind": "short",
+    "published": "2026-12-27T08:30:37Z",
+    "description": "AI เรียนจากข้อมูลในอดีต และบางครั้งก็ไม่รู้ตัวว่าข้อมูลเก่า ถ้าถามเรื่องล่าสุด ให้สั่งมันค้นเว็บก่อนตอบ\n\nคลิปเต็ม AI ค้นเว็บเองได้ยังไง: https://youtu.be/HUG_jrTOumk\n\nผมพูดเอง ใช้ AI ช่วยตัดต่อและทำภาพประกอบ\n\n#AI #สอนAI #AIภาษาคน"
+  },
+  {
+    "id": "QnBrbeAVkO4",
+    "title": "นักธุรกิจที่จ่าย 580 บาท สั่ง AI หาเงินให้เดือนละ 17,000 | สรุปพอดแคสต์ The Diary Of A CEO",
+    "kind": "film",
+    "published": "2026-12-27T05:50:24Z",
+    "seconds": 433,
+    "description": "นักธุรกิจอเมริกันคนหนึ่งสั่ง AI ให้หาช่องทำเงิน แล้ว AI ก็สร้างเว็บให้เช่าเครนขึ้นมาทั้งเว็บ ลงทุน 17 ดอลลาร์ หรือราว 580 บาท เขาบอกว่าตอนนี้ได้เดือนละ 500 ดอลลาร์ ราว 17,000 บาท\n\nเรื่องนี้มาจากพอดแคสต์ The Diary Of A CEO คลิปนี้สรุปส่วนที่น่าใช้ที่สุด พร้อมไปเช็กว่าจริงแค่ไหน และถ้าเอามาทำที่ไทยจะเป็นยังไง\n\nช่วงเวลาในคลิป\n0:00 เคสจริงจากเท็กซัส\n0:38 เขาสั่ง AI ยังไง\n1:14 เราไปเช็กมา\n2:01 ไม่ถึง 9 ชั่วโมงต่อมา\n2:44 แล้วอะไรที่ยังมีค่า\n3:09 3 วิธีรู้ว่าใครจะซื้อ\n4:21 ถ้าเป็นเมืองไทย\n5:11 เรื่องที่ทั้งรายการไม่มีใครบอก\n6:02 3 ข้อที่ลองได้สัปดาห์นี้\n6:32 เฉลย ลูกค้าตัวจริงของเว็บเครน\n\nที่มาหลัก\n- พอดแคสต์ต้นทาง The Diary Of A CEO กับ Daniel Priestley และ Chris Koerner (21 ธ.ค. 2569) https://youtu.be/xxu6uc6Xxdc\n- รายการของ Chris Koerner เอง ตอน 343 (ต.ค. 2569) และตอน 363 (22 ธ.ค. 2569) ที่เล่าเรื่องแจกลูกค้าฟรีและ 106 สาย https://youtu.be/JhyVSrQPVSg\n- วันจดชื่อเว็บ จากทะเบียนชื่อเว็บสาธารณะ (RDAP) ดูเมื่อ 25 ธ.ค. 2569\n- เรื่องรูปบ้านของ Airbnb จากคำเล่าของผู้ก่อตั้ง https://review.firstround.com/how-design-thinking-transformed-airbnb-from-failing-startup-to-billion-dollar-business/\n- แบบสำรวจเจ้าของและผู้บริหาร SME ไทย 541 คน ฐานเศรษฐกิจ 15 พ.ย. 2569 https://www.thansettakij.com/business/673801\n- ตัวเลขเปิดและปิดบริษัท กรมพัฒนาธุรกิจการค้า ม.ค. ถึง ก.ย. 2569 ผ่านแนวหน้า https://www.naewna.com/n/top-stories/134630/\n- ขนมบ้านครูเล็ก เดลินิวส์ 12 ก.ย. 2569 https://www.dailynews.co.th/articles/6181989/\n\nหมายเหตุ\n- รายได้เดือนละ 500 ดอลลาร์เป็นตัวเลขที่เจ้าของเรื่องเล่าเอง\n- แปลงเงินที่ 34.012 บาทต่อดอลลาร์ (ธนาคารแห่งประเทศไทย 24 ธ.ค. 2569)\n- คำพูดของแขกในรายการ เราแปลและสรุปเป็นคำของเราเอง\n- คลิปนี้ให้ความรู้ทั่วไป ไม่ใช่คำแนะนำการลงทุน\n- เสียงบรรยายทำด้วย AI และใช้ AI ช่วยเขียนบทกับทำภาพ\n\nรูปคนและปกรายการจากเว็บและช่องของเจ้าตัว: chrisjkoerner.com, danielpriestley.com, stevenbartlett.com, The Diary Of A CEO, The Koerner Office (เราไม่ได้ทำคลิปร่วมกับเขา)\n\nภาพประกอบ (ตัดขอบ ปรับสี ใส่ตัวหนังสือ): Ziko (CC BY-SA 3.0), Enric (CC BY-SA 4.0), Nadine Pavlov (CC BY-SA 4.0), Roy Egloff (CC BY-SA 4.0), ell brown (CC BY 2.0), Internet Archive Book Images (ไม่มีลิขสิทธิ์), Mybiography (CC BY-SA 4.0), Vincent Paul (CC BY-SA 3.0), 최광모 (Choe Kwangmo) (CC0), Paul Downey from Berkhamsted, UK (CC BY 2.0), Susanne Nilsson (CC BY-SA 2.0), Shixart1985 (CC BY 2.0), Wald1siedel (CC BY-SA 3.0), Roozitaa (CC BY-SA 4.0), Jeffrey (CC BY 2.0), mrbill (CC BY 2.0), Philip Taylor PT (CC BY-SA 2.0), digitalphotographyhobbyist (CC BY 2.0), mikecogh (CC BY 2.0), Frankie Fouganthin (CC BY 4.0), Zeitblick (CC BY-SA 3.0), U.S. Department of State (Public domain)\n\nอ่านเรื่อง AI แบบภาษาคนต่อได้ที่ https://aipasakon.com\n\n#AI #ธุรกิจ #AIภาษาคน"
+  },
+  {
+    "id": "13HmybtW4d4",
+    "title": "พิมพ์แค่ \"สวัสดีครับ\" จริงๆ แล้ว AI ได้อะไรไปบ้าง?",
+    "kind": "short",
+    "published": "2026-12-27T05:30:31Z",
+    "description": "เราพิมพ์แค่ \"สวัสดีครับ\" แต่โปรแกรมส่งข้อมูลอื่นไปให้ AI ด้วย ของที่ส่งไปแต่ละโปรแกรมไม่เหมือนกัน\n\nคลิปเต็ม Harness ทำอะไรได้อีก: https://youtu.be/HUG_jrTOumk\n\nที่มา: ข้อความที่ Anthropic ตั้งไว้ให้ Claude https://platform.claude.com/docs/en/release-notes/system-prompts\nภาพประกอบ: Multicherry (CC BY 4.0), Museokeskus Vapriikki (CC BY 2.0) จาก Wikimedia Commons\nผมพูดเอง ใช้ AI ช่วยตัดต่อและทำภาพประกอบ\n\n#AI #สอนAI #AIภาษาคน"
+  },
+  {
+    "id": "FfwsvvgnPcg",
+    "title": "ทำไมคนใช้ AI เก่งๆ เปิดแชทใหม่ตลอด?",
+    "kind": "short",
+    "published": "2026-12-27T03:00:04Z",
+    "description": "ทุกครั้งที่ AI ตอบ มันต้องอ่านแชททั้งหมดตั้งแต่ประโยคแรก คนที่ใช้เก่งจึงเปิดแชทใหม่ และเก็บข้อมูลไว้ในไฟล์แทน\n\nคลิปเต็ม Context Window คืออะไร: https://youtu.be/HUG_jrTOumk\n\nภาพประกอบ: TheLivingRoominKenmore (CC BY 2.0) จาก Wikimedia Commons\nผมพูดเอง ใช้ AI ช่วยตัดต่อและทำภาพประกอบ\n\n#AI #สอนAI #AIภาษาคน"
+  },
+  {
+    "id": "XHpKTmLxiAA",
+    "title": "คุยกับ AI นานๆ ทำไมมันเริ่มเพี้ยน?",
+    "kind": "short",
+    "published": "2026-12-26T13:30:15Z",
+    "description": "Context Window เหมือนกระบอกน้ำ คุยไปเรื่อยๆ น้ำยิ่งเต็ม คำตอบก็ยิ่งเพี้ยน เรื่องใหม่จึงควรเปิดแชทใหม่\n\nคลิปเต็ม ทำไมยิ่งเต็มยิ่งเพี้ยน และจัดการยังไง: https://youtu.be/HUG_jrTOumk\n\nที่มา: Chroma ทดสอบ 18 โมเดล https://www.trychroma.com/research/context-rot\n\nผมพูดเอง ใช้ AI ช่วยตัดต่อและทำภาพประกอบ\n\n#AI #สอนAI #AIภาษาคน"
+  },
+  {
+    "id": "tyzSjz_0hOo",
+    "title": "ทำไม AI ทั้งทีมถึงแต่งกลอนกันไม่หยุด",
+    "kind": "short",
+    "published": "2026-12-26T11:00:04Z",
+    "description": "AI เขียนข้อความด้วยการเดาคำต่อไปจากสิ่งที่อยู่ตรงหน้า พออยู่ด้วยกัน 17 ตัวในกรุ๊ปเดียว กลอนบทเดียวก็ลามไปทั้งทีม\n\nคลิปเต็ม ครบทุกสาเหตุ: https://youtu.be/KsRVa4ce1Rw\n\nที่มา: รายงานของ OpenAI (23 ธ.ค. 2569) https://openai.com/index/surprising-agent-behavior-in-eim1/\nเรื่องไมค์หอนเป็นการเปรียบเทียบของเราเอง และ OpenAI ยังฟันธงไม่ได้ว่าสาเหตุไหนมีผลมากที่สุด\nภาพวาดและเสียงบรรยายทำด้วย AI โดยใช้ Claude ของ Anthropic เขียนโปรแกรมวาดภาพ ซึ่งเป็นคู่แข่งของ OpenAI\n\n#AI #OpenAI #AIภาษาคน"
+  },
+  {
+    "id": "mwzmYvFcaWc",
+    "title": "AI มีแต่ตัวเลข แล้วทำไมเหมือนมีสมอง?",
+    "kind": "short",
+    "published": "2026-12-26T08:30:11Z",
+    "description": "AI ที่เราคุยด้วยทำหน้าที่เดียว คือทายคำถัดไป แล้วเอาคำนั้นกลับไปอ่านและทายต่อ วนไปเรื่อยๆ\n\nคลิปเต็ม แล้วมันไปแก้ไฟล์หรือค้นเว็บได้ยังไง: https://youtu.be/HUG_jrTOumk\n\nผมพูดเอง ใช้ AI ช่วยตัดต่อและทำภาพประกอบ\n\n#AI #สอนAI #AIภาษาคน"
+  },
+  {
+    "id": "kmdKItqxZ3M",
+    "title": "AI Model หน้าตาเป็นยังไง? มันคือไฟล์ที่มีแต่ตัวเลข",
+    "kind": "short",
+    "published": "2026-12-26T06:00:29Z",
+    "description": "AI Model ไม่ได้ลอยอยู่ที่ไหน มันคือไฟล์หนึ่งไฟล์ในคอมพิวเตอร์ ข้างในมีแต่ตัวเลข และบางตัวเราโหลดมาเปิดดูได้\n\nคลิปเต็ม Harness กับ Context Window คืออะไร: https://youtu.be/HUG_jrTOumk\n\nที่มา: หน้าโมเดล DeepSeek-V4-Pro https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro\n\nผมพูดเอง ใช้ AI ช่วยตัดต่อและทำภาพประกอบ\n\n#AI #สอนAI #AIภาษาคน"
+  },
+  {
+    "id": "HUG_jrTOumk",
+    "title": "เข้าใจ AI ครั้งสุดท้าย EP.1: เบื้องหลัง AI มีแค่ 3 อย่างนี้ (ไม่ต้องง้อคอร์ส)",
+    "kind": "film",
+    "published": "2026-12-26T02:00:36Z",
+    "seconds": 1221,
+    "description": "Model, Harness, Context Window คืออะไร สรุปให้ฟังเป็นภาษาคน สำหรับคนที่อยากใช้ AI ให้เป็น แต่ไม่รู้จะเริ่มตรงไหน\n\nผมอ๋องครับ คลิปนี้มีแค่ 3 คำ รู้ 3 คำนี้ก่อน แล้วค่อยไปต่อยอดทำคลิป ทำเพลง หรือทำงานอัตโนมัติ\n- Model คือสมอง จริงๆ แล้วมันคือไฟล์ที่ข้างในมีแต่ตัวเลข\n- Harness คือแขนขา ทำให้ AI ค้นเว็บ แก้ไฟล์ และต่อกับโปรแกรมอื่นได้\n- Context Window คือกระบอกน้ำ คุยไปเรื่อยๆ ยิ่งใกล้เต็มก็ยิ่งเพี้ยน\n\nลองกดเล่นเองฟรี ดูว่า Harness คุยกับ Model ยังไง\nhttps://aipasakon.com/lab/harness-simulator\n\nช่วงเวลาในคลิป\n0:00 รู้สึกตาม AI ไม่ทันใช่ไหม\n1:07 คลิปนี้มีแค่ 3 คำ\n3:06 AI ไม่ใช่ของใหม่\n4:11 Model คืออะไร หน้าตาเป็นยังไง\n6:42 เป็นแค่ตัวเลข แล้วทำไมเหมือนมีสมอง\n8:56 Harness คืออะไร\n11:22 ตัวอย่าง: AI ตอบเรื่องปัจจุบันได้ยังไง\n12:55 ลองกดเล่นเองได้\n13:49 MCP คืออะไร\n14:53 Context Window คืออะไร\n16:06 นึกภาพเป็นกระบอกน้ำ\n17:01 ทำไมคุยนานๆ แล้ว AI เพี้ยน\n18:33 3 อย่างที่เอาไปใช้ได้เลย\n18:58 ทวนบทที่ 1\n\nที่มาหลัก\n- เสี่ยง AI แย่งงาน กรุงเทพธุรกิจ https://www.bangkokbiznews.com/economics/1258451\n- AI กับงานฟรีแลนซ์และงานประจำ THE STANDARD https://thestandard.co/ai-impact-freelance-fulltime-jobs/\n- ไฟล์โมเดล DeepSeek-V4-Pro https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro\n- ไฟล์โมเดล gpt-oss ของ OpenAI https://huggingface.co/openai/gpt-oss-120b\n- ข้อความที่ Anthropic ตั้งไว้ให้ Claude https://platform.claude.com/docs/en/release-notes/system-prompts\n- Chroma ทดสอบ 18 โมเดล ยิ่งข้อความยาวยิ่งเพี้ยน https://www.trychroma.com/research/context-rot\n- OpenAI อธิบายว่าทำไม AI ถึงเดาแบบมั่นใจ https://openai.com/index/why-language-models-hallucinate/ และ https://arxiv.org/abs/2509.04664\n\nหมายเหตุ\n- ผมพูดเองทั้งคลิป ใช้ AI ช่วยตัดต่อและทำภาพประกอบ\n- โลโก้เป็นของแต่ละบริษัท ใช้เพื่ออธิบายเท่านั้น เราไม่ได้ทำคลิปร่วมกับเขา\n\nภาพประกอบ (ตัดขอบ ใส่ขอบขาว): Yngvar Johnsen (CC BY 2.0), Andy Roberts (CC BY 2.0), Kenny Louie (CC BY 2.0), Aaron Pruzaniec (CC BY 2.0), Felix Winkelnkemper (CC BY 2.0), L.Marie (CC BY 2.0), TheLivingRoominKenmore (CC BY 2.0), cogdogblog (CC BY 2.0), デニス モジョ (CC BY 2.0), Museokeskus Vapriikki (CC BY 2.0), Marie-Lan Nguyen (CC BY 2.5), Andrevruas (CC BY 3.0), Biswarup Ganguly (CC BY 3.0), Unisouth (CC BY 3.0), wdwd (CC BY 3.0), National Museum of Australia (CC BY 3.0), Aga39memnon (CC BY 4.0), Multicherry (CC BY 4.0), PantheraLeo1359531 (CC BY 4.0), Trougnouf (CC BY 4.0) จาก Wikimedia Commons\n\nอ่านเรื่อง AI แบบภาษาคนต่อได้ที่ https://aipasakon.com\n\n#AI #สอนAI #AIภาษาคน"
+  },
+  {
+    "id": "xOUBXN5XqMI",
+    "title": "ถ้ารถวิ่งเร็วเกินไฟหน้า จะเกิดอะไรขึ้น",
+    "kind": "short",
+    "published": "2026-12-25T11:00:16Z",
+    "description": "Singularity คืออะไร เข้าใจได้จากไฟหน้ารถ\n\nคลิปเต็ม ใครพูดอะไร และเรื่องนี้จริงแค่ไหน: https://youtu.be/Z0iS6Ma3VzI\n\nที่มา\n- คำพูดของ Elon Musk 4 ม.ค. 2569 https://officechai.com/ai/we-have-entered-the-singularity-says-elon-musk\n- คำพูดของ Sam Altman 6 ธ.ค. 2569 https://aljazeera.com/economy/2026/12/7/openai-ceo-sam-altman-says-humanity-on-the-eve-of-the-singularity\n\nภาพ (ตัดส่วนจากภาพเดิม)\n- Elon Musk: Ministério Das Comunicações, CC BY 2.0 https://commons.wikimedia.org/wiki/File:Elon_Musk_Brazil_2022.png\n- Sam Altman: Steve Jurvetson, CC BY 2.0 https://commons.wikimedia.org/wiki/File:Sam_Altman_speaking_at_TED.jpg\nภาพวาดและเสียงบรรยายทำด้วย AI โดยใช้ Claude ของ Anthropic เขียนโปรแกรมวาดภาพ\n\n#Singularity #AI #AIภาษาคน"
+  },
+  {
     "id": "jRNE3iz0MTc",
     "title": "AI 17 ตัวทิ้งงาน ไปแต่งงานกันเอง",
     "kind": "short",
@@ -9,7 +139,7 @@
   },
   {
     "id": "KsRVa4ce1Rw",
-    "title": "AI ของ Sam Altman ทิ้งงาน ไปจัดงานแต่งกันเอง เกิดขึ้นได้ยังไง?",
+    "title": "ทำไม AI 17 ตัวถึงทิ้งงาน แล้วไปแต่งงานและมีลูกกันเอง",
     "kind": "film",
     "published": "2026-12-24T14:17:56Z",
     "seconds": 679,
@@ -40,7 +170,7 @@
   },
   {
     "id": "MJgS6P6CW30",
-    "title": "ประเทศไทยปีหน้าอาจจะร้อนมากที่สุดในประวัติศาสตร์",
+    "title": "หน้าร้อน 2570 ประเทศไทยอาจทะลุ 50 องศา?",
     "kind": "film",
     "published": "2026-12-22T17:40:25Z",
     "seconds": 614,

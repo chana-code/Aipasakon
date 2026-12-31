@@ -1,11 +1,30 @@
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
+import { JetBrains_Mono, Prompt } from 'next/font/google';
 import { TopNav } from '@/components/chrome/TopNav';
 import { Footer } from '@/components/chrome/Footer';
 import { TabBar } from '@/components/chrome/TabBar';
 import { SITE, ogImageUrl } from '@/lib/seo/site';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { authorLd, organizationLd, webSiteLd } from '@/lib/seo/jsonld';
+
+// The fonts are served from this site, so no page waits on a stylesheet from Google before it can draw.
+// Not preloaded: Prompt is one file per weight, and the text shows in the system font until its weight arrives.
+const prompt = Prompt({
+  weight: ['400', '500', '600', '700', '800'],
+  style: ['normal', 'italic'],
+  subsets: ['thai', 'latin'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-prompt',
+});
+const mono = JetBrains_Mono({
+  weight: ['400', '500'],
+  subsets: ['latin'],
+  display: 'swap',
+  preload: false,
+  variable: '--font-jetbrains',
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -58,12 +77,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={SITE.lang}>
+    <html lang={SITE.lang} className={`${prompt.variable} ${mono.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font -- root layout, so this loads on every page */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" />
         {/* Google AdSense. A plain tag, not next/script, so it is in the HTML that Google's site check reads. Same account as public/ads.txt. */}
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9772284144483477" crossOrigin="anonymous" />
       </head>

@@ -19,6 +19,7 @@
     "build:glossary": "tsx scripts/build-glossary.ts",
     "build:skills": "tsx scripts/build-skills.ts",
     "snapshot:stars": "tsx scripts/snapshot-stars.ts",
+    "snapshot:videos": "tsx scripts/snapshot-videos.ts",
     "art:add": "tsx scripts/add-cover-art.ts"
   },
   "overrides": {

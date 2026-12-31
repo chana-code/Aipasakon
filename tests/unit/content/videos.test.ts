@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { loadAllPosts } from '@/lib/content/blog';
 import {
-  cleanTitle, formatLength, loadAllVideos, loadSavedVideos, mergeVideos, parseFeed, readDescription, videoForPost,
+  cleanTitle, fetchFeed, formatLength, loadAllVideos, loadSavedVideos, mergeVideos, parseFeed, readDescription, videoForPost,
 } from '@/lib/content/videos';
 import type { Video } from '@/lib/content/schemas';
 
@@ -52,10 +52,39 @@ describe('merging the feed with the saved copy', () => {
     const live = Array.from({ length: 15 }, (_, i) => video(`${'x'.repeat(9)}${String(i).padStart(2, '0')}`, `2027-01-${String(i + 1).padStart(2, '0')}T00:00:00Z`));
     expect(mergeVideos(saved, live)).toHaveLength(17);
   });
+
+  it('keeps a full clip that a run of Shorts pushed out of the channel feed', () => {
+    const shorts = Array.from({ length: 15 }, (_, i) => video(`${'s'.repeat(9)}${String(i).padStart(2, '0')}`, `2027-01-${String(i + 1).padStart(2, '0')}T00:00:00Z`, { kind: 'short' }));
+    const oldShort = video(C, '2026-11-01T00:00:00Z', { kind: 'short' });
+    // The list of full clips still holds A, so it stays. B is not in it and the list has room: hidden on YouTube.
+    const merged = mergeVideos([...saved, oldShort], [...shorts, video(A, '2026-12-20T00:00:00Z')]);
+    expect(merged.map(v => v.id)).toContain(A);
+    expect(merged.map(v => v.id)).not.toContain(B);
+    expect(merged.map(v => v.id)).toContain(C);
+  });
+
+  it('leaves a kind alone when its own list could not be read', () => {
+    const merged = mergeVideos(saved, [video(C, '2026-12-26T00:00:00Z', { kind: 'short' })], { film: false, short: true });
+    expect(merged.map(v => v.id).sort()).toEqual([A, B, C]);
+  });
 });
 
 describe('loading', () => {
   afterEach(() => vi.unstubAllGlobals());
+
+  it('reads the full clips and the Shorts from their own lists', async () => {
+    const urls: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      urls.push(url);
+      const body = url.includes('UULF') ? feed(entry(A, '2026-12-26T00:00:00')) : url.includes('UUSH') ? feed(entry(B, '2026-12-27T00:00:00')) : feed(entry(B, '2026-12-27T00:00:00', 'shorts/'));
+      return new Response(body);
+    }));
+    const { videos, known } = await fetchFeed();
+    expect(urls).toHaveLength(3);
+    expect(known).toEqual({ film: true, short: true });
+    expect(videos.find(v => v.id === A)?.kind).toBe('film');
+    expect(videos.find(v => v.id === B)?.kind).toBe('short');
+  });
 
   it('falls back to the saved copy, newest first', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('offline'); }));

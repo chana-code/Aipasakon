@@ -29,9 +29,11 @@ A post also links itself to the guides it is about, through its title and tags (
 
 ## Videos
 
-`/videos` lists every public clip on the YouTube channel ภาษาคน and reads the channel's feed every hour, so a new upload appears without a deploy. Titles and descriptions follow YouTube. A clip hidden on YouTube disappears here too.
+`/videos` lists every public clip on the YouTube channel ภาษาคน and reads the channel's lists every hour, so a new upload appears without a deploy. Titles and descriptions follow YouTube. A clip hidden on YouTube disappears here too.
 
-`content/videos.json` is the saved copy, used when YouTube cannot be reached and for what the feed leaves out. After an upload, optionally add an entry there with:
+YouTube only lists the newest 15 full clips and the newest 15 Shorts. Anything older is served from the saved copy, and a clip that is in neither place gets "page not found". Run `npm run snapshot:videos` and commit `content/videos.json` after uploads, at the latest before 15 newer clips of the same kind are up.
+
+`content/videos.json` is the saved copy, used when YouTube cannot be reached and for what the lists leave out. The command above adds new clips and keeps what you wrote by hand. Optional per clip:
 
 - `seconds`: the length shown on the cover
 - `summary`: our own opening, when the YouTube description starts with a list of sources
@@ -69,6 +71,7 @@ A guide answers one search question at `/guide/<slug>`. Rules and frontmatter: `
 ## Search engines
 
 - `/sitemap.xml`, `/news-sitemap.xml` (last two days) and `/rss.xml` are built from the content.
+- `/llms.txt` is the same list for AI assistants: every guide and lesson with one line on what it answers. It is built from the content too.
 - The `.txt` file with a long name in `public/` is the IndexNow key that lets us tell Bing about new pages. Keep it.
 - Shorts pages, `/credits` and members-only articles are set to noindex.
 
