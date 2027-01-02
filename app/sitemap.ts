@@ -9,6 +9,7 @@ import { TOPICS, topicHref } from '@/lib/content/topics';
 import { loadSkills } from '@/lib/content/skills';
 import { jobHref, loadJobs } from '@/lib/content/use-cases';
 import { loadAllVideos, videoHref } from '@/lib/content/videos';
+import { LIBRARY_PAGES, LIBRARY_PATH, libraryHref } from '@/lib/content/video-library';
 
 export const dynamic = 'force-static';
 
@@ -26,6 +27,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/glossary', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/skills', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/skills/thai', priority: 0.8, changeFrequency: 'monthly' },
+    { path: LIBRARY_PATH, priority: 0.8, changeFrequency: 'monthly' },
+    ...LIBRARY_PAGES.map(g => ({ path: libraryHref(g.key), priority: 0.6, changeFrequency: 'monthly' as const })),
     { path: '/claude', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/blog', priority: 0.8, changeFrequency: 'daily' },
     { path: '/videos', priority: 0.7, changeFrequency: 'weekly' },

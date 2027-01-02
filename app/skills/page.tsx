@@ -3,17 +3,20 @@ import { ArrowRight } from 'lucide-react';
 import { JobChips } from '@/components/claude/JobPosters';
 import { Faq } from '@/components/guide/Faq';
 import { SectionHead } from '@/components/news/SectionHead';
-import { COVER_COLORS } from '@/lib/content/cover';
+import { CLIP_STARTERS, clipStarter } from '@/lib/content/clip-starters';
+import { COVER_COLORS, artSrc } from '@/lib/content/cover';
 import { fetchStarsForRepos, formatStars } from '@/lib/content/github-stars';
 import { guideHref, loadAllGuides } from '@/lib/content/guides';
 import { GOALS, accessOf } from '@/lib/content/skill-goals';
 import { loadSkills } from '@/lib/content/skills';
 import { THAI_SKILLS, thaiSkillHref } from '@/lib/content/thai-skills';
 import { jobHref, loadJobs } from '@/lib/content/use-cases';
+import { LIBRARY_PATH, entryFor, loadLibrary, maker } from '@/lib/content/video-library';
 import { PageHead } from '@/components/chrome/PageHead';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { collectionLd, faqLd } from '@/lib/seo/jsonld';
 import { pageMetadata } from '@/lib/seo/page-metadata';
+import { PictureRights } from '@/components/skills/PictureRights';
 import SkillsBrowser, { type GoalGroup, type ToolRow } from '@/components/skills/SkillsBrowser';
 
 const TITLE = 'รวม Skill AI และ Skill Claude ที่น่าใช้ พร้อมวิธีติดตั้ง';
@@ -50,7 +53,7 @@ const FAQ = [
 export const revalidate = 3600;
 
 export default async function SkillsPage() {
-  const [skills, jobs, guides] = await Promise.all([loadSkills(), loadJobs(), loadAllGuides()]);
+  const [skills, jobs, guides, library] = await Promise.all([loadSkills(), loadJobs(), loadAllGuides(), loadLibrary()]);
   const starsByRepo = await fetchStarsForRepos(skills.map(s => s.repo));
 
   const tool = (slug: string, gives: string): ToolRow => {
@@ -59,11 +62,28 @@ export default async function SkillsPage() {
     if (thai) return { slug, name: thai.name, href: thaiSkillHref(slug), gives, access, stars: null, find: `${thai.what} ${thai.who} ภาษาไทย` };
     const s = skills.find(k => k.slug === slug)!;
     const n = starsByRepo[s.repo];
+    const kind = clipStarter(slug)?.kind;
     return {
-      slug, name: s.name, href: `/skills/${slug}`, gives, access,
+      slug, name: s.name, href: `/skills/${slug}`, gives, access, kind,
       stars: n == null ? null : { short: formatStars(n), full: n.toLocaleString() },
-      find: `${s.tagline} ${s.tags.join(' ')}`,
+      find: `${s.tagline} ${s.tags.join(' ')} ${kind ?? ''}`,
     };
+  };
+
+  const video = GOALS.find(g => g.key === 'video')!;
+  /** The maker's own example picture and name, when we may show one. */
+  const example = (slug: string) => {
+    const entry = entryFor(library, skills.find(s => s.slug === slug)!.repo);
+    return entry?.shot ? { shot: entry.shot, by: maker(entry) } : {};
+  };
+  const clips: GoalGroup['clips'] = {
+    cards: CLIP_STARTERS.map((c, i) => ({
+      slug: c.slug, href: `/skills/${c.slug}`, kind: c.kind, on: c.on, thai: c.thai ?? false,
+      gives: video.picks.find(p => p.slug === c.slug)!.gives,
+      img: artSrc(c.art), ...example(c.slug), color: COVER_COLORS[(i + Math.floor(i / 6)) % 6]!,
+    })),
+    library: { href: LIBRARY_PATH, count: library.length },
+    rights: <PictureRights className="mt-6 max-w-[740px]" />,
   };
 
   const groups: GoalGroup[] = GOALS.map((g, i) => ({
@@ -75,6 +95,7 @@ export default async function SkillsPage() {
       ...g.jobs.map(slug => jobs.find(x => x.slug === slug)!).map(x => ({ href: jobHref(x), label: `prompt ${x.name}` })),
     ],
     tools: g.picks.map(p => tool(p.slug, p.gives)),
+    ...(g.key === 'video' ? { clips } : {}),
   }));
 
   return (

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowUp, Search, Star } from 'lucide-react';
 import { SectionHead } from '@/components/news/SectionHead';
 import { ACCESS_META, matchesQuery, type Access } from '@/lib/content/skill-goals';
+import { ClipStarters, type ClipCard } from './ClipStarters';
 
 export type ToolRow = {
   slug: string;
@@ -17,6 +18,8 @@ export type ToolRow = {
   stars: { short: string; full: string } | null;
   /** Tagline and tags: not shown, only searched. */
   find: string;
+  /** The kind of clip it makes, shown instead of the group's name when it is found by searching. */
+  kind?: string;
 };
 
 export type GoalGroup = {
@@ -30,6 +33,8 @@ export type GoalGroup = {
   color: string;
   links: { href: string; label: string }[];
   tools: ToolRow[];
+  /** The video group only: chosen by kind of clip first. These tools are not repeated as rows. */
+  clips?: { cards: ClipCard[]; library: { href: string; count: number }; rights: ReactNode };
 };
 
 function Meta({ tool }: { tool: ToolRow }) {
@@ -60,11 +65,17 @@ function Row({ tool, groups }: { tool: ToolRow; groups?: string }) {
 }
 
 function Group({ group }: { group: GoalGroup }) {
-  const [start, ...rest] = group.tools;
+  const [start, ...rest] = group.tools.filter(t => !t.kind);
   if (!start) return null;
   return (
     <section id={group.key} className="scroll-mt-[88px]">
       <SectionHead title={group.label} note={group.result} />
+      {group.clips && (
+        <>
+          <ClipStarters {...group.clips} />
+          <h3 className="mt-12 mb-4 text-[19px] leading-[1.4] font-bold text-fg md:mt-14 md:text-[21px]">ยังไม่มีแบบในใจ ใช้ตัวที่ทำได้หลายอย่าง</h3>
+        </>
+      )}
       <div className="grid gap-x-8 gap-y-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div>
           <Link href={start.href} className="group block rounded-[18px] bg-card p-5 no-underline transition-colors hover:bg-sunk">
@@ -110,8 +121,9 @@ export default function SkillsBrowser({ groups, children }: { groups: GoalGroup[
       for (const tool of g.tools) {
         if (!matchesQuery(`${g.label} ${g.words} ${tool.name} ${tool.gives} ${tool.find}`, query)) continue;
         const hit = found.get(tool.slug);
-        if (hit) hit.labels.push(g.label);
-        else found.set(tool.slug, { tool, labels: [g.label] });
+        const label = tool.kind ?? g.label;
+        if (hit) hit.labels.push(label);
+        else found.set(tool.slug, { tool, labels: [label] });
       }
     }
   }

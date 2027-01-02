@@ -64,6 +64,8 @@ export const Skill = z.object({
   tagline: z.string().min(1),
   tags: z.array(z.string()).default([]),
   commands: z.array(Command).default([]),
+  /** The box at the top of the tool page, same shape as a guide's: what you get, each cost, the computer, the maker. */
+  facts: z.array(z.object({ label: z.string().min(1), value: z.string().min(1) })).optional(),
   /** legacy v1 outcome category — optional, not used for grouping. */
   category: SkillCategory.optional(),
   body: z.string().min(1),

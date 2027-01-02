@@ -86,3 +86,36 @@ test('new pages fit a phone without scrolling sideways', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
   }
 });
+
+test('video library: pick a kind, see more, keep only what needs no key', async ({ page }) => {
+  await page.goto('/skills');
+  await page.locator('#video a[href="/skills/video"]').click();
+  await page.locator('main a[href="/skills/video/studio"]').click();
+  const pictured = page.locator('section', { has: page.getByRole('heading', { name: 'มีภาพตัวอย่าง', exact: true }) });
+  const shown = pictured.locator('li:not([hidden])');
+  await expect(shown).toHaveCount(12);
+  await pictured.getByRole('button', { name: /^ดูอีก/ }).click();
+  await expect(shown).toHaveCount(24);
+  const free = page.getByRole('button', { name: /^ไม่ต้องใช้คีย์/ });
+  const count = (await free.innerText()).match(/\d+/)![0];
+  await free.click();
+  await expect(page.locator('p[aria-live="polite"]')).toContainText(`${count} ตัว`);
+});
+
+test('video library: YouTube loads only after a tap, and a loop stays still for less motion', async ({ page }) => {
+  const youtube: string[] = [];
+  page.on('request', r => { if (/youtube/.test(r.url())) youtube.push(r.url()); });
+  await page.goto('/skills/video/cartoon');
+  const play = page.getByRole('button', { name: /^เล่นคลิปตัวอย่าง/ }).first();
+  await play.scrollIntoViewIfNeeded();
+  expect(youtube).toEqual([]);
+  await play.click();
+  await expect(page.locator('iframe[src^="https://www.youtube-nocookie.com/embed/"]')).toBeVisible();
+
+  await page.goto('/skills/mapcast');
+  await expect(page.locator('main video')).toHaveCount(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/skills/mapcast');
+  await expect(page.locator('figure img')).toBeVisible();
+  await expect(page.locator('main video')).toHaveCount(0);
+});
