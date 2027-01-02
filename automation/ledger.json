@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 386,
+  "rotationIndex": 387,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4155,6 +4155,17 @@
       "postId": "122133584421259159",
       "card": "automation/runs/2027-01-03-news-0800-plaud-breach/card.png",
       "angle": "อ่านเต็ม 2 ม.ค.: ประกาศ Plaud ทั้งหน้า + FAQ, Digital Trends. มุม = ไฟล์ประชุมมีเสียงคนทั้งห้อง + 5 ข้อทำวันนี้ + สิ่งที่ยังไม่บอก. ข้อ 5 และคำถามไฟล์เก่า = ความเห็นของเรา. PDPA 72 ชม. อยู่ในบล็อก อ้าง IAPP"
+    },
+    {
+      "date": "2027-01-02",
+      "track": "knowledge",
+      "subject": "the-harness",
+      "status": "scheduled",
+      "scheduledFor": "2027-01-03T18:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/products/the-harness",
+      "postId": "122133584463259159",
+      "card": "automation/runs/2027-01-03-knowledge-1800-memory-is-a-note/card.png",
+      "angle": "มุมใหม่ (ต่างจาก 23 มิ.ย. = harness ภาพรวม/model เดียวกันต่าง product และ 16 ต.ค. = tool use คือใบสั่ง) = ความจำคือแฟ้มที่แอปยื่นให้ model อ่าน: แฟ้มผิดคำตอบเพี้ยน, ลบแชตไม่เท่ากับลบความจำ (OpenAI Memory FAQ 8590148 ผ่านผลค้น), เปิดดู/ลบได้. 19 ม.ค. 2027 Team/Enterprise จาก support.claude.com 11817273 อ่าน 2 ม.ค. prompt + อุปมาหมอ = ของเรา"
     }
   ]
 }
