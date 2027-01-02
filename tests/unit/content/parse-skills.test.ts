@@ -57,6 +57,12 @@ describe('parseSkillFile', () => {
     expect(s.commands[0]).toEqual({ cmd: '/gsd', desc: 'เริ่มโปรเจกต์ใหม่' });
   });
 
+  it('keeps the facts box when a page has one', () => {
+    const s = parseSkillFile('x', SAMPLE.replace('tags:', 'facts:\n  - { label: ค่าภาพ, value: "ไม่มี" }\ntags:'));
+    expect(s.facts).toEqual([{ label: 'ค่าภาพ', value: 'ไม่มี' }]);
+    expect(parseSkillFile('x', SAMPLE).facts).toBeUndefined();
+  });
+
   it('defaults commands to [] when absent', () => {
     const noCmds = SAMPLE.replace(/commands:[\s\S]*?---/, '---');
     const s = parseSkillFile('x', noCmds);

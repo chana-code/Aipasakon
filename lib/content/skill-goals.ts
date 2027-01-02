@@ -48,7 +48,7 @@ export const GOALS: Goal[] = [
   },
   {
     key: 'video', label: 'ทำวิดีโอ',
-    result: 'คลิปสั้น ซับไตเติล และวิดีโอตัวหนังสือเคลื่อนไหว',
+    result: 'คลิปสั้น การ์ตูน แผนที่ คลิปขายของ ซับไตเติล และกราฟิกเคลื่อนไหว',
     words: 'วีดีโอ คลิป ซับ ตัดต่อ พากย์ reels tiktok youtube',
     note: 'ถ้าอยากได้คลิปภาพเหมือนจริงจากข้อความหรือรูปนิ่ง เริ่มที่คู่มือ AI สร้างวิดีโอจะตรงกว่า',
     guides: ['ai-video', 'ai-voice'], jobs: ['marketing'],
@@ -56,6 +56,19 @@ export const GOALS: Goal[] = [
       { slug: 'hyperframes', gives: 'พิมพ์บอกแล้วได้คลิปกราฟิกเคลื่อนไหวพร้อมเพลง โหลดเป็น MP4 ได้' },
       { slug: 'remotion-skills', gives: 'ได้วิดีโอที่มีตัวหนังสือเคลื่อนไหวและซับ แก้ข้อความแล้วทำซ้ำได้หลายแบบ' },
       { slug: 'youtube-clipper', gives: 'ตัดคลิป YouTube ที่มีซับอังกฤษเป็นคลิปสั้น พร้อมซับสองภาษาและแคปชัน' },
+      // One tool per kind of clip. The kinds, pictures and computers are in clip-starters.ts.
+      { slug: 'in-this-town-thai', gives: 'เมืองสมมติที่มีกฎประหลาด เล่าด้วยตัวบล็อก พร้อมซับไทย' },
+      { slug: 'stick-figure-skill', gives: 'ตอบคำถามหนึ่งข้อในคลิปราว 40 วินาที พร้อมเสียงไทย' },
+      { slug: 'collage-skill', gives: 'ภาพเก่ากับกระดาษฉีก โผล่มาตรงคำที่พูดถึง' },
+      { slug: 'true-story-video', gives: 'เล่าจากบันทึกและภาพจริง พร้อมที่มาให้ตรวจ' },
+      { slug: 'ecommerce-video-skills', gives: 'รูปสินค้ากับราคา กลายเป็นคลิปโปรโมชันสั้น' },
+      { slug: 'video-editing-skill', gives: 'ตัดช่วงเงียบกับเทกที่พูดผิด ให้ดูรายการตัดก่อน' },
+      { slug: 'mapcast', gives: 'พุ่งจากลูกโลกลงประเทศในเรื่อง หรือระบายสีตามตัวเลข' },
+      { slug: 'motion-educator', gives: 'แยกชิ้นส่วนให้เห็นว่าของรอบตัวทำงานยังไง' },
+      { slug: 'stickman-explainer', gives: 'การ์ตูนตัวเส้นเล่าเรื่องเงิน คู่กับเอกสารจริง' },
+      { slug: 'motion-skills', gives: 'กราฟขยับ ตัวเลขใหญ่ และแถบชื่อวางทับคลิป' },
+      { slug: 'cursorcam', gives: 'AI กดเว็บให้ดู แล้วซูมตามทุกคลิก' },
+      { slug: 'huashu-art-motion', gives: 'เลือกได้ 36 สไตล์ ตั้งแต่ภาพผนังถ้ำถึงพิกเซล' },
     ],
   },
   {
@@ -223,8 +236,9 @@ export type Access = keyof typeof ACCESS_META;
 
 const IN_APP = new Set([
   'adobe-creativity', 'anthropic-skills', 'canva-skills', 'caveman', 'claude-for-legal', 'claude-plugins', 'claude-small-business',
-  'deepl', 'financial-services', 'firecrawl-mcp', 'frontend-design', 'humanizer', 'hyperframes', 'knowledge-work-plugins', 'marketing-skills',
+  'cursorcam', 'deepl', 'financial-services', 'firecrawl-mcp', 'frontend-design', 'humanizer', 'hyperframes', 'knowledge-work-plugins', 'marketing-skills',
   'mattpocock-skills', 'n8n-skills', 'notion-mcp', 'obsidian-skills', 'pm-skills', 'scientific-skills', 'skill-creator',
+  'stick-figure-skill',
 ]);
 /** Lists, prompts to copy, or a website. Nothing to install. */
 const TO_OPEN = new Set(['awesome-claude-code', 'awesome-mcp', 'claude-code-best-practice', 'fabric', 'prompts-chat', 'repomix']);

@@ -20,6 +20,7 @@ export function parseSkillFile(slug: string, raw: string): SkillType {
     tagline: data.tagline,
     tags: Array.isArray(data.tags) ? data.tags : [],
     commands: Array.isArray(data.commands) ? data.commands : [],
+    facts: data.facts,
     category: data.category, // legacy, optional
     body,
   });

@@ -58,6 +58,11 @@ It cuts the subject out, recolors it and adds the entry. It needs a Mac. Every p
 - **Anthropic changed a plan or feature:** edit `lib/content/claude-features.ts` once and move `FEATURES_CHECKED`. Every page takes its plan badge from there.
 - **Our own Thai skills** live in `content/thai-skills/<slug>/SKILL.md`, listed in `lib/content/thai-skills.ts`. `/skills/thai` serves each one as a ZIP built from that file, so an edit is live on the next deploy. Instructions only: no scripts, no links.
 
+## Free video skills
+
+- **A kind of clip on `/skills#video`:** write the tool's page in `AI-Pasa-Kon/website-content/skills/`, run `npm run build:skills`, add its line to the video group in `lib/content/skill-goals.ts` and its card to `lib/content/clip-starters.ts`. Read the risky parts of its code first: the pages say that was done for every starter.
+- **The library on `/skills/video`:** replace `content/video-library.json` with a new list of the same shape and change `LIBRARY_CHECKED` in `lib/content/video-library.ts`. Counts, pages, sitemap and order follow. Example pictures are in `public/skills/video/`: `shot` is a small still with its real size, `loop` a short silent MP4, `watch` the maker's page, `yt` a YouTube id. Show only pictures we may use, always with the maker's name. The unit tests check ids, groups, the Thai lines, and that every file is used and light.
+
 ## Add or update a guide
 
 A guide answers one search question at `/guide/<slug>`. Rules and frontmatter: `docs/GUIDE-WRITING.md`.

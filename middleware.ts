@@ -14,7 +14,8 @@ export const config = {
      * - favicon.ico
      * - assets/ (public assets)
      * - pagefind/ (search index)
+     * - skills/video/ files (example pictures, many on one page)
      */
-    '/((?!_next/static|_next/image|favicon.ico|assets/|pagefind/).*)',
+    '/((?!_next/static|_next/image|favicon.ico|assets/|pagefind/|skills/video/[^/]+\\.(?:webp|mp4)$).*)',
   ],
 };
