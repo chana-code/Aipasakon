@@ -42,11 +42,12 @@ function Tool({ row, big = false }: { row: LibraryRow; big?: boolean }) {
           {row.name}
         </a>
         <p className="mt-0.5 text-[15px] leading-[1.65] text-fg-2">{row.th}</p>
-        {(row.thai || row.key !== 'unknown') && (
+        {(row.thai || row.key !== 'unknown' || row.other) && (
           <p className="mt-1 flex flex-wrap gap-x-3 text-[13px] leading-[1.6]">
             {row.thai && <span className="font-semibold text-accent">มีภาษาไทย</span>}
             {row.key === 'no' && <span className="font-semibold text-accent">ไม่ต้องใช้คีย์</span>}
             {row.key === 'mentions' && <span className="text-fg-2">อาจต้องใช้คีย์</span>}
+            {row.other && <span className="text-fg-2">หน้าโปรเจกต์ไม่ได้พูดถึง Claude</span>}
           </p>
         )}
         <p className="mt-1 text-[13px] leading-[1.6] text-fg-3">{row.small}</p>

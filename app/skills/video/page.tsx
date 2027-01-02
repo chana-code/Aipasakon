@@ -6,6 +6,7 @@ import { SectionHead } from '@/components/news/SectionHead';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ClipNote } from '@/components/skills/ClipNote';
 import { LibraryHonesty } from '@/components/skills/LibraryHonesty';
+import { PhoneNote } from '@/components/skills/PhoneNote';
 import { COVER_COLORS } from '@/lib/content/cover';
 import { LIBRARY_PAGES, LIBRARY_PATH, THAI_GROUP, inGroup, libraryHref, loadLibrary } from '@/lib/content/video-library';
 import { breadcrumbLd, collectionLd } from '@/lib/seo/jsonld';
@@ -69,6 +70,7 @@ export default async function VideoLibraryPage() {
         เลือกแนวที่ชอบ ดูตัวอย่างภาพได้ {library.filter(e => e.shot).length} ตัว แล้วเอามาปรับเป็นแบบของคุณ ถ้ายังไม่เคยทำเลย เริ่มจาก <Link href="/skills#video">ตัวเริ่มต้นที่มีวิธีใช้ภาษาไทย</Link>
       </PageHead>
 
+      <PhoneNote className="-mt-4 mb-6" />
       <LibraryHonesty />
 
       <section className="mt-10 md:mt-12">
@@ -112,7 +114,8 @@ export default async function VideoLibraryPage() {
           <p className="mt-6 text-[16px] font-semibold text-fg">ลองสั่งแบบนี้</p>
           <CopyBlock>{TUNE_PROMPT}</CopyBlock>
           <p className="text-[15px] leading-[1.75] text-fg-2">
-            ถ้าจะแจกชุดที่แก้แล้วต่อ ต้องเก็บไฟล์ LICENSE และชื่อเจ้าของเดิมไว้ในโฟลเดอร์ นั่นคือเงื่อนไขที่เขายอมให้เอาไปแก้
+            ถ้าจะแจกชุดที่แก้แล้วต่อ ตัวที่เป็น MIT หรือ Apache ให้เก็บไฟล์ LICENSE กับชื่อเจ้าของเดิมไว้ในโฟลเดอร์ และ Apache ให้บอกด้วยว่าแก้ไฟล์ไหน
+            ส่วนตัวที่เป็น GPL หรือ AGPL ต้องเปิดโค้ดที่คุณแก้ให้คนอื่นด้วยสัญญาเดียวกัน
           </p>
         </section>
       </div>

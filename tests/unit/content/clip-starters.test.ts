@@ -26,6 +26,16 @@ describe('CLIP_STARTERS', () => {
 });
 
 describe('the page of each starter', () => {
+  it.each(CLIP_STARTERS.map(s => s.slug))('%s has what to paste at the step that needs it', slug => {
+    const page = skills.find(s => s.slug === slug)!;
+    const steps = page.body.split('## เริ่มใช้ทีละขั้น')[1]!.split('\n## ')[0]!;
+    const blocks = [...steps.matchAll(/```text\n([\s\S]*?)```/g)].map(m => m[1]!.trim());
+    expect(blocks[0]).toBe(page.repo);
+    expect(blocks.some(b => /git clone|npx skills add|\/plugin install/.test(b))).toBe(true);
+    if (steps.includes('npx skills add')) expect(blocks.find(b => b.includes('npx skills add'))).toContain('DO_NOT_TRACK=1');
+    expect(steps).not.toContain('ด้านล่าง');
+  });
+
   it.each(CLIP_STARTERS.map(s => s.slug))('%s says what you get, each cost, the computer and the maker', slug => {
     const page = skills.find(s => s.slug === slug)!;
     const labels = page.facts!.map(f => f.label);

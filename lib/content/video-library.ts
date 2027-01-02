@@ -51,6 +51,8 @@ export const LibraryEntry = z.object({
   pushed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   /** Its page has Thai text or Thai support. Not a promise that a Thai person made it. */
   thai: z.boolean(),
+  /** Its project page names Claude. Without it the tool may be written for another agent. */
+  claude: z.boolean(),
   /** What its page says about a key for a paid service. */
   key: z.enum(['no', 'mentions', 'unknown']),
   /** Its page mentions the system. Nobody tested it there. */
@@ -84,6 +86,8 @@ export type LibraryRow = {
   th: string;
   small: string;
   thai: boolean;
+  /** Its project page does not mention Claude. */
+  other?: true;
   key: LibraryEntry['key'];
   /** The maker's account name, for the credit under a picture. */
   by: string;
@@ -135,6 +139,7 @@ export async function libraryRows(key: string): Promise<LibraryRow[]> {
       return {
         id: e.id, name: e.name, th: e.th, small: smallPrint(e), thai: e.thai, key: e.key, by: maker(e),
         // Left out when empty, so a hundred rows do not each carry empty fields to the phone.
+        ...(e.claude ? {} : { other: true as const }),
         ...(e.shot ? { shot: e.shot } : {}), ...(e.loop ? { loop: e.loop } : {}),
         ...(e.watch ? { watch: e.watch } : {}), ...(e.yt ? { yt: e.yt } : {}),
         ...(slug ? { page: `/skills/${slug}` } : {}),

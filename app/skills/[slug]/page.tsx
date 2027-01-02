@@ -7,6 +7,8 @@ import { ExternalLink, Star, Terminal } from 'lucide-react';
 import { Crumbs } from '@/components/chrome/Crumbs';
 import { ClipNote } from '@/components/skills/ClipNote';
 import { ExampleShot } from '@/components/skills/ExampleShot';
+import { CopyBlock } from '@/components/guide/CopyBlock';
+import { PhoneNote } from '@/components/skills/PhoneNote';
 import { PictureRights } from '@/components/skills/PictureRights';
 import { clipStarter } from '@/lib/content/clip-starters';
 import { loadSkills, loadSkill, TYPE_META } from '@/lib/content/skills';
@@ -44,6 +46,19 @@ export async function generateMetadata({
     tag: 'รวม Skill',
   });
 }
+
+function textOf(node: React.ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  if (node && typeof node === 'object' && 'props' in node) return textOf((node.props as { children?: React.ReactNode }).children);
+  return '';
+}
+
+/** On the video pages everything to paste has a copy button, right at the step that needs it. */
+const copyable = {
+  pre: CopyBlock,
+  blockquote: ({ children }: { children?: React.ReactNode }) => <CopyBlock>{textOf(children).trim()}</CopyBlock>,
+};
 
 export default async function SkillDetailPage({
   params,
@@ -122,6 +137,8 @@ export default async function SkillDetailPage({
           )}
         </div>
 
+        {clip && <PhoneNote className="-mt-5 mb-8" />}
+
         {entry?.shot && (
           <figure className="mb-10">
             <ExampleShot shot={entry.shot} loop={entry.loop} alt={`ตัวอย่างคลิปจาก ${skill.name}`} />
@@ -164,7 +181,7 @@ export default async function SkillDetailPage({
         )}
 
         <div className="prose-chapter text-fg-2" style={{ fontSize: 17, lineHeight: 1.85 }}>
-          <MDXRemote source={skill.body} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+          <MDXRemote source={skill.body} components={clip ? copyable : undefined} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </div>
 
         {clip && (

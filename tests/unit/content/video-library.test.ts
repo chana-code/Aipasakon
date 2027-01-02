@@ -56,6 +56,13 @@ describe('example pictures', () => {
 });
 
 describe('libraryRows', () => {
+  it('marks the tools whose project page does not mention Claude, and only those', async () => {
+    const rows = (await Promise.all(LIBRARY_GROUPS.map(g => libraryRows(g.key)))).flat();
+    const silent = raw.filter(e => e.claude === false).map(e => e.id).sort();
+    expect(silent.length).toBeGreaterThan(0);
+    expect(rows.filter(r => r.other).map(r => r.id).sort()).toEqual(silent);
+  });
+
   it('puts the starter first, then the ones with Thai, then the most starred', async () => {
     const rows = await libraryRows('map');
     expect(rows[0]).toMatchObject({ id: '21prnv/mapcast', page: '/skills/mapcast', starter: true });
@@ -74,7 +81,7 @@ describe('libraryRows', () => {
 describe('small print', () => {
   const entry: LibraryEntry = {
     id: 'someone/clip-kit', name: 'Clip Kit', th: 'ทำคลิป', group: 'sell', lic: 'MIT+', stars: 1234, pushed: '2026-12-08',
-    thai: false, key: 'no', win: false, mac: true, remotion: true, nsk: 3, shot: null, loop: null, watch: null, yt: null,
+    thai: false, claude: true, key: 'no', win: false, mac: true, remotion: true, nsk: 3, shot: null, loop: null, watch: null, yt: null,
   };
 
   it('says only what is known', () => {

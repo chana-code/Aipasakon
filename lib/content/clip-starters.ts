@@ -28,7 +28,7 @@ export const CLIP_STARTERS: ClipStarter[] = [
   { slug: 'stickman-explainer', kind: 'เรื่องเงินและกราฟ', art: 'piggy-bank', on: 'Mac, Linux (Windows ผ่าน WSL)' },
   { slug: 'motion-skills', kind: 'กราฟิกเคลื่อนไหว', art: 'clapperboard', on: 'ผู้ทำไม่ได้ระบุเครื่อง' },
   { slug: 'cursorcam', kind: 'สอนใช้เว็บ อัดหน้าจอ', art: 'mouse', on: 'Mac, Windows, Linux' },
-  { slug: 'huashu-art-motion', kind: 'ภาพวาดหลายสไตล์ที่ขยับได้', art: 'paint-palette', on: 'Mac, Linux' },
+  { slug: 'huashu-art-motion', kind: 'ภาพวาดหลายสไตล์ที่ขยับได้', art: 'paint-palette', on: 'Mac, Windows, Linux' },
 ];
 
 export const clipStarter = (slug: string) => CLIP_STARTERS.find(s => s.slug === slug);

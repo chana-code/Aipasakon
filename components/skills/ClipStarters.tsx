@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Monitor } from 'lucide-react';
 import type { Shot } from '@/lib/content/video-library';
 import { ClipNote } from './ClipNote';
+import { PhoneNote } from './PhoneNote';
 
 export type ClipCard = {
   slug: string;
@@ -30,6 +31,7 @@ export function ClipStarters({ cards, library, rights }: {
     <div>
       <h3 className="text-[19px] leading-[1.4] font-bold text-fg md:text-[21px]">อยากได้คลิปแบบไหน</h3>
       <p className="mt-1 text-[15px] leading-[1.7] text-fg-2">แต่ละแบบมีตัวเริ่มต้นให้หนึ่งตัว มือใหม่เริ่มจากตัวที่มีป้ายภาษาไทยได้เลย</p>
+      <PhoneNote className="mt-2" />
       <ul className="mt-5 grid gap-x-5 gap-y-5 md:grid-cols-3 md:gap-y-8 lg:grid-cols-4">
         {cards.map(c => (
           <li key={c.slug}>

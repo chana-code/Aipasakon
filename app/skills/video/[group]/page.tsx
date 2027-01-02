@@ -5,6 +5,7 @@ import { Crumbs } from '@/components/chrome/Crumbs';
 import { SectionHead } from '@/components/news/SectionHead';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { LibraryHonesty } from '@/components/skills/LibraryHonesty';
+import { PhoneNote } from '@/components/skills/PhoneNote';
 import { PictureRights } from '@/components/skills/PictureRights';
 import { VideoLibrary } from '@/components/skills/VideoLibrary';
 import { LIBRARY_PAGES, LIBRARY_PATH, THAI_GROUP, libraryHref, libraryRows } from '@/lib/content/video-library';
@@ -36,6 +37,7 @@ const LEGEND = [
   ['มีภาษาไทย', 'หน้าของเขามีข้อความไทยหรือบอกว่ารองรับไทย ไม่ได้แปลว่าคนไทยทำ'],
   ['ไม่ต้องใช้คีย์', 'หน้าของเขาบอกไว้แบบนั้น คีย์คือรหัสที่ผูกกับบัญชีของบริการอื่น เช่น เสียงพากย์หรือวาดภาพ ซึ่งมักคิดเงินตามที่ใช้'],
   ['อาจต้องใช้คีย์', 'หน้าของเขาพูดถึงคีย์ แต่อาจเป็นแค่ทางเลือก ถ้าไม่มีป้ายเรื่องคีย์ แปลว่าเขาไม่ได้พูดถึง'],
+  ['หน้าโปรเจกต์ไม่ได้พูดถึง Claude', 'อาจเขียนมาสำหรับ AI ตัวอื่น ให้ Claude อ่านก่อนว่าใช้กับมันได้ไหม'],
   ['พูดถึง Mac, Windows', 'มีชื่อระบบนี้ในหน้าของเขา ไม่ได้แปลว่าทดสอบแล้ว'],
   ['ใช้ Remotion', 'โปรแกรมทำวิดีโอที่ฟรีสำหรับบุคคลและบริษัทไม่เกิน 3 คน บริษัทใหญ่กว่านั้นต้องซื้อสิทธิ์'],
   ['MIT, Apache', 'ใช้และแก้ต่อได้ โดยเก็บชื่อเจ้าของกับไฟล์สัญญาไว้ คำว่า "มีเงื่อนไขเพิ่ม" ต้องเปิดอ่านเอง'],
@@ -61,6 +63,7 @@ export default async function LibraryGroupPage({ params }: Props) {
         <Crumbs items={[{ label: 'รวม Skill', href: '/skills' }, { label: 'คลัง Skill ทำวิดีโอ', href: LIBRARY_PATH }]} />
       </div>
       <h1 className="max-w-[820px] text-[28px] leading-[1.4] font-bold text-fg md:text-[40px] md:leading-[1.35]">{title(page.make, rows.length).replace(/ ตัว$/, '\u00A0ตัว')}</h1>
+      <PhoneNote className="mt-3" />
       <div className="mt-6 md:mt-7">
         <LibraryHonesty>
           {' '}<Link href={`${LIBRARY_PATH}#check`}>ให้ Claude ตรวจก่อนติดตั้ง</Link> แล้ว<Link href={`${LIBRARY_PATH}#tune`}>ปรับเป็นแบบของคุณ</Link>
