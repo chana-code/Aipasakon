@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 388,
+  "rotationIndex": 389,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4178,6 +4178,17 @@
       "postId": "122133584511259159",
       "card": "automation/runs/2027-01-04-news-0800-claude-sift-titles/card.png",
       "angle": "อ่านเต็ม 2 ม.ค.: หน้าประกาศ Anthropic, Engadget (1 ม.ค. 17:36 EST), Data Studios. มุม = ชื่อแชตเล่าเรื่องได้ทั้งเรื่อง + ตารางโดน/ไม่โดนในบล็อก. เปิดเผยว่าเพจใช้ Claude. ตัวอย่างชื่อแชตสมมติ = ของเรา. ความสด ณ slot ~50 ชม. จาก Engadget"
+    },
+    {
+      "date": "2027-01-02",
+      "track": "tools",
+      "subject": "humanizer",
+      "status": "scheduled",
+      "scheduledFor": "2027-01-04T18:00:00+07:00",
+      "sourceUrl": "https://aipasakon.com/skills/humanizer",
+      "postId": "122133584823259159",
+      "card": "automation/runs/2027-01-04-tools-1800-humanizer-email/card.png",
+      "angle": "ครั้งแรกของ humanizer = อีเมลอังกฤษถึงลูกค้า: ก๊อป SKILL.md วางในแชต ไม่ต้องติดตั้ง + ห้ามเพิ่มข้อเท็จจริง + writing sample. กราวด์: README + SKILL.md v5.0.2 ดึง 2027-01-02 (ตัวอย่างก่อน/หลังจาก README ตาราง What changes) + หน้า catalog. ไม่ได้ลองรัน (บอกในโพสต์). prompt = ของเรา"
     }
   ]
 }
