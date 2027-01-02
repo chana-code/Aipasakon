@@ -42,7 +42,7 @@ describe('example pictures', () => {
 
   it('points only to files we have, and keeps no file nobody uses', () => {
     expect(files.filter(f => !existsSync(`public${f}`))).toEqual([]);
-    expect(readdirSync('public/skills/video').map(f => `/skills/video/${f}`).sort()).toEqual([...new Set(files)].sort());
+    expect(readdirSync('public/assets/clip-examples').map(f => `/assets/clip-examples/${f}`).sort()).toEqual([...new Set(files)].sort());
   });
 
   it('stays light: a still under 150 kB, a loop under 400 kB', () => {

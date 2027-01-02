@@ -60,9 +60,9 @@ export const LibraryEntry = z.object({
   /** How many skills are inside. */
   nsk: z.number().int().nonnegative(),
   /** A small still from the maker's own example, in /public, with its real size. */
-  shot: z.object({ src: z.string().startsWith('/skills/video/'), w: z.number().int().positive(), h: z.number().int().positive() }).nullable(),
+  shot: z.object({ src: z.string().startsWith('/assets/clip-examples/'), w: z.number().int().positive(), h: z.number().int().positive() }).nullable(),
   /** The same example moving, short and silent. */
-  loop: z.string().startsWith('/skills/video/').nullable(),
+  loop: z.string().startsWith('/assets/clip-examples/').nullable(),
   /** Where the maker shows the example. */
   watch: z.string().url().nullable(),
   /** The example on YouTube. */

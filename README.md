@@ -61,7 +61,7 @@ It cuts the subject out, recolors it and adds the entry. It needs a Mac. Every p
 ## Free video skills
 
 - **A kind of clip on `/skills#video`:** write the tool's page in `AI-Pasa-Kon/website-content/skills/`, run `npm run build:skills`, add its line to the video group in `lib/content/skill-goals.ts` and its card to `lib/content/clip-starters.ts`. Read the risky parts of its code first: the pages say that was done for every starter.
-- **The library on `/skills/video`:** replace `content/video-library.json` with a new list of the same shape and change `LIBRARY_CHECKED` in `lib/content/video-library.ts`. Counts, pages, sitemap and order follow. Example pictures are in `public/skills/video/`: `shot` is a small still with its real size, `loop` a short silent MP4, `watch` the maker's page, `yt` a YouTube id. Show only pictures we may use, always with the maker's name. The unit tests check ids, groups, the Thai lines, and that every file is used and light.
+- **The library on `/skills/video`:** replace `content/video-library.json` with a new list of the same shape and change `LIBRARY_CHECKED` in `lib/content/video-library.ts`. Counts, pages, sitemap and order follow. Example pictures are in `public/assets/clip-examples/`: `shot` is a small still with its real size, `loop` a short silent MP4, `watch` the maker's page, `yt` a YouTube id. Show only pictures we may use, always with the maker's name. The unit tests check ids, groups, the Thai lines, and that every file is used and light.
 
 ## Add or update a guide
 
