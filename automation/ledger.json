@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 385,
+  "rotationIndex": 386,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4143,6 +4143,18 @@
       "postId": "122133401595259159",
       "card": "automation/runs/2027-01-02-tools-0800-canva-comments/card.png",
       "angle": "ครั้งแรกของ canva-skills = canva-implement-feedback: แยกคอมเมนต์เป็นกอง แก้ข้อที่แก้ได้ รออนุมัติก่อนบันทึก + คู่มือสั่งให้ตีความเองมากที่สุด จึงต้องสั่งให้หยุดรอ. กราวด์: SKILL.md + README ใน canva-sdks/canva-skills ดึง 2026-12-31 + หน้า catalog (ขั้นติดตั้ง, แพ็กเกจฟรี, ภาษาไทย). ไม่ได้ลองรันจริง (บอกในโพสต์). prompt = ของเรา"
+    },
+    {
+      "date": "2027-01-02",
+      "track": "news",
+      "subject": "plaud-recordings-breach-2026",
+      "status": "scheduled",
+      "scheduledFor": "2027-01-03T08:00:00+07:00",
+      "sourceUrl": "https://security.plaud.ai/notice",
+      "blogUrl": "https://aipasakon.com/blog/plaud-recordings-breach-2026",
+      "postId": "122133584421259159",
+      "card": "automation/runs/2027-01-03-news-0800-plaud-breach/card.png",
+      "angle": "อ่านเต็ม 2 ม.ค.: ประกาศ Plaud ทั้งหน้า + FAQ, Digital Trends. มุม = ไฟล์ประชุมมีเสียงคนทั้งห้อง + 5 ข้อทำวันนี้ + สิ่งที่ยังไม่บอก. ข้อ 5 และคำถามไฟล์เก่า = ความเห็นของเรา. PDPA 72 ชม. อยู่ในบล็อก อ้าง IAPP"
     }
   ]
 }
