@@ -1,5 +1,5 @@
 {
-  "rotationIndex": 387,
+  "rotationIndex": 388,
   "runs": [
     {
       "date": "2026-06-10",
@@ -4166,6 +4166,18 @@
       "postId": "122133584463259159",
       "card": "automation/runs/2027-01-03-knowledge-1800-memory-is-a-note/card.png",
       "angle": "มุมใหม่ (ต่างจาก 23 มิ.ย. = harness ภาพรวม/model เดียวกันต่าง product และ 16 ต.ค. = tool use คือใบสั่ง) = ความจำคือแฟ้มที่แอปยื่นให้ model อ่าน: แฟ้มผิดคำตอบเพี้ยน, ลบแชตไม่เท่ากับลบความจำ (OpenAI Memory FAQ 8590148 ผ่านผลค้น), เปิดดู/ลบได้. 19 ม.ค. 2027 Team/Enterprise จาก support.claude.com 11817273 อ่าน 2 ม.ค. prompt + อุปมาหมอ = ของเรา"
+    },
+    {
+      "date": "2027-01-02",
+      "track": "news",
+      "subject": "anthropic-claude-chat-titles-sift-2026",
+      "status": "scheduled",
+      "scheduledFor": "2027-01-04T08:00:00+07:00",
+      "sourceUrl": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "blogUrl": "https://aipasakon.com/blog/anthropic-claude-chat-titles-sift-2026",
+      "postId": "122133584511259159",
+      "card": "automation/runs/2027-01-04-news-0800-claude-sift-titles/card.png",
+      "angle": "อ่านเต็ม 2 ม.ค.: หน้าประกาศ Anthropic, Engadget (1 ม.ค. 17:36 EST), Data Studios. มุม = ชื่อแชตเล่าเรื่องได้ทั้งเรื่อง + ตารางโดน/ไม่โดนในบล็อก. เปิดเผยว่าเพจใช้ Claude. ตัวอย่างชื่อแชตสมมติ = ของเรา. ความสด ณ slot ~50 ชม. จาก Engadget"
     }
   ]
 }
